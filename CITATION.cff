@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the Zenodo preprint."
+authors:
+  - family-names: Akin
+    given-names: Enes
+title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference"
+version: 0.2.0
+doi: 10.5281/zenodo.19880482
+date-released: 2026-04-29
+url: "https://github.com/Ottomanjudgeq/akrm-rir"
