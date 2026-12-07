@@ -1,0 +1,139 @@
+"""LLM-backed μ estimator for AKRM-RIR.
+
+Works with any OpenAI-compatible API (OpenAI, Anthropic via proxy, local vLLM/Ollama, etc.).
+Uses token logprobs → entropy → μ when available, otherwise falls back to self-consistency.
+"""
+from __future__ import annotations
+
+import math
+import os
+from typing import List, Optional
+
+try:
+    from openai import OpenAI
+except ImportError:
+    OpenAI = None  # type: ignore
+
+from .controller import entropy_to_mu
+
+
+class LLMMuEstimator:
+    """Estimate epistemic reliability μ from a real LLM call.
+
+    Parameters
+    ----------
+    model : str
+        Model name (e.g. "gpt-4o-mini", "claude-3-5-haiku-20241022", "llama3.1").
+    base_url : str | None
+        For non-OpenAI endpoints (Anthropic compatible, local, etc.).
+    api_key : str | None
+        Defaults to OPENAI_API_KEY env var.
+    samples : int
+        Number of samples for self-consistency fallback.
+    temperature : float
+        Sampling temperature for consistency checks.
+    """
+
+    def __init__(
+        self,
+        model: str = "gpt-4o-mini",
+        base_url: Optional[str] = None,
+        api_key: Optional[str] = None,
+        samples: int = 3,
+        temperature: float = 0.7,
+        max_tokens: int = 128,
+    ) -> None:
+        if OpenAI is None:
+            raise ImportError("openai package required: pip install openai")
+
+        self.model = model
+        self.samples = samples
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+
+        key = api_key or os.getenv("OPENAI_API_KEY")
+        if not key:
+            raise ValueError("Set OPENAI_API_KEY or pass api_key")
+
+        self.client = OpenAI(api_key=key, base_url=base_url)
+
+    def __call__(self, record) -> float:
+        """Return μ ∈ [0,1] for the given prompt record."""
+        prompt = getattr(record, "prompt", str(record))
+
+        # Try logprobs first (cheapest signal)
+        mu_logprob = self._mu_from_logprobs(prompt)
+        if mu_logprob is not None:
+            return mu_logprob
+
+        # Fallback: self-consistency
+        return self._mu_from_consistency(prompt)
+
+    def _mu_from_logprobs(self, prompt: str) -> Optional[float]:
+        try:
+            resp = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=self.max_tokens,
+                temperature=0.0,
+                logprobs=True,
+                top_logprobs=5,
+            )
+            choice = resp.choices[0]
+            if not choice.logprobs or not choice.logprobs.content:
+                return None
+
+            # Average token entropy from top logprobs
+            entropies = []
+            for token_info in choice.logprobs.content:
+                if not token_info.top_logprobs:
+                    continue
+                probs = [math.exp(t.logprob) for t in token_info.top_logprobs]
+                # renormalize (top-k is incomplete)
+                total = sum(probs)
+                if total <= 0:
+                    continue
+                probs = [p / total for p in probs]
+                ent = -sum(p * math.log(p + 1e-12) for p in probs if p > 0)
+                entropies.append(ent)
+
+            if not entropies:
+                return None
+
+            avg_ent = sum(entropies) / len(entropies)
+            # Map: higher entropy → lower μ. Use log(5) as rough max for top-5.
+            return entropy_to_mu(avg_ent, max_entropy=math.log(5))
+        except Exception:
+            return None
+
+    def _mu_from_consistency(self, prompt: str) -> float:
+        """Self-consistency: generate N answers, measure agreement as proxy for μ."""
+        answers: List[str] = []
+        for _ in range(self.samples):
+            try:
+                resp = self.client.chat.completions.create(
+                    model=self.model,
+                    messages=[{"role": "user", "content": prompt}],
+                    max_tokens=self.max_tokens,
+                    temperature=self.temperature,
+                )
+                text = (resp.choices[0].message.content or "").strip()
+                answers.append(text.lower())
+            except Exception:
+                continue
+
+        if len(answers) < 2:
+            return 0.5  # unknown
+
+        # Simple agreement: fraction of pairs that are similar (exact match for now)
+        matches = 0
+        total = 0
+        for i in range(len(answers)):
+            for j in range(i + 1, len(answers)):
+                total += 1
+                if answers[i] == answers[j]:
+                    matches += 1
+
+        agreement = matches / total if total else 0.0
+        # Map agreement → μ (high agreement = high reliability)
+        return max(0.05, min(0.95, 0.3 + 0.6 * agreement))

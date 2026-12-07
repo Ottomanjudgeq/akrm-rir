@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "akrm-rir"
+version = "0.3.0"
+description = "AKRM-RIR: Recursive Instability Regulation for hallucination-aware LM inference"
+authors = [{name = "Enes Akin"}]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

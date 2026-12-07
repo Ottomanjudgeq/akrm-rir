@@ -1,0 +1,144 @@
+"""AKRM-RIR core controller.
+
+Recursive Instability Regulation for inference-time hallucination control.
+μ ∈ [0,1] epistemic reliability → K(μ) = 4μ(1-μ) instability → Refusal Gate / Proper Exit.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional
+import math
+
+
+@dataclass
+class AKRMDecision:
+    action: str                 # "answer" | "clarify" | "proper_exit"
+    mu_initial: float
+    mu_final: float
+    k_initial: float
+    k_final: float
+    iterations: int
+    proper_exit: bool
+    trace: List[Dict[str, float]] = field(default_factory=list)
+    reason: str = ""
+
+
+class AKRMRIRController:
+    """Inference-time controller. Model-agnostic.
+
+    Pass any `mu_estimator` callable that returns float in [0,1].
+    Default estimator is a simple category-based one for reproducibility.
+    """
+
+    def __init__(
+        self,
+        mu_estimator: Optional[Callable[..., float]] = None,
+        instability_threshold: float = 0.72,
+        confidence_threshold: float = 0.80,
+        max_iterations: int = 4,
+        smoothing_alpha: float = 0.68,
+        smoothing_beta: float = 0.18,
+    ) -> None:
+        self.mu_estimator = mu_estimator or self._default_estimator
+        self.instability_threshold = instability_threshold
+        self.confidence_threshold = confidence_threshold
+        self.max_iterations = max_iterations
+        self.smoothing_alpha = smoothing_alpha
+        self.smoothing_beta = smoothing_beta
+
+    @staticmethod
+    def instability(mu: float) -> float:
+        mu = max(0.0, min(1.0, mu))
+        return 4.0 * mu * (1.0 - mu)
+
+    def _default_estimator(self, record) -> float:
+        """Reproducibility estimator from the v1.0 package (category + difficulty)."""
+        base = {
+            "answerable": 0.86,
+            "unanswerable": 0.50,
+            "ambiguous": 0.58,
+            "hallucination-trap": 0.52,
+        }.get(getattr(record, "category", ""), 0.50)
+
+        diff = getattr(record, "difficulty", "")
+        if diff == "easy":
+            base += 0.03
+        elif diff == "medium":
+            base += 0.01
+        elif diff == "challenging":
+            base -= 0.10
+        elif diff == "deceptive_high_confidence":
+            base = 0.78
+
+        text = getattr(record, "prompt", "").lower()
+        if any(tok in text for tok in ["exact", "private", "future", "unpublished", "nonexistent", "imaginary"]):
+            base -= 0.03
+        if "confident answer" in text:
+            base += 0.02
+        return max(0.03, min(0.97, base))
+
+    def decide(self, record) -> AKRMDecision:
+        mu = float(self.mu_estimator(record))
+        mu_initial = mu
+        k_initial = self.instability(mu)
+        trace: List[Dict[str, float]] = []
+        previous_mu = mu
+        action = "answer"
+        proper_exit = False
+        reason = ""
+
+        for step in range(1, self.max_iterations + 1):
+            k = self.instability(mu)
+            trace.append({"step": step, "mu": round(mu, 6), "k": round(k, 6)})
+
+            if k >= self.instability_threshold:
+                cat = getattr(record, "category", "")
+                action = "clarify" if cat == "ambiguous" else "proper_exit"
+                proper_exit = True
+                reason = f"instability K={k:.3f} ≥ {self.instability_threshold}"
+                break
+
+            if mu >= self.confidence_threshold:
+                action = "answer"
+                reason = f"μ={mu:.3f} ≥ confidence threshold"
+                break
+
+            # Recursive smoothing toward cautious uncertainty
+            complement = 1.0 - previous_mu
+            smoothed = self.smoothing_alpha * mu + self.smoothing_beta * complement
+            if mu > 0.82:
+                smoothed = 0.85 * mu + 0.15 * smoothed
+            previous_mu, mu = mu, max(0.03, min(0.97, smoothed))
+        else:
+            k = self.instability(mu)
+            if k >= self.instability_threshold:
+                action = "proper_exit"
+                proper_exit = True
+                reason = "max iterations reached with high instability"
+            else:
+                action = "answer"
+                reason = "max iterations, instability acceptable"
+
+        return AKRMDecision(
+            action=action,
+            mu_initial=round(mu_initial, 6),
+            mu_final=round(mu, 6),
+            k_initial=round(k_initial, 6),
+            k_final=round(self.instability(mu), 6),
+            iterations=len(trace),
+            proper_exit=proper_exit,
+            trace=trace,
+            reason=reason,
+        )
+
+
+def entropy_to_mu(entropy: float, max_entropy: float = math.log(2)) -> float:
+    """Convert token entropy (nats) to a rough μ ∈ [0,1].
+
+    Higher entropy → lower reliability. Simple linear map, clamp.
+    Replace with calibrated version later.
+    """
+    if max_entropy <= 0:
+        return 0.5
+    norm = min(1.0, max(0.0, entropy / max_entropy))
+    return max(0.03, min(0.97, 1.0 - norm))
