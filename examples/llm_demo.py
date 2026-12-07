@@ -1,9 +1,10 @@
 """Real LLM demo for AKRM-RIR.
 
-Requires: pip install openai
+Requires the optional LLM extra: python -m pip install -e ".[llm]"
 Set environment variable: OPENAI_API_KEY=sk-...
 
 Works with OpenAI, or any compatible endpoint (set base_url).
+If OPENAI_API_KEY is unset, the script prints a notice and returns.
 """
 from __future__ import annotations
 
@@ -23,13 +24,14 @@ class Record:
 
 def main() -> None:
     if not os.getenv("OPENAI_API_KEY"):
-        print("OPENAI_API_KEY not set. Export it first.")
-        print("Example: set OPENAI_API_KEY=sk-...")
+        print("OPENAI_API_KEY not set.")
+        print("Windows: set OPENAI_API_KEY=sk-...")
+        print("macOS/Linux: export OPENAI_API_KEY=sk-...")
         return
 
     # Change model / base_url as needed
     estimator = LLMMuEstimator(
-        model=model="gpt-5-nano-2025-08-07",,          # or "claude-3-5-haiku-20241022" with compatible proxy
+        model="gpt-5-nano-2025-08-07",  # or "claude-3-5-haiku-20241022" with compatible proxy
         # base_url="https://api.anthropic.com/v1",  # example for Anthropic-compatible
         samples=3,
     )

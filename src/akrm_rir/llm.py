@@ -5,9 +5,12 @@ Uses token logprobs → entropy → μ when available, otherwise falls back to s
 """
 from __future__ import annotations
 
+import logging
 import math
 import os
 from typing import List, Optional
+
+logger = logging.getLogger(__name__)
 
 try:
     from openai import OpenAI
@@ -44,7 +47,10 @@ class LLMMuEstimator:
         max_tokens: int = 128,
     ) -> None:
         if OpenAI is None:
-            raise ImportError("openai package required: pip install openai")
+            raise ImportError(
+                'openai package required: pip install openai'
+                '  (or pip install "akrm-rir[llm]")'
+            )
 
         self.model = model
         self.samples = samples
@@ -103,7 +109,12 @@ class LLMMuEstimator:
             avg_ent = sum(entropies) / len(entropies)
             # Map: higher entropy → lower μ. Use log(5) as rough max for top-5.
             return entropy_to_mu(avg_ent, max_entropy=math.log(5))
-        except Exception:
+        except Exception as exc:
+            logger.warning(
+                "logprob mu estimate failed (%s: %s); using the consistency fallback",
+                type(exc).__name__,
+                exc,
+            )
             return None
 
     def _mu_from_consistency(self, prompt: str) -> float:
@@ -119,7 +130,12 @@ class LLMMuEstimator:
                 )
                 text = (resp.choices[0].message.content or "").strip()
                 answers.append(text.lower())
-            except Exception:
+            except Exception as exc:
+                logger.warning(
+                    "consistency sample failed (%s: %s)",
+                    type(exc).__name__,
+                    exc,
+                )
                 continue
 
         if len(answers) < 2:
