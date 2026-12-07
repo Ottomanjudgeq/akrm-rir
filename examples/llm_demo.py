@@ -29,7 +29,7 @@ def main() -> None:
 
     # Change model / base_url as needed
     estimator = LLMMuEstimator(
-        model="gpt-4o-mini",          # or "claude-3-5-haiku-20241022" with compatible proxy
+        model=model="gpt-5-nano-2025-08-07",,          # or "claude-3-5-haiku-20241022" with compatible proxy
         # base_url="https://api.anthropic.com/v1",  # example for Anthropic-compatible
         samples=3,
     )
