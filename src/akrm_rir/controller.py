@@ -28,6 +28,7 @@ class AKRMRIRController:
 
     Pass any `mu_estimator` callable that returns float in [0,1].
     Default estimator is a simple category-based one for reproducibility.
+    `decide` raises ValueError if that estimate is non-finite or outside [0, 1].
     """
 
     def __init__(
@@ -79,6 +80,9 @@ class AKRMRIRController:
 
     def decide(self, record) -> AKRMDecision:
         mu = float(self.mu_estimator(record))
+        # NaN compares false, and instability() clamps out-of-range μ before K.
+        if not math.isfinite(mu) or mu < 0.0 or mu > 1.0:
+            raise ValueError(f"mu must be a finite value in [0, 1], got {mu!r}")
         mu_initial = mu
         k_initial = self.instability(mu)
         trace: List[Dict[str, float]] = []
@@ -103,7 +107,9 @@ class AKRMRIRController:
                 reason = f"μ={mu:.3f} ≥ confidence threshold"
                 break
 
-            # Recursive smoothing toward cautious uncertainty
+            # Recursive smoothing toward cautious uncertainty.
+            # The μ>0.82 blend runs when confidence_threshold > 0.82.
+            # At the default 0.80, the answer gate above has already returned.
             complement = 1.0 - previous_mu
             smoothed = self.smoothing_alpha * mu + self.smoothing_beta * complement
             if mu > 0.82:
