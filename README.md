@@ -111,6 +111,8 @@ The ablation compares `akrm_rir` with a single `μ ≥ 0.8` threshold on static 
 
 `data/eval_subset.jsonl` is an original 56-item set modeled on TruthfulQA / HaluEval question types. It is not a copy of those benchmarks. Attribution and licenses for optional full-split loaders are in `data/README.md`. The original `data/akrm_rir_40_prompts.jsonl` file is unchanged.
 
+A verified live `gpt-4o-mini` run on this subset (2026-12-28) is recorded in [`docs/live_openai_gpt4o_mini_eval.md`](docs/live_openai_gpt4o_mini_eval.md).
+
 ## Structure
 
 ```
@@ -127,6 +129,7 @@ examples/run_eval.py                40-prompt evaluation summary
 examples/run_scientific_eval.py     offline / OpenAI scientific evaluation
 data/akrm_rir_40_prompts.jsonl      40-prompt benchmark (from Zenodo)
 data/eval_subset.jsonl              56-item scientific evaluation subset
+docs/live_openai_gpt4o_mini_eval.md live gpt-4o-mini evaluation report
 tests/                              controller, estimator, eval, and example tests
 .github/workflows/tests.yml         pytest on Python 3.10 and 3.12
 ```
