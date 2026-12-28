@@ -30,3 +30,4 @@ jobs:
           python examples/demo.py
           python examples/run_eval.py
           python examples/llm_demo.py
+          python examples/run_scientific_eval.py --mode offline
