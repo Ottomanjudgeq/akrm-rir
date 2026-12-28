@@ -18,6 +18,11 @@ except ImportError:
     OpenAI = None  # type: ignore
 
 from .controller import entropy_to_mu
+from .estimators import (
+    InferenceSignals,
+    estimate_mu_from_signals,
+    parse_openai_logprobs,
+)
 
 
 class LLMMuEstimator:
@@ -62,6 +67,9 @@ class LLMMuEstimator:
             raise ValueError("Set OPENAI_API_KEY or pass api_key")
 
         self.client = OpenAI(api_key=key, base_url=base_url)
+        self.last_signals: Optional[InferenceSignals] = None
+        self.usage_prompt_tokens = 0
+        self.usage_completion_tokens = 0
 
     def __call__(self, record) -> float:
         """Return μ ∈ [0,1] for the given prompt record."""
@@ -74,6 +82,71 @@ class LLMMuEstimator:
 
         # Fallback: self-consistency
         return self._mu_from_consistency(prompt)
+
+    def collect_signals(self, record, *, include_samples: bool = True) -> InferenceSignals:
+        """Collect logprobs and optional samples. Does not read labels."""
+        prompt = getattr(record, "prompt", str(record))
+        signals = InferenceSignals()
+        try:
+            resp = self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=self.max_tokens,
+                temperature=0.0,
+                logprobs=True,
+                top_logprobs=5,
+            )
+            self._add_usage(resp)
+            choice = resp.choices[0]
+            signals.greedy_text = (choice.message.content or "").strip()
+            token_lps, top_lps = parse_openai_logprobs(getattr(choice, "logprobs", None))
+            signals.token_logprobs = token_lps
+            signals.top_logprobs = top_lps
+        except Exception as exc:
+            logger.warning(
+                "signal logprob call failed (%s: %s)",
+                type(exc).__name__,
+                exc,
+            )
+
+        if include_samples:
+            for _ in range(self.samples):
+                try:
+                    resp = self.client.chat.completions.create(
+                        model=self.model,
+                        messages=[{"role": "user", "content": prompt}],
+                        max_tokens=self.max_tokens,
+                        temperature=self.temperature,
+                    )
+                    self._add_usage(resp)
+                    text = (resp.choices[0].message.content or "").strip()
+                    signals.samples.append(text)
+                except Exception as exc:
+                    logger.warning(
+                        "signal consistency sample failed (%s: %s)",
+                        type(exc).__name__,
+                        exc,
+                    )
+        self.last_signals = signals
+        return signals
+
+    def estimate_combined(
+        self,
+        record,
+        weights=None,
+        *,
+        method: str = "combined",
+    ) -> float:
+        """Label-independent μ from collected logprob and consistency signals."""
+        signals = self.collect_signals(record, include_samples=True)
+        return estimate_mu_from_signals(signals, method=method, weights=weights)
+
+    def _add_usage(self, resp) -> None:
+        usage = getattr(resp, "usage", None)
+        if usage is None:
+            return
+        self.usage_prompt_tokens += int(getattr(usage, "prompt_tokens", 0) or 0)
+        self.usage_completion_tokens += int(getattr(usage, "completion_tokens", 0) or 0)
 
     def _mu_from_logprobs(self, prompt: str) -> Optional[float]:
         try:

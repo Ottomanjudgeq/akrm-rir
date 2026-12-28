@@ -25,3 +25,6 @@ htmlcov/
 
 # Local secrets
 .env
+
+# Scientific evaluation outputs
+results/
