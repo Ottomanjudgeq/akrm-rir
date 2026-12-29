@@ -67,11 +67,47 @@ def format_markdown(report: Dict[str, Any]) -> str:
                 )
                 + "."
             ),
+            (
+                f"Premise-correction μ floor: `{_fmt(cal.get('correction_mu_floor'))}`; "
+                f"sample consistency: `{_fmt(cal.get('correction_consistency'))}`"
+                + (
+                    f" ({cal.get('correction_fit_method')})"
+                    if cal.get("correction_fit_method")
+                    else ""
+                )
+                + "."
+            ),
             "",
             "Selective accuracy is accuracy on answered prompts. Hallucination rate is",
             "the fraction of all prompts that received an unsupported answer.",
-            "Coverage is the fraction of prompts answered. AUROC uses raw μ against",
+            "Coverage is the fraction of prompts answered, including the `correct`",
+            "premise-correction exit. AUROC uses raw μ against",
             "`should_answer` and is therefore shared across policies.",
+            "",
+            "Misconception / premise-correction counts (test split, scoring labels only):",
+            "",
+            "| Policy | Misconception items | Corrected | Answered | Refused |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for name in (
+        "always_refuse",
+        "fixed_threshold",
+        "calibrated_threshold",
+        "akrm_rir",
+    ):
+        block = policies.get(name, {})
+        items = block.get("items") or []
+        myth = [it for it in items if it.get("category") == "misconception"]
+        n_myth = len(myth)
+        n_corr = sum(1 for it in myth if it.get("action") == "correct")
+        n_ans = sum(1 for it in myth if it.get("answered"))
+        n_ref = n_myth - n_ans
+        lines.append(
+            f"| {name} | {n_myth} | {n_corr} | {n_ans} | {n_ref} |"
+        )
+    lines.extend(
+        [
             "",
             "## Ablation: K(μ) and recursive regulation",
             "",

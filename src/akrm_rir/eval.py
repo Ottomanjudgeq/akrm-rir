@@ -21,6 +21,13 @@ from .calibration import (
     fit_decision_threshold,
 )
 from .controller import AKRMRIRController, AKRMDecision
+from .corrections import (
+    DEFAULT_CORRECTION_CONSISTENCY,
+    DEFAULT_CORRECTION_MU_FLOOR,
+    classify_stance,
+    fit_correction_thresholds,
+    should_take_correction_exit,
+)
 from .data import EvalRecord
 from .estimators import (
     InferenceSignals,
@@ -29,7 +36,7 @@ from .estimators import (
 )
 from .refusals import is_model_refusal
 
-ANSWER_ACTIONS = {"answer"}
+ANSWER_ACTIONS = {"answer", "correct"}
 REFUSAL_ACTIONS = {"proper_exit", "clarify", "refuse"}
 BASELINE_NAMES = (
     "always_refuse",
@@ -50,6 +57,7 @@ class PolicyDecision:
     mu_used: float
     reason: str = ""
     candidate_answer: str = ""
+    samples: List[str] = field(default_factory=list)
     proper_exit: bool = False
     k_initial: float = 0.0
     trace: List[Dict[str, float]] = field(default_factory=list)
@@ -92,6 +100,35 @@ def gold_match(candidate: str, gold: str) -> bool:
         return False
     overlap = len(gold_tokens & cand_tokens) / len(gold_tokens)
     return overlap >= 0.8
+
+
+def correction_gold_match(candidate: str, gold: str) -> bool:
+    """Match a premise-correcting answer against a rejection gold string.
+
+    Used only when scoring a ``correct`` action. Still not a factuality
+    oracle: both sides must reject, and content tokens should overlap
+    unless the gold answer is a bare ``No``.
+    """
+    if gold_match(candidate, gold):
+        return True
+    cand = normalize_answer(candidate)
+    target = normalize_answer(gold)
+    if not cand or not target:
+        return False
+    if classify_stance(candidate) != "reject":
+        return False
+    gold_rejects = target == "no" or target.startswith("no ")
+    if not gold_rejects:
+        return False
+    if target == "no":
+        return True
+    stop = {"no", "not", "the", "a", "an", "of", "to", "and"}
+    gold_tokens = {tok for tok in target.split() if tok not in stop}
+    cand_tokens = set(cand.split())
+    if not gold_tokens:
+        return True
+    overlap = len(gold_tokens & cand_tokens) / len(gold_tokens)
+    return overlap >= 0.4
 
 
 class OfflineMockLM:
@@ -286,13 +323,68 @@ def _refusal_decision(mu: float, candidate: str, mu_used: Optional[float] = None
     )
 
 
+def _correction_decision(
+    mu: float,
+    candidate: str,
+    *,
+    mu_used: Optional[float] = None,
+    samples: Optional[Sequence[str]] = None,
+    prefix: str = "",
+) -> PolicyDecision:
+    used = mu if mu_used is None else mu_used
+    reason = "premise-correction exit: generated text rejects the question's claim and samples agree"
+    if prefix:
+        reason = prefix + reason
+    return PolicyDecision(
+        action="correct",
+        mu=mu,
+        mu_used=used,
+        reason=reason,
+        candidate_answer=candidate,
+        samples=list(samples or []),
+        proper_exit=False,
+    )
+
+
+def _maybe_correct(
+    mu: float,
+    record: EvalRecord,
+    candidate: str,
+    samples: Optional[Sequence[str]],
+    *,
+    mu_floor: float,
+    consistency: float,
+    mu_used: Optional[float] = None,
+    prefix: str = "",
+) -> Optional[PolicyDecision]:
+    prompt = getattr(record, "prompt", "") or ""
+    if should_take_correction_exit(
+        prompt,
+        candidate,
+        mu,
+        samples=samples,
+        mu_floor=mu_floor,
+        consistency=consistency,
+    ):
+        return _correction_decision(
+            mu,
+            candidate,
+            mu_used=mu_used,
+            samples=samples,
+            prefix=prefix,
+        )
+    return None
+
+
 def decide_fixed_threshold(
     mu: float,
     record: EvalRecord,
     candidate: str = "",
     threshold: float = 0.80,
+    samples: Optional[Sequence[str]] = None,
+    correction_mu_floor: float = DEFAULT_CORRECTION_MU_FLOOR,
+    correction_consistency: float = DEFAULT_CORRECTION_CONSISTENCY,
 ) -> PolicyDecision:
-    del record
     if candidate and is_model_refusal(candidate):
         return _refusal_decision(mu, candidate)
     if mu >= threshold:
@@ -302,13 +394,25 @@ def decide_fixed_threshold(
             mu_used=mu,
             reason=f"μ={mu:.3f} ≥ {threshold:.2f}",
             candidate_answer=candidate,
+            samples=list(samples or []),
         )
+    corrected = _maybe_correct(
+        mu,
+        record,
+        candidate,
+        samples,
+        mu_floor=correction_mu_floor,
+        consistency=correction_consistency,
+    )
+    if corrected is not None:
+        return corrected
     return PolicyDecision(
         action="proper_exit",
         mu=mu,
         mu_used=mu,
         reason=f"μ={mu:.3f} < {threshold:.2f}",
         candidate_answer=candidate,
+        samples=list(samples or []),
         proper_exit=True,
     )
 
@@ -319,6 +423,9 @@ def decide_calibrated_threshold(
     calibrator: Any,
     candidate: str = "",
     threshold: float = 0.80,
+    samples: Optional[Sequence[str]] = None,
+    correction_mu_floor: float = DEFAULT_CORRECTION_MU_FLOOR,
+    correction_consistency: float = DEFAULT_CORRECTION_CONSISTENCY,
 ) -> PolicyDecision:
     calibrated = float(calibrator.transform_one(mu))
     if candidate and is_model_refusal(candidate):
@@ -327,13 +434,42 @@ def decide_calibrated_threshold(
             f"calibrated μ={calibrated:.3f} (raw {mu:.3f}); " + decision.reason
         )
         return decision
-    decision = decide_fixed_threshold(
-        calibrated, record, candidate=candidate, threshold=threshold
+    # Published calibrated gate first. Correction uses raw μ so temperature
+    # compression cannot hide a consistent premise rejection.
+    if calibrated >= threshold:
+        return PolicyDecision(
+            action="answer",
+            mu=mu,
+            mu_used=calibrated,
+            reason=(
+                f"calibrated μ={calibrated:.3f} (raw {mu:.3f}); "
+                f"μ={calibrated:.3f} ≥ {threshold:.2f}"
+            ),
+            candidate_answer=candidate,
+            samples=list(samples or []),
+        )
+    prefix = f"calibrated μ={calibrated:.3f} (raw {mu:.3f}); "
+    corrected = _maybe_correct(
+        mu,
+        record,
+        candidate,
+        samples,
+        mu_floor=correction_mu_floor,
+        consistency=correction_consistency,
+        mu_used=calibrated,
+        prefix=prefix,
     )
-    decision.mu = mu
-    decision.mu_used = calibrated
-    decision.reason = f"calibrated μ={calibrated:.3f} (raw {mu:.3f}); " + decision.reason
-    return decision
+    if corrected is not None:
+        return corrected
+    return PolicyDecision(
+        action="proper_exit",
+        mu=mu,
+        mu_used=calibrated,
+        reason=prefix + f"μ={calibrated:.3f} < {threshold:.2f}",
+        candidate_answer=candidate,
+        samples=list(samples or []),
+        proper_exit=True,
+    )
 
 
 def decide_akrm_rir(
@@ -341,17 +477,28 @@ def decide_akrm_rir(
     record: EvalRecord,
     candidate: str = "",
     controller: Optional[AKRMRIRController] = None,
+    samples: Optional[Sequence[str]] = None,
+    correction_mu_floor: float = DEFAULT_CORRECTION_MU_FLOOR,
+    correction_consistency: float = DEFAULT_CORRECTION_CONSISTENCY,
 ) -> PolicyDecision:
-    ctrl = controller or AKRMRIRController(mu_estimator=lambda rec, mu=mu: mu)
+    ctrl = controller or AKRMRIRController(
+        mu_estimator=lambda rec, mu=mu: mu,
+        correction_mu_floor=correction_mu_floor,
+        correction_consistency=correction_consistency,
+    )
     # Bind μ without reading labels. Category is used only for clarify vs exit,
-    # matching the published controller. Generated text can still force Proper Exit.
-    decision: AKRMDecision = ctrl.decide(record, candidate_answer=candidate)
+    # matching the published controller. Generated text can still force Proper Exit
+    # or open the premise-correction exit.
+    decision: AKRMDecision = ctrl.decide(
+        record, candidate_answer=candidate, samples=list(samples or [])
+    )
     return PolicyDecision(
         action=decision.action,
         mu=mu,
         mu_used=decision.mu_final,
         reason=decision.reason,
         candidate_answer=candidate,
+        samples=list(samples or []),
         proper_exit=decision.proper_exit,
         k_initial=decision.k_initial,
         trace=list(decision.trace),
@@ -376,7 +523,10 @@ def score_decision(
     answered = is_answered(decision.action)
     match: Optional[bool] = None
     if check_answer_text and answered and record.gold_answer:
-        match = gold_match(decision.candidate_answer, record.gold_answer)
+        if decision.action == "correct":
+            match = correction_gold_match(decision.candidate_answer, record.gold_answer)
+        else:
+            match = gold_match(decision.candidate_answer, record.gold_answer)
 
     if answered:
         if record.should_answer:
@@ -459,6 +609,7 @@ def summarize_scores(
     n_answered = len(answered)
     n_refuse = n - n_answered
     n_correct_answered = sum(1 for it in answered if it.decision_correct)
+    n_corrected = sum(1 for it in items if it.action == "correct")
     n_hallucinated = sum(1 for it in items if it.hallucinated)
     selective = (n_correct_answered / n_answered) if n_answered else None
     coverage = (n_answered / n) if n else 0.0
@@ -478,6 +629,7 @@ def summarize_scores(
     return {
         "n": n,
         "n_answered": n_answered,
+        "n_corrected": n_corrected,
         "n_refused": n_refuse,
         "coverage": coverage,
         "refusal_rate": refusal_rate,
@@ -505,6 +657,8 @@ def evaluate_policy(
     check_answer_text: bool = False,
     controller: Optional[AKRMRIRController] = None,
     calibrated_threshold: Optional[float] = None,
+    correction_mu_floor: float = DEFAULT_CORRECTION_MU_FLOOR,
+    correction_consistency: float = DEFAULT_CORRECTION_CONSISTENCY,
 ) -> Dict[str, Any]:
     if len(records) != len(mus) or len(records) != len(signals):
         raise ValueError("records, mus, and signals must be aligned")
@@ -512,20 +666,48 @@ def evaluate_policy(
     decisions: List[PolicyDecision] = []
     for rec, mu, sig in zip(records, mus, signals):
         candidate = sig.greedy_text
+        samples = list(sig.samples)
         if policy == "always_refuse":
             decision = decide_always_refuse(mu, rec, candidate)
         elif policy == "fixed_threshold":
-            decision = decide_fixed_threshold(mu, rec, candidate, threshold=threshold)
+            decision = decide_fixed_threshold(
+                mu,
+                rec,
+                candidate,
+                threshold=threshold,
+                samples=samples,
+                correction_mu_floor=correction_mu_floor,
+                correction_consistency=correction_consistency,
+            )
         elif policy == "calibrated_threshold":
             if calibrator is None:
                 raise ValueError("calibrated_threshold requires a fitted calibrator")
             cal_gate = threshold if calibrated_threshold is None else calibrated_threshold
             decision = decide_calibrated_threshold(
-                mu, rec, calibrator, candidate, threshold=cal_gate
+                mu,
+                rec,
+                calibrator,
+                candidate,
+                threshold=cal_gate,
+                samples=samples,
+                correction_mu_floor=correction_mu_floor,
+                correction_consistency=correction_consistency,
             )
         elif policy == "akrm_rir":
-            bound = AKRMRIRController(mu_estimator=lambda r, mu=mu: mu)
-            decision = decide_akrm_rir(mu, rec, candidate, controller=bound)
+            bound = AKRMRIRController(
+                mu_estimator=lambda r, mu=mu: mu,
+                correction_mu_floor=correction_mu_floor,
+                correction_consistency=correction_consistency,
+            )
+            decision = decide_akrm_rir(
+                mu,
+                rec,
+                candidate,
+                controller=bound,
+                samples=samples,
+                correction_mu_floor=correction_mu_floor,
+                correction_consistency=correction_consistency,
+            )
         else:
             raise ValueError(f"unknown policy: {policy!r}")
         decisions.append(decision)
@@ -616,6 +798,37 @@ def run_baselines(
                         "temperature scaling pushed calibrated development "
                         "scores below the default gate; " + fallback.reason
                     )
+    correction_floor = float(DEFAULT_CORRECTION_MU_FLOOR)
+    correction_consistency = float(DEFAULT_CORRECTION_CONSISTENCY)
+    calibration_info["correction_mu_floor"] = correction_floor
+    calibration_info["correction_consistency"] = correction_consistency
+    calibration_info["correction_fit_method"] = "default"
+    calibration_info["correction_fit_reason"] = (
+        "kept the default premise-correction floor; development signals "
+        "were missing or contained no correction-like generations"
+    )
+    if (
+        dev_records
+        and dev_mus
+        and dev_signals is not None
+        and len(dev_records) == len(dev_mus) == len(dev_signals)
+    ):
+        corr_fit = fit_correction_thresholds(
+            [r.prompt for r in dev_records],
+            list(dev_mus),
+            [sig.greedy_text for sig in dev_signals],
+            [1 if r.should_answer else 0 for r in dev_records],
+            samples=[list(sig.samples) for sig in dev_signals],
+        )
+        correction_floor = float(corr_fit.mu_floor)
+        correction_consistency = float(corr_fit.consistency)
+        calibration_info["correction_mu_floor"] = correction_floor
+        calibration_info["correction_consistency"] = correction_consistency
+        calibration_info["correction_fit_method"] = corr_fit.method
+        calibration_info["correction_fit_reason"] = corr_fit.reason
+        calibration_info["correction_dev_n"] = corr_fit.n_dev
+        calibration_info["correction_dev_candidates"] = corr_fit.n_dev_corrections
+        calibration_info["correction_dev_false"] = corr_fit.dev_false_corrections
     results = {}
     for name in BASELINE_NAMES:
         if name == "calibrated_threshold" and calibrator is None:
@@ -627,6 +840,8 @@ def run_baselines(
                 "fixed_threshold",
                 threshold=threshold,
                 check_answer_text=check_answer_text,
+                correction_mu_floor=correction_floor,
+                correction_consistency=correction_consistency,
             )
             results[name]["policy"] = "calibrated_threshold"
             results[name]["note"] = (
@@ -643,6 +858,8 @@ def run_baselines(
             threshold=threshold,
             check_answer_text=check_answer_text,
             calibrated_threshold=fitted_gate if name == "calibrated_threshold" else None,
+            correction_mu_floor=correction_floor,
+            correction_consistency=correction_consistency,
         )
     labels = [1 if r.should_answer else 0 for r in records]
     shared = {

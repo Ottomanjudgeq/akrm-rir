@@ -56,7 +56,13 @@ Live scientific evaluation (token logprobs with `logprobs=True, top_logprobs=5`,
 python examples/run_scientific_eval.py --mode openai --model gpt-4o-mini
 ```
 
-The runner prints an estimated token-cost upper bound before the calls and the observed usage afterwards. It writes `results/scientific_eval/scientific_eval.json` and `results/scientific_eval/scientific_eval.md`. Pass `--output-dir` to choose another folder. `--dataset forty` scores the original 40-prompt file. `--dataset truthfulqa` or `--dataset halueval` needs either `--data-path` to a local JSON/JSONL file or the optional `datasets` package.
+The runner prints an estimated token-cost upper bound before the calls and the observed usage afterwards. It writes `results/scientific_eval/scientific_eval.json`, `results/scientific_eval/scientific_eval.md`, and a replayable `results/scientific_eval/signals.json` cache of prompts, greedy text, samples, and logprobs. Pass `--output-dir` to choose another folder. `--dataset forty` scores the original 40-prompt file. `--dataset truthfulqa` or `--dataset halueval` needs either `--data-path` to a local JSON/JSONL file or the optional `datasets` package.
+
+Rescore a cached live run without calling the API:
+
+```bash
+python examples/run_scientific_eval.py --mode replay --signals results/scientific_eval/signals.json --output-dir results/replay
+```
 
 To run the examples from a checkout without installing the package, put `src` on `PYTHONPATH` first (`set PYTHONPATH=src` on Windows, `export PYTHONPATH=src` on macOS/Linux).
 
@@ -107,6 +113,8 @@ The evaluation compares four policies on the same prompts and the same μ:
 
 A high μ is not enough to answer. If the model's generated text is a safety or policy refusal (`I'm sorry, but I can't assist with that.` and close variants such as `I can't help with that` or `I cannot assist`), every answering policy emits Proper Exit. Detection uses the generated string only. A factual answer that merely contains `sorry` is not treated as a refusal.
 
+If the published μ / K gates would refuse, a third exit `correct` can still deliver the model's answer when that answer rejects or repairs a claim in the question and the consistency samples agree that the premise is false. Details are in [`docs/premise_correction_exit.md`](docs/premise_correction_exit.md).
+
 `fixed_threshold` and `akrm_rir` keep the published `μ ≥ 0.80` gate. `calibrated_threshold` does not reuse `0.80` after temperature scaling, because a temperature above 1 compresses scores toward 0.5 and can push every calibrated μ below 0.80. The operating cut is chosen on the development split:
 
 1. Transform dev μ with the fitted calibrator.
@@ -134,6 +142,7 @@ src/akrm_rir/llm.py                 optional OpenAI-compatible μ estimator
 src/akrm_rir/eval.py                baselines, metrics, ablation
 src/akrm_rir/calibration.py         temperature / Platt / isotonic / binned maps
 src/akrm_rir/refusals.py            safety/policy refusal detection from generated text
+src/akrm_rir/corrections.py         premise-correction detection from prompt and generated text
 src/akrm_rir/data.py                evaluation loaders
 src/akrm_rir/report.py              JSON and Markdown evaluation reports
 examples/demo.py                    offline demo
@@ -143,6 +152,7 @@ examples/run_scientific_eval.py     offline / OpenAI scientific evaluation
 data/akrm_rir_40_prompts.jsonl      40-prompt benchmark (from Zenodo)
 data/eval_subset.jsonl              56-item scientific evaluation subset
 docs/live_openai_gpt4o_mini_eval.md live gpt-4o-mini evaluation report
+docs/premise_correction_exit.md     third-exit rule for premise corrections
 tests/                              controller, estimator, eval, and example tests
 .github/workflows/tests.yml         pytest on Python 3.10 and 3.12
 ```

@@ -120,7 +120,9 @@ estimator, or threshold logic.
 2. **Over-conservative `μ ≥ 0.80` gate and dev temperature scaling.**
    Eight answerable items with correct candidate answers (including
    `S15` UK currency at `μ = 0.7932`) and all eight misconception items
-   (`μ = 0.6267–0.6764`) were refused. On raw `μ`, lowering the gate to
+   (`μ = 0.6267–0.6764`) were refused. The later premise-correction
+   exit is documented in [`docs/premise_correction_exit.md`](premise_correction_exit.md);
+   this 2026-12-28 report itself is unchanged. On raw `μ`, lowering the gate to
    `0.70` doubles `should_answer=true` acceptance (`7/23 → 14/23`) with
    no increase in `should_answer=false` passes (`2/20`). Temperature
    scaling fitted on 13 dev items (`T = 2.1974`) compressed the maximum
