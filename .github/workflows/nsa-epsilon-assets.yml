@@ -28,7 +28,7 @@ jobs:
           transfer = root / ".transfer"
           manifest = json.loads((transfer / "manifest.json").read_text())
           for name, info in manifest.items():
-              encoded = "".join((transfer / part).read_text().strip() for part in info["parts"])
+              encoded = "".join("".join((transfer / part).read_text().split()) for part in info["parts"])
               data = base64.b64decode(encoded, validate=True)
               assert hashlib.sha256(data).hexdigest() == info["sha256"], name
               (root / name).write_bytes(data)
