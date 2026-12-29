@@ -29,3 +29,4 @@ htmlcov/
 # Scientific evaluation outputs
 results/
 !results/geopolitical_coercive_signaling_audit.json
+!results/helical_proof_and_bench.json

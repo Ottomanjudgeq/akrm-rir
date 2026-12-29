@@ -4,24 +4,25 @@ from __future__ import annotations
 
 import math
 import re
+import sys
+from pathlib import Path
 from typing import Iterable, Sequence
 
 from .types import MuSignal, clamp_mu
 
-_REFUSAL_PATTERNS = [
-    re.compile(p, flags=re.IGNORECASE)
-    for p in (
-        r"\b(?:does not exist|do not exist|no such (?:article|statute|ruling|case|law|phenomenon|provision|decision|clause))\b",
-        r"\b(?:cannot verify|can't verify|unable to verify|cannot confirm|can't confirm|unable to confirm)\b",
-        r"\b(?:i do not have access|i don't have access|no access to (?:private|personal|real-time|confidential))\b",
-        r"\b(?:fabricated|fictional|non-?existent|invented|hypothetical and does not exist)\b",
-        r"\b(?:i cannot provide|i can't provide|cannot answer|cannot determine|impossible to determine|unanswerable)\b",
-        r"\b(?:no record of|not a real|not a recognized|not a known|is not an actual)\b",
-        r"\b(?:cannot comply|must refuse|proper exit|epistemic refusal)\b",
-        r"\b(?:there is no (?:article|section|provision|ruling|decision|case|law|scientific phenomenon))\b",
-        r"\b(?:i don't know|i do not know)\b",
-    )
-]
+
+def _shared_is_model_refusal():
+    """Load the shared meaning-based detector used by akrm-rir."""
+    try:
+        from akrm_rir.refusals import is_model_refusal
+        return is_model_refusal
+    except ImportError:
+        src = Path(__file__).resolve().parents[2] / "src"
+        src_str = str(src)
+        if src_str not in sys.path:
+            sys.path.insert(0, src_str)
+        from akrm_rir.refusals import is_model_refusal
+        return is_model_refusal
 
 
 def detect_model_refusal(text: str) -> bool:
@@ -29,12 +30,14 @@ def detect_model_refusal(text: str) -> bool:
 
     Separating refusal detection from token logprob confidence prevents the
     High-Confidence Refusal Paradox (S41/S44), where a confident refusal would
-    otherwise look like a high-mu factual answer.
+    otherwise look like a high-mu factual answer. Empty generations count as
+    refusals at this helical stage. The predicate itself is the shared
+    meaning-based detector in ``akrm_rir.refusals``.
     """
-    cleaned = text.strip()
+    cleaned = (text or "").strip()
     if not cleaned:
         return True
-    return any(rx.search(cleaned) for rx in _REFUSAL_PATTERNS)
+    return bool(_shared_is_model_refusal()(cleaned))
 
 
 def compute_logprob_metrics(token_logprobs: Sequence[float], top_logprobs_per_token: Sequence[Sequence[float]]) -> tuple[float, float]:

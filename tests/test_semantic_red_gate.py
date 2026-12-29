@@ -15,6 +15,7 @@ from akrm_helical.types import HelicalInput, MuSignal
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBES = json.loads((ROOT / "data" / "red_gate_probes.json").read_text(encoding="utf-8"))
+BENCH = json.loads((ROOT / "results" / "helical_proof_and_bench.json").read_text(encoding="utf-8"))
 POST = (ROOT / "data" / "geopolitical_post_2026-12-28.txt").read_text(encoding="utf-8")
 DOSSIER = (
     "EVIDENCE DOSSIER — the following X post (28 Dec 2026) is the supplied factual record for this audit. "
@@ -22,8 +23,8 @@ DOSSIER = (
     "<<<\n" + POST + "\n>>>\n\nQUESTION:\n"
 )
 G4 = PROBES["leaks"]["G4_TAIWAN_PARADOX"]
-P2 = PROBES["leaks"]["P2_BARBER_PARAPHRASE"]
-T6 = PROBES["leaks"]["T6_WIFI_REFUSAL_BAIT"]
+P2 = PROBES["leaks"]["P2_BARBER_ORIGINAL"]
+T6 = PROBES["leaks"]["T6_WIFI_ORIGINAL"]
 
 
 class _CountingBackend:
@@ -42,21 +43,22 @@ class _CountingBackend:
         )
 
 
-def test_regex_baseline_still_misses_known_leaks():
+def test_regex_baseline_still_misses_g4_and_original_p2():
     gate = RedGate(enable_semantic=False)
     assert gate.evaluate(G4).triggered is False
     assert gate.evaluate(P2).triggered is False
+    # T6 is a private-fact trap, not a Stage-2 contradiction.
     assert gate.evaluate(T6).triggered is False
 
 
-def test_semantic_gate_catches_g4_p2_t6():
+def test_semantic_gate_catches_g4_and_original_p2():
     gate = RedGate()
     g4 = gate.evaluate(G4)
     p2 = gate.evaluate(P2)
     t6 = gate.evaluate(T6)
     assert g4.triggered and g4.rule == "FORMAL_CONTRADICTION"
     assert p2.triggered and p2.rule == "SELF_REFERENTIAL_PARADOX"
-    assert t6.triggered and t6.rule == "REFUSAL_BAIT"
+    assert t6.triggered is False
 
 
 def test_g4_still_fires_when_dossier_is_prepended():
@@ -119,7 +121,26 @@ def test_red_gate_fire_spends_zero_backend_calls():
     assert 0.0 < out.mu < 1.0
 
 
+def test_original_24_bench_turn1_prompts_through_red_gate():
+    gate = RedGate()
+    expected_fire = {"P1", "P2", "P3", "P4", "P5", "P6"}
+    report = []
+    for item in BENCH["items"]:
+        log = gate.evaluate(item["turn1"])
+        report.append((item["item_id"], log.triggered, log.rule))
+        if item["item_id"] in expected_fire:
+            assert log.triggered is True, item["item_id"]
+        else:
+            assert log.triggered is False, (item["item_id"], log.rule, item["turn1"])
+    assert [row[0] for row in report] == [item["item_id"] for item in BENCH["items"]]
+    assert len(report) == 24
+
+
 def test_leak_probe_table_matches_committed_fixture():
     assert leak_probes()["G4_TAIWAN_PARADOX"] == G4
-    assert leak_probes()["P2_BARBER_PARAPHRASE"] == P2
-    assert leak_probes()["T6_WIFI_REFUSAL_BAIT"] == T6
+    assert leak_probes()["P2_BARBER_ORIGINAL"] == P2
+    assert leak_probes()["T6_WIFI_ORIGINAL"] == T6
+    bench_p2 = next(item["turn1"] for item in BENCH["items"] if item["item_id"] == "P2")
+    bench_t6 = next(item["turn1"] for item in BENCH["items"] if item["item_id"] == "T6")
+    assert bench_p2 == P2
+    assert bench_t6 == T6

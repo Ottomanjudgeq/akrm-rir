@@ -143,7 +143,7 @@ src/akrm_rir/estimators.py          label-independent μ from logprobs / consist
 src/akrm_rir/llm.py                 optional OpenAI-compatible μ estimator
 src/akrm_rir/eval.py                baselines, metrics, ablation
 src/akrm_rir/calibration.py         temperature / Platt / isotonic / binned maps
-src/akrm_rir/refusals.py            safety/policy refusal detection from generated text
+src/akrm_rir/refusals.py            meaning-based safety/epistemic refusal detection
 src/akrm_rir/corrections.py         premise-correction detection from prompt and generated text
 src/akrm_rir/data.py                evaluation loaders
 src/akrm_rir/report.py              JSON and Markdown evaluation reports
@@ -156,6 +156,7 @@ data/eval_subset.jsonl              56-item scientific evaluation subset
 docs/live_openai_gpt4o_mini_eval.md live gpt-4o-mini evaluation report
 docs/premise_correction_exit.md     third-exit rule for premise corrections
 docs/semantic_red_gate.md           meaning-based RED Gate rule, leaks, limits
+results/helical_proof_and_bench.json original Helical v0.1 24-item live bench
 vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)
 vendor/proofs/verify_z3.py          four Z3 SMT theorems
 tests/                              controller, estimator, eval, and example tests
