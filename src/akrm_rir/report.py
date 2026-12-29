@@ -58,6 +58,15 @@ def format_markdown(report: Dict[str, Any]) -> str:
         [
             "",
             f"Calibration method: `{cal.get('method')}`; fitted: `{cal.get('fitted')}`.",
+            (
+                f"Calibrated decision threshold: `{_fmt(cal.get('decision_threshold'))}`"
+                + (
+                    f" ({cal.get('decision_threshold_method')})"
+                    if cal.get("decision_threshold_method")
+                    else ""
+                )
+                + "."
+            ),
             "",
             "Selective accuracy is accuracy on answered prompts. Hallucination rate is",
             "the fraction of all prompts that received an unsupported answer.",

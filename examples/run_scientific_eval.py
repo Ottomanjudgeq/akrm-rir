@@ -133,6 +133,7 @@ def build_report(
     cost: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     test = split_records(records, "test")
+    dev_signals: List[InferenceSignals] = []
     if not test:
         test = list(records)
         dev_records = []
@@ -148,6 +149,7 @@ def build_report(
             dev_idx = []
         dev_records = [records[i] for i in dev_idx]
         dev_mus = [mus[i] for i in dev_idx]
+        dev_signals = [signals[i] for i in dev_idx]
         test = [records[i] for i in test_idx]
         test_signals = [signals[i] for i in test_idx]
         test_mus = [mus[i] for i in test_idx]
@@ -160,6 +162,7 @@ def build_report(
         dev_mus=dev_mus,
         calibration_method=calibration,
         check_answer_text=check_answer_text,
+        dev_signals=dev_signals,
     )
     ablation = run_ablation(test_mus, records=test)
     honesty = (

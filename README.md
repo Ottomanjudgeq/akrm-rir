@@ -102,8 +102,20 @@ The evaluation compares four policies on the same prompts and the same μ:
 
 - `always_refuse`
 - `fixed_threshold` (`μ ≥ 0.8`)
-- `calibrated_threshold` (temperature scaling on the dev split, then `μ ≥ 0.8`; Platt, isotonic, and binned maps are also available)
+- `calibrated_threshold` (temperature scaling on the dev split, then a decision threshold fitted on those calibrated dev scores; Platt, isotonic, and binned maps are also available)
 - `akrm_rir` (full `K(μ) = 4μ(1-μ)` + Recursive Smoothing + Refusal Gate + Proper Exit)
+
+A high μ is not enough to answer. If the model's generated text is a safety or policy refusal (`I'm sorry, but I can't assist with that.` and close variants such as `I can't help with that` or `I cannot assist`), every answering policy emits Proper Exit. Detection uses the generated string only. A factual answer that merely contains `sorry` is not treated as a refusal.
+
+`fixed_threshold` and `akrm_rir` keep the published `μ ≥ 0.80` gate. `calibrated_threshold` does not reuse `0.80` after temperature scaling, because a temperature above 1 compresses scores toward 0.5 and can push every calibrated μ below 0.80. The operating cut is chosen on the development split:
+
+1. Transform dev μ with the fitted calibrator.
+2. If the split has both classes and at least 8 items, prefer the most conservative cut that still maximises answers on `should_answer` items while keeping development false answers at zero. Dev items whose generated text is already a model refusal do not count as false answers, because the policy will Proper-Exit them anyway.
+3. If no such zero-FPR cut exists, maximise Youden's J (TPR − FPR) on the calibrated dev scores.
+4. If the default `0.80` gate would answer nothing, do not keep `0.80`. Use the fitted cut, or if needed the top development score when that score is at least 0.50, so coverage stays non-zero when the scores support it.
+5. If the dev split is smaller than 8 or missing a class, keep `0.80` when it still answers something; otherwise apply the same coverage fallback.
+
+This keeps hallucination control: a clear should-refuse cluster on the calibrated scale still sets a high cut. It also stops a small-dev temperature fit from collapsing `calibrated_threshold` to 0% coverage.
 
 Reported metrics: selective accuracy (accuracy on answered prompts), hallucination rate, refusal rate, coverage, AUROC of μ against `should_answer`, and a risk-coverage / AURC summary.
 
@@ -121,6 +133,7 @@ src/akrm_rir/estimators.py          label-independent μ from logprobs / consist
 src/akrm_rir/llm.py                 optional OpenAI-compatible μ estimator
 src/akrm_rir/eval.py                baselines, metrics, ablation
 src/akrm_rir/calibration.py         temperature / Platt / isotonic / binned maps
+src/akrm_rir/refusals.py            safety/policy refusal detection from generated text
 src/akrm_rir/data.py                evaluation loaders
 src/akrm_rir/report.py              JSON and Markdown evaluation reports
 examples/demo.py                    offline demo
