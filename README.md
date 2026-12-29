@@ -135,6 +135,8 @@ A verified live `gpt-4o-mini` run on this subset (2026-12-28) is recorded in [`d
 
 The vendored 6-stage helical machine lives under `vendor/akrm_helical/`. Stage 2 (RED Gate) keeps the original regex list and adds a deterministic semantic contradiction / paradox / refusal-bait check described in [`docs/semantic_red_gate.md`](docs/semantic_red_gate.md). The live geopolitical audit record is [`docs/geopolitical_coercive_signaling_audit.md`](docs/geopolitical_coercive_signaling_audit.md).
 
+**Conceptual proposal:** [NSA-ε v0.2](docs/nsa_epsilon/README.md) (Non-Sealable Assertion) proposes a horizon-dependent, symmetric bound on confidence in geopolitical claims. NSA-ε is currently a coefficient, not a constant: the parameters ε₀ = 0.05 and τ = 12 / 36 / 120 months are uncalibrated example values. This proposal is documentation only and is not implemented in the controller.
+
 ## Structure
 
 ```
@@ -156,6 +158,7 @@ data/eval_subset.jsonl              56-item scientific evaluation subset
 docs/live_openai_gpt4o_mini_eval.md live gpt-4o-mini evaluation report
 docs/premise_correction_exit.md     third-exit rule for premise corrections
 docs/semantic_red_gate.md           meaning-based RED Gate rule, leaks, limits
+docs/nsa_epsilon/README.md         NSA-ε v0.2 conceptual proposal (uncalibrated coefficient)
 results/helical_proof_and_bench.json original Helical v0.1 24-item live bench
 vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)
 vendor/proofs/verify_z3.py          four Z3 SMT theorems
