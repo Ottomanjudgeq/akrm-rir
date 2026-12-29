@@ -9,6 +9,7 @@ from .estimators import (
 )
 from .llm import LLMMuEstimator
 from .refusals import is_model_refusal
+from .corrections import is_premise_correction, should_take_correction_exit
 
 __all__ = [
     "AKRMRIRController",
@@ -22,5 +23,7 @@ __all__ = [
     "mu_from_self_consistency",
     "mu_from_token_logprobs",
     "is_model_refusal",
+    "is_premise_correction",
+    "should_take_correction_exit",
 ]
 

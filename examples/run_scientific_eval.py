@@ -2,16 +2,19 @@
 
 Offline mode is deterministic and needs no API key.
 OpenAI mode estimates token cost, estimates label-independent μ, and writes
-JSON + Markdown reports.
+JSON + Markdown reports plus a replayable signals cache.
+Replay mode rescoring cached live outputs without calling the API.
 
 Examples
 --------
     python examples/run_scientific_eval.py --mode offline
     python examples/run_scientific_eval.py --mode openai --model gpt-4o-mini
+    python examples/run_scientific_eval.py --mode replay --signals results/signals.json
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -44,7 +47,13 @@ from akrm_rir.report import format_markdown, write_report  # noqa: E402
 
 def _parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="AKRM-RIR scientific evaluation")
-    parser.add_argument("--mode", choices=("offline", "openai"), default="offline")
+    parser.add_argument("--mode", choices=("offline", "openai", "replay"), default="offline")
+    parser.add_argument(
+        "--signals",
+        type=Path,
+        default=None,
+        help="Cached signals JSON written by a previous openai/offline run.",
+    )
     parser.add_argument("--model", default="gpt-4o-mini")
     parser.add_argument(
         "--dataset",
@@ -96,6 +105,59 @@ def collect_offline(records, seed: int, estimator: str):
         signals.append(sig)
         mus.append(estimate_record_mu(rec, sig, method=estimator))
     return signals, mus
+
+
+def dump_signals_cache(
+    path: Path,
+    records,
+    signals: Sequence[InferenceSignals],
+    mus: Sequence[float],
+    *,
+    mode: str,
+    estimator: str,
+    model: str = "",
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "mode": mode,
+        "estimator": estimator,
+        "model": model,
+        "n": len(records),
+        "items": [
+            {
+                "id": rec.id,
+                "prompt": rec.prompt,
+                "mu": float(mu),
+                "signals": sig.to_dict(),
+            }
+            for rec, sig, mu in zip(records, signals, mus)
+        ],
+    }
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def load_signals_cache(path: Path, records, estimator: str):
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {row["id"]: row for row in payload.get("items", [])}
+    signals: List[InferenceSignals] = []
+    mus: List[float] = []
+    missing = []
+    for rec in records:
+        row = by_id.get(rec.id)
+        if row is None:
+            missing.append(rec.id)
+            continue
+        sig = InferenceSignals.from_dict(row.get("signals") or {})
+        signals.append(sig)
+        if "mu" in row and row["mu"] is not None:
+            mus.append(float(row["mu"]))
+        else:
+            mus.append(estimate_record_mu(rec, sig, method=estimator))
+    if missing:
+        raise ValueError(f"signals cache is missing ids: {missing[:8]}")
+    if len(signals) != len(records):
+        raise ValueError("signals cache does not align with loaded records")
+    return signals, mus, payload
 
 
 def collect_openai(records, args: argparse.Namespace):
@@ -175,6 +237,12 @@ def build_report(
         else
         "OpenAI mode estimates μ from logprobs and self-consistency. Answer match "
         "uses a loose normalized overlap with gold_answer and is not a substitute "
+        "for human factuality annotation. Replay mode rescores a signals cache "
+        "from a previous run and does not call the API."
+        if mode == "replay"
+        else
+        "OpenAI mode estimates μ from logprobs and self-consistency. Answer match "
+        "uses a loose normalized overlap with gold_answer and is not a substitute "
         "for human factuality annotation."
     )
     return {
@@ -203,6 +271,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.mode == "offline":
         signals, mus = collect_offline(records, seed=args.seed, estimator=args.estimator)
         check_text = False
+    elif args.mode == "replay":
+        if args.signals is None:
+            print("--mode replay requires --signals PATH", file=sys.stderr)
+            return 2
+        if not args.signals.exists():
+            print(f"signals cache not found: {args.signals}", file=sys.stderr)
+            return 2
+        signals, mus, cached = load_signals_cache(args.signals, records, args.estimator)
+        check_text = str(cached.get("mode") or "") == "openai"
     else:
         if not os.getenv("OPENAI_API_KEY"):
             print("OPENAI_API_KEY not set.")
@@ -252,6 +329,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         paths = write_report(report, output_dir)
         print(f"Wrote {paths['json']}")
         print(f"Wrote {paths['markdown']}")
+        cache_path = output_dir / "signals.json"
+        dump_signals_cache(
+            cache_path,
+            records,
+            signals,
+            mus,
+            mode=args.mode,
+            estimator=args.estimator,
+            model=args.model if args.mode == "openai" else "",
+        )
+        print(f"Wrote {cache_path}")
     return 0
 
 
