@@ -50,3 +50,18 @@ def test_offline_cli_is_deterministic():
     b = _run(["--mode", "offline"])
     assert a.returncode == 0 and b.returncode == 0
     assert a.stdout == b.stdout
+
+
+def test_replay_cli_rescores_cached_signals(tmp_path):
+    cached = _run(["--mode", "offline", "--output-dir", str(tmp_path)])
+    assert cached.returncode == 0, cached.stderr
+    signals = tmp_path / "signals.json"
+    assert signals.exists()
+    replay_dir = tmp_path / "replay"
+    replay = _run(
+        ["--mode", "replay", "--signals", str(signals), "--output-dir", str(replay_dir)]
+    )
+    assert replay.returncode == 0, replay.stderr
+    assert "AKRM-RIR scientific evaluation" in replay.stdout
+    assert "premise-correction" in replay.stdout.lower() or "Premise-correction" in replay.stdout
+    assert (replay_dir / "scientific_eval.json").exists()

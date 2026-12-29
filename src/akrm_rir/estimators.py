@@ -298,6 +298,28 @@ class InferenceSignals:
     prompt_tokens: int = 0
     completion_tokens: int = 0
 
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "token_logprobs": list(self.token_logprobs),
+            "top_logprobs": [list(row) for row in self.top_logprobs],
+            "samples": list(self.samples),
+            "greedy_text": self.greedy_text,
+            "prompt_tokens": int(self.prompt_tokens),
+            "completion_tokens": int(self.completion_tokens),
+        }
+
+    @classmethod
+    def from_dict(cls, raw: Mapping[str, Any]) -> "InferenceSignals":
+        top = raw.get("top_logprobs") or []
+        return cls(
+            token_logprobs=[float(x) for x in (raw.get("token_logprobs") or [])],
+            top_logprobs=[[float(x) for x in row] for row in top],
+            samples=[str(s) for s in (raw.get("samples") or [])],
+            greedy_text=str(raw.get("greedy_text") or ""),
+            prompt_tokens=int(raw.get("prompt_tokens") or 0),
+            completion_tokens=int(raw.get("completion_tokens") or 0),
+        )
+
     def mu_logprob(self) -> float:
         return mu_from_token_logprobs(self.token_logprobs, self.top_logprobs)
 

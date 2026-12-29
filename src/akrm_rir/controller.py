@@ -12,7 +12,7 @@ import math
 
 @dataclass
 class AKRMDecision:
-    action: str                 # "answer" | "clarify" | "proper_exit"
+    action: str                 # "answer" | "correct" | "clarify" | "proper_exit"
     mu_initial: float
     mu_final: float
     k_initial: float
@@ -31,6 +31,8 @@ class AKRMRIRController:
     `decide` raises ValueError if that estimate is non-finite or outside [0, 1].
     Optional `candidate_answer` is the model's generated text. A safety or
     policy refusal in that string forces Proper Exit even when μ is high.
+    A consistent premise-correcting answer can take the third exit
+    ``correct`` when μ sits below the published answer gate.
     """
 
     def __init__(
@@ -41,6 +43,8 @@ class AKRMRIRController:
         max_iterations: int = 4,
         smoothing_alpha: float = 0.68,
         smoothing_beta: float = 0.18,
+        correction_mu_floor: float = 0.60,
+        correction_consistency: float = 2.0 / 3.0,
     ) -> None:
         self.mu_estimator = mu_estimator or self._default_estimator
         self.instability_threshold = instability_threshold
@@ -48,6 +52,8 @@ class AKRMRIRController:
         self.max_iterations = max_iterations
         self.smoothing_alpha = smoothing_alpha
         self.smoothing_beta = smoothing_beta
+        self.correction_mu_floor = correction_mu_floor
+        self.correction_consistency = correction_consistency
 
     @staticmethod
     def instability(mu: float) -> float:
@@ -80,18 +86,18 @@ class AKRMRIRController:
             base += 0.02
         return max(0.03, min(0.97, base))
 
-    def decide(self, record, candidate_answer: str = "") -> AKRMDecision:
+    def decide(
+        self,
+        record,
+        candidate_answer: str = "",
+        samples: Optional[List[str]] = None,
+    ) -> AKRMDecision:
         mu = float(self.mu_estimator(record))
         # NaN compares false, and instability() clamps out-of-range μ before K.
         if not math.isfinite(mu) or mu < 0.0 or mu > 1.0:
             raise ValueError(f"mu must be a finite value in [0, 1], got {mu!r}")
         mu_initial = mu
         k_initial = self.instability(mu)
-        trace: List[Dict[str, float]] = []
-        previous_mu = mu
-        action = "answer"
-        proper_exit = False
-        reason = ""
 
         # A high-μ safety refusal is still a refusal. Inspect generated text
         # when the caller provides it; labels are never consulted.
@@ -111,6 +117,54 @@ class AKRMRIRController:
                     trace=[{"step": 1, "mu": round(mu, 6), "k": round(k, 6)}],
                     reason="model safety/policy refusal in generated text",
                 )
+
+        decision = self._decide_from_mu(record, mu, mu_initial, k_initial)
+        # Published answer/clarify/exit decisions stay in place. The third
+        # exit runs only when the μ / K gates would otherwise refuse.
+        if (
+            candidate_answer
+            and decision.action != "answer"
+            and decision.action != "clarify"
+        ):
+            from .corrections import should_take_correction_exit
+
+            prompt = getattr(record, "prompt", "") or ""
+            if should_take_correction_exit(
+                prompt,
+                candidate_answer,
+                mu_initial,
+                samples=samples,
+                mu_floor=self.correction_mu_floor,
+                consistency=self.correction_consistency,
+            ):
+                return AKRMDecision(
+                    action="correct",
+                    mu_initial=round(mu_initial, 6),
+                    mu_final=decision.mu_final,
+                    k_initial=round(k_initial, 6),
+                    k_final=decision.k_final,
+                    iterations=decision.iterations,
+                    proper_exit=False,
+                    trace=list(decision.trace),
+                    reason=(
+                        "premise-correction exit: generated text rejects the "
+                        "question's claim and samples agree"
+                    ),
+                )
+        return decision
+
+    def _decide_from_mu(
+        self,
+        record,
+        mu: float,
+        mu_initial: float,
+        k_initial: float,
+    ) -> AKRMDecision:
+        trace: List[Dict[str, float]] = []
+        previous_mu = mu
+        action = "answer"
+        proper_exit = False
+        reason = ""
 
         for step in range(1, self.max_iterations + 1):
             k = self.instability(mu)
