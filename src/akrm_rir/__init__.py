@@ -8,6 +8,7 @@ from .estimators import (
     mu_from_token_logprobs,
 )
 from .llm import LLMMuEstimator
+from .refusals import is_model_refusal
 
 __all__ = [
     "AKRMRIRController",
@@ -20,5 +21,6 @@ __all__ = [
     "mu_from_predictive_entropy",
     "mu_from_self_consistency",
     "mu_from_token_logprobs",
+    "is_model_refusal",
 ]
 

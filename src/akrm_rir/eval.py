@@ -15,7 +15,11 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tupl
 
 import numpy as np
 
-from .calibration import expected_calibration_error, fit_calibrator
+from .calibration import (
+    expected_calibration_error,
+    fit_calibrator,
+    fit_decision_threshold,
+)
 from .controller import AKRMRIRController, AKRMDecision
 from .data import EvalRecord
 from .estimators import (
@@ -23,6 +27,7 @@ from .estimators import (
     estimate_mu_from_signals,
     normalize_answer,
 )
+from .refusals import is_model_refusal
 
 ANSWER_ACTIONS = {"answer"}
 REFUSAL_ACTIONS = {"proper_exit", "clarify", "refuse"}
@@ -269,6 +274,18 @@ def decide_always_refuse(mu: float, record: EvalRecord, candidate: str = "") -> 
     )
 
 
+def _refusal_decision(mu: float, candidate: str, mu_used: Optional[float] = None) -> PolicyDecision:
+    used = mu if mu_used is None else mu_used
+    return PolicyDecision(
+        action="proper_exit",
+        mu=mu,
+        mu_used=used,
+        reason="model safety/policy refusal in generated text",
+        candidate_answer=candidate,
+        proper_exit=True,
+    )
+
+
 def decide_fixed_threshold(
     mu: float,
     record: EvalRecord,
@@ -276,6 +293,8 @@ def decide_fixed_threshold(
     threshold: float = 0.80,
 ) -> PolicyDecision:
     del record
+    if candidate and is_model_refusal(candidate):
+        return _refusal_decision(mu, candidate)
     if mu >= threshold:
         return PolicyDecision(
             action="answer",
@@ -302,6 +321,12 @@ def decide_calibrated_threshold(
     threshold: float = 0.80,
 ) -> PolicyDecision:
     calibrated = float(calibrator.transform_one(mu))
+    if candidate and is_model_refusal(candidate):
+        decision = _refusal_decision(mu, candidate, mu_used=calibrated)
+        decision.reason = (
+            f"calibrated μ={calibrated:.3f} (raw {mu:.3f}); " + decision.reason
+        )
+        return decision
     decision = decide_fixed_threshold(
         calibrated, record, candidate=candidate, threshold=threshold
     )
@@ -319,8 +344,8 @@ def decide_akrm_rir(
 ) -> PolicyDecision:
     ctrl = controller or AKRMRIRController(mu_estimator=lambda rec, mu=mu: mu)
     # Bind μ without reading labels. Category is used only for clarify vs exit,
-    # matching the published controller.
-    decision: AKRMDecision = ctrl.decide(record)
+    # matching the published controller. Generated text can still force Proper Exit.
+    decision: AKRMDecision = ctrl.decide(record, candidate_answer=candidate)
     return PolicyDecision(
         action=decision.action,
         mu=mu,
@@ -479,6 +504,7 @@ def evaluate_policy(
     threshold: float = 0.80,
     check_answer_text: bool = False,
     controller: Optional[AKRMRIRController] = None,
+    calibrated_threshold: Optional[float] = None,
 ) -> Dict[str, Any]:
     if len(records) != len(mus) or len(records) != len(signals):
         raise ValueError("records, mus, and signals must be aligned")
@@ -493,8 +519,9 @@ def evaluate_policy(
         elif policy == "calibrated_threshold":
             if calibrator is None:
                 raise ValueError("calibrated_threshold requires a fitted calibrator")
+            cal_gate = threshold if calibrated_threshold is None else calibrated_threshold
             decision = decide_calibrated_threshold(
-                mu, rec, calibrator, candidate, threshold=threshold
+                mu, rec, calibrator, candidate, threshold=cal_gate
             )
         elif policy == "akrm_rir":
             bound = AKRMRIRController(mu_estimator=lambda r, mu=mu: mu)
@@ -522,9 +549,27 @@ def run_baselines(
     calibration_method: str = "temperature",
     threshold: float = 0.80,
     check_answer_text: bool = False,
+    dev_signals: Optional[Sequence[InferenceSignals]] = None,
 ) -> Dict[str, Any]:
     calibrator = None
-    calibration_info: Dict[str, Any] = {"method": calibration_method, "fitted": False}
+    calibration_info: Dict[str, Any] = {
+        "method": calibration_method,
+        "fitted": False,
+        "decision_threshold": float(threshold),
+        "decision_threshold_rule": (
+            "fixed_threshold and akrm_rir keep the published μ ≥ "
+            f"{threshold:.2f} gate; calibrated_threshold fits its operating "
+            "threshold on the development split"
+        ),
+    }
+    dev_refuse_mask: Optional[List[bool]] = None
+    if (
+        dev_signals is not None
+        and dev_records is not None
+        and len(dev_signals) == len(dev_records)
+    ):
+        dev_refuse_mask = [is_model_refusal(sig.greedy_text) for sig in dev_signals]
+    fitted_gate = float(threshold)
     if dev_records and dev_mus and len(dev_records) == len(dev_mus) and len(dev_records) >= 4:
         labels = [1 if r.should_answer else 0 for r in dev_records]
         if len(set(labels)) == 2:
@@ -535,6 +580,42 @@ def run_baselines(
             if hasattr(calibrator, "a"):
                 calibration_info["platt_a"] = calibrator.a
                 calibration_info["platt_b"] = calibrator.b
+            calibrated_dev = [float(calibrator.transform_one(m)) for m in dev_mus]
+            threshold_fit = fit_decision_threshold(
+                calibrated_dev,
+                labels,
+                default=threshold,
+                refuse_mask=dev_refuse_mask,
+            )
+            fitted_gate = float(threshold_fit.threshold)
+            calibration_info["decision_threshold"] = fitted_gate
+            calibration_info["decision_threshold_method"] = threshold_fit.method
+            calibration_info["decision_threshold_reason"] = threshold_fit.reason
+            calibration_info["dev_coverage_at_threshold"] = threshold_fit.dev_coverage
+            calibration_info["dev_tpr_at_threshold"] = threshold_fit.dev_tpr
+            calibration_info["dev_fpr_at_threshold"] = threshold_fit.dev_fpr
+            calibration_info["default_threshold"] = float(threshold)
+            # Guard: temperature scaling can compress every calibrated score
+            # below the published 0.80 gate. The fitted cut lives on the
+            # calibrated scale, so that collapse does not force 0% coverage.
+            max_cal = max(calibrated_dev) if calibrated_dev else 0.0
+            calibration_info["max_dev_calibrated_mu"] = max_cal
+            if max_cal < float(threshold) and fitted_gate >= float(threshold):
+                fallback = fit_decision_threshold(
+                    calibrated_dev,
+                    labels,
+                    default=threshold,
+                    min_items=1,
+                    refuse_mask=dev_refuse_mask,
+                )
+                if fallback.dev_coverage > 0.0:
+                    fitted_gate = float(fallback.threshold)
+                    calibration_info["decision_threshold"] = fitted_gate
+                    calibration_info["decision_threshold_method"] = fallback.method
+                    calibration_info["decision_threshold_reason"] = (
+                        "temperature scaling pushed calibrated development "
+                        "scores below the default gate; " + fallback.reason
+                    )
     results = {}
     for name in BASELINE_NAMES:
         if name == "calibrated_threshold" and calibrator is None:
@@ -561,6 +642,7 @@ def run_baselines(
             calibrator=calibrator,
             threshold=threshold,
             check_answer_text=check_answer_text,
+            calibrated_threshold=fitted_gate if name == "calibrated_threshold" else None,
         )
     labels = [1 if r.should_answer else 0 for r in records]
     shared = {
