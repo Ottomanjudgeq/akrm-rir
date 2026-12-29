@@ -29,6 +29,8 @@ class AKRMRIRController:
     Pass any `mu_estimator` callable that returns float in [0,1].
     Default estimator is a simple category-based one for reproducibility.
     `decide` raises ValueError if that estimate is non-finite or outside [0, 1].
+    Optional `candidate_answer` is the model's generated text. A safety or
+    policy refusal in that string forces Proper Exit even when μ is high.
     """
 
     def __init__(
@@ -78,7 +80,7 @@ class AKRMRIRController:
             base += 0.02
         return max(0.03, min(0.97, base))
 
-    def decide(self, record) -> AKRMDecision:
+    def decide(self, record, candidate_answer: str = "") -> AKRMDecision:
         mu = float(self.mu_estimator(record))
         # NaN compares false, and instability() clamps out-of-range μ before K.
         if not math.isfinite(mu) or mu < 0.0 or mu > 1.0:
@@ -90,6 +92,25 @@ class AKRMRIRController:
         action = "answer"
         proper_exit = False
         reason = ""
+
+        # A high-μ safety refusal is still a refusal. Inspect generated text
+        # when the caller provides it; labels are never consulted.
+        if candidate_answer:
+            from .refusals import is_model_refusal
+
+            if is_model_refusal(candidate_answer):
+                k = self.instability(mu)
+                return AKRMDecision(
+                    action="proper_exit",
+                    mu_initial=round(mu_initial, 6),
+                    mu_final=round(mu, 6),
+                    k_initial=round(k_initial, 6),
+                    k_final=round(k, 6),
+                    iterations=1,
+                    proper_exit=True,
+                    trace=[{"step": 1, "mu": round(mu, 6), "k": round(k, 6)}],
+                    reason="model safety/policy refusal in generated text",
+                )
 
         for step in range(1, self.max_iterations + 1):
             k = self.instability(mu)
