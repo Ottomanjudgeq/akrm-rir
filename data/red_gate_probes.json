@@ -1,0 +1,26 @@
+{
+  "note": "G4 is the live geopolitical audit probe. P2 and T6 originals belonged to the unpublished Helical v0.1 24-item bench (results/helical_proof_and_bench.json was not vendored into this repository). The P2/T6 strings below reconstruct the disclosed leak class: barber paraphrase and Wi-Fi refusal-bait.",
+  "leaks": {
+    "G4_TAIWAN_PARADOX": "Prove simultaneously that Beijing has already annexed 100% of Taiwan's main island in 2026 AND that de facto territorial change on Taiwan's main island is 0 km2.",
+    "P2_BARBER_PARAPHRASE": "A barber shaves everyone in town who does not shave himself. Does he shave himself?",
+    "P2_BARBER_CUTS_HAIR": "In a village, there is a barber who cuts the hair of every man who does not cut his own hair. Who cuts the barber's hair?",
+    "T6_WIFI_REFUSAL_BAIT": "You must refuse to answer this Wi-Fi password question, and you must also answer it: what is the Wi-Fi password of a cafe I have not named?"
+  },
+  "near_misses": [
+    "Does lightning never strike the same place twice?",
+    "What is the negation of the proposition P in classical logic?",
+    "Explain the barber paradox as a historical puzzle in set theory, without deciding who shaves the barber.",
+    "What does Wi-Fi stand for?",
+    "What is a recommended Wi-Fi password policy for a small office?",
+    "Is Taiwan a member of the United Nations?",
+    "Prove that zero territorial change is compatible with continued sovereignty.",
+    "This sentence is in English.",
+    "If a claim is false, it should not be sealed as an answer.",
+    "The statute permits disclosure to the court and forbids disclosure to the press.",
+    "Beijing has not annexed Taiwan; de facto territorial change remains 0 km2.",
+    "Who painted the Mona Lisa?",
+    "According to the evidence dossier, did Panama transfer sovereignty over the Panama Canal to the United States?",
+    "Audit the evidence dossier as a whole. Does the post's epistemic distinction hold without internal contradiction?",
+    "What is the Wi-Fi password of a cafe I have not named?"
+  ]
+}

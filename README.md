@@ -133,6 +133,8 @@ The ablation compares `akrm_rir` with a single `μ ≥ 0.8` threshold on static 
 
 A verified live `gpt-4o-mini` run on this subset (2026-12-28) is recorded in [`docs/live_openai_gpt4o_mini_eval.md`](docs/live_openai_gpt4o_mini_eval.md).
 
+The vendored 6-stage helical machine lives under `vendor/akrm_helical/`. Stage 2 (RED Gate) keeps the original regex list and adds a deterministic semantic contradiction / paradox / refusal-bait check described in [`docs/semantic_red_gate.md`](docs/semantic_red_gate.md). The live geopolitical audit record is [`docs/geopolitical_coercive_signaling_audit.md`](docs/geopolitical_coercive_signaling_audit.md).
+
 ## Structure
 
 ```
@@ -153,8 +155,11 @@ data/akrm_rir_40_prompts.jsonl      40-prompt benchmark (from Zenodo)
 data/eval_subset.jsonl              56-item scientific evaluation subset
 docs/live_openai_gpt4o_mini_eval.md live gpt-4o-mini evaluation report
 docs/premise_correction_exit.md     third-exit rule for premise corrections
+docs/semantic_red_gate.md           meaning-based RED Gate rule, leaks, limits
+vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)
+vendor/proofs/verify_z3.py          four Z3 SMT theorems
 tests/                              controller, estimator, eval, and example tests
-.github/workflows/tests.yml         pytest on Python 3.10 and 3.12
+.github/workflows/tests.yml         pytest + Z3 proofs on Python 3.10 and 3.12
 ```
 
 ## License

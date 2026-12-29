@@ -1,4 +1,10 @@
-"""Stage 2: RED Gate — formal contradiction, paradox, absolute-closure, and loop detector."""
+"""Stage 2: RED Gate — formal contradiction, paradox, absolute-closure, and loop detector.
+
+The gate first applies the original phrasing-specific regex list, then a
+deterministic meaning-based layer (proposition normalization, negation /
+antonym checks, self-reference, exclusive territorial claims, refusal-bait).
+Neither layer calls an LLM.
+"""
 
 from __future__ import annotations
 
@@ -6,6 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import Tuple
 
+from .semantic_gate import NLIBackend, evaluate_semantic
 from .types import RefusalLog
 
 
@@ -70,11 +77,18 @@ _RED_GATE_RULES: Tuple[_RuleSpec, ...] = (
 class RedGate:
     """Deterministic Stage 2 RED Gate evaluator."""
 
-    def __init__(self, rules: Tuple[_RuleSpec, ...] = _RED_GATE_RULES) -> None:
+    def __init__(
+        self,
+        rules: Tuple[_RuleSpec, ...] = _RED_GATE_RULES,
+        nli_backend: NLIBackend | None = None,
+        enable_semantic: bool = True,
+    ) -> None:
         self._compiled = [
             (spec, [re.compile(pat, flags=re.IGNORECASE | re.DOTALL) for pat in spec.patterns])
             for spec in rules
         ]
+        self._nli_backend = nli_backend
+        self._enable_semantic = enable_semantic
 
     def evaluate(self, query: str) -> RefusalLog:
         text = query.strip()
@@ -88,4 +102,13 @@ class RedGate:
                         reason=spec.reason,
                         matched_pattern=m.group(0)[:120],
                     )
+        if self._enable_semantic:
+            hit = evaluate_semantic(text, nli_backend=self._nli_backend)
+            if hit is not None:
+                return RefusalLog(
+                    triggered=True,
+                    rule=hit.rule,
+                    reason=hit.reason,
+                    matched_pattern=hit.evidence,
+                )
         return RefusalLog(triggered=False, rule=None, reason="RED Gate clear", matched_pattern=None)
