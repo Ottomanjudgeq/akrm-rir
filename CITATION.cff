@@ -1,7 +1,5 @@
 cff-version: 1.2.0
-message: If you use this software, please cite this version of the software. The
-  software DOI will be added after Zenodo mints it. To cite the original method,
-  cite the preprint listed under preferred-citation.
+message: If you use this software, please cite it. The DOI 10.5281/zenodo.25779983 covers all versions. To cite the original method, cite the preprint listed under preferred-citation.
 type: software
 title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
   Language Model Inference"
@@ -9,6 +7,14 @@ authors:
   - family-names: Akın
     given-names: Enes
 version: 0.5.0
+doi: 10.5281/zenodo.25779983
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25779983
+    description: Concept DOI covering all versions of the software.
+  - type: doi
+    value: 10.5281/zenodo.25779984
+    description: DOI for software version 0.5.0.
 abstract: "AKRM-RIR (Recursive Instability Regulation) is a lightweight,
   model-agnostic Python framework for inference-time control of
   hallucination-aware language model generation. It estimates an epistemic

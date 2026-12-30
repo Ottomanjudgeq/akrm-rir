@@ -1,5 +1,7 @@
 # AKRM-RIR
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25779983.svg)](https://doi.org/10.5281/zenodo.25779983)
+
 **Recursive Instability Regulation** — inference-time control for hallucination-aware LM generation.
 
 - μ ∈ [0,1] epistemic reliability  
@@ -176,9 +178,12 @@ RELEASE_NOTES.md                    release notes
 
 Software (v0.5.0):
 
-> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.5.0) [Computer software]. https://github.com/Ottomanjudgeq/akrm-rir
+> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779984
 
-The software DOI will be added here after Zenodo mints it for the GitHub release. Until then, no software DOI has been assigned. Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
+- All versions (concept DOI): [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983). This DOI always resolves to the latest release.
+- v0.5.0 (version DOI): [10.5281/zenodo.25779984](https://doi.org/10.5281/zenodo.25779984).
+
+Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
 Original preprint:
 
