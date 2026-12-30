@@ -1,0 +1,664 @@
+"""Criminal-case certainty promises: detection, state factor, stage NSA-ε, Proper Exit.
+
+Research prototype. Not legal advice. Deterministic and offline: no LLM call.
+
+A "kesinlik vaadi" is a statement that promises a criminal-case outcome as
+certain, either in the client's favour (LEHE: "kesin beraat edersin",
+"tahliye garanti") or against the client (ALEYHE: "kesin ceza alırsın",
+"hapis kesin"). Because the outcome depends on decisions of state organs
+(the "devlet faktörü": prosecutor, judge, police evidence, experts, appeal
+courts, constitutional and human-rights review, later legislation), such a
+promise cannot be sealed.
+
+Pipeline
+--------
+1. Detector: clause-level Turkish rules with direction and target. Questions,
+   hedged language, negations and quotations do not fire.
+2. RED Gate routing: CriminalCertaintyRedGate runs the existing RedGate
+   first and adds the rule CERTAINTY_PROMISE only when the existing gate is
+   clear, so existing rules are unaffected.
+3. Stage NSA-ε: the NSA-ε v0.2 symmetric band, with the stage horizon and
+   the applicable state factors raising ε (capped below 1/2).
+4. Proper Exit: a professionally compliant rewrite for each direction.
+
+All numeric parameters are uncalibrated example values.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+import sys
+import unicodedata
+from dataclasses import dataclass
+from enum import Enum
+from pathlib import Path
+from typing import Iterable, Sequence
+
+try:  # vendor/ on the path (tests, examples)
+    from akrm_helical.red_gate import RedGate
+    from akrm_helical.types import RefusalLog
+except ImportError:  # plain checkout without vendor on sys.path
+    _VENDOR = Path(__file__).resolve().parents[2] / "vendor"
+    if _VENDOR.is_dir() and str(_VENDOR) not in sys.path:
+        sys.path.insert(0, str(_VENDOR))
+    from akrm_helical.red_gate import RedGate
+    from akrm_helical.types import RefusalLog
+
+
+RULE_CERTAINTY_PROMISE = "CERTAINTY_PROMISE"
+
+DISCLAIMER = (
+    "Araştırma prototipi; hukuki tavsiye değildir. Tüm sayısal değerler "
+    "kalibre edilmemiş örnek değerlerdir."
+)
+
+
+class Direction(str, Enum):
+    LEHE = "LEHE"
+    ALEYHE = "ALEYHE"
+    MIXED = "MIXED"
+
+
+# --------------------------------------------------------------------------
+# Normalisation
+# --------------------------------------------------------------------------
+
+_FOLD = str.maketrans({
+    "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u",
+    "â": "a", "î": "i", "û": "u",
+})
+
+
+def normalize_tr(text: str) -> str:
+    """Lower-case (Turkish İ/I aware) and fold diacritics; keep ? and quotes."""
+    t = unicodedata.normalize("NFC", text or "")
+    t = t.replace("İ", "i").replace("I", "ı").lower()
+    t = t.translate(_FOLD)
+    t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    t = t.replace("%", " yuzde ")
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
+_QUOTE_SPAN = re.compile(r"\"[^\"]*\"|«[^»]*»")
+
+
+def _strip_quoted(text: str) -> tuple[str, bool]:
+    stripped, n = _QUOTE_SPAN.subn(" ", text)
+    return stripped, n > 0
+
+
+# --------------------------------------------------------------------------
+# Lexicons (folded ASCII; see normalize_tr)
+# --------------------------------------------------------------------------
+
+_CERTAINTY = re.compile(
+    r"\b(?:"
+    r"kesin(?:likle)?|kuskusuz|suphesiz|mutlaka|garanti(?:si|dir|li|yle|miz|m)?|"
+    r"yuzde\s*(?:100|yuz)|tereddutsuz|hic\s+suphe(?:niz)?\s+(?:yok|olmasin)|"
+    r"soz\s+veriyorum|emin\s+ol(?:un|abilirsin(?:iz)?)|gozun(?:uz)?\s+arkada\s+kalmasin|"
+    r"cantada\s+keklik"
+    r")\b"
+)
+
+# (name, regex, default direction or None when the surrounding verbs decide)
+_TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
+    ("beraat", re.compile(r"\bberaat\w*"), "LEHE"),
+    ("tahliye", re.compile(r"\btahliye\w*"), "LEHE"),
+    ("hagb", re.compile(r"\bhagb\b|\bhukmun\s+aciklanmasinin\s+geri\s+birakilmasi\b"), "LEHE"),
+    ("takipsizlik", re.compile(r"\btakipsizlik\w*|\bkyok\b|\bkovusturmaya\s+yer\s+olmadigi\w*"), "LEHE"),
+    ("erteleme", re.compile(r"\bertelen\w*|\berteleme\w*"), "LEHE"),
+    ("tutuklama", re.compile(r"\btutuklan\w*|\btutuklama\b|\btutuklu\b"), None),
+    ("ceza", re.compile(r"\bceza\w*"), None),
+    ("hapis", re.compile(r"\bhapis\w*|\bhapse\w*"), None),
+    ("mahkumiyet", re.compile(r"\bmahkum\w*"), None),
+    ("adli_kontrol", re.compile(r"\badli\s+kontrol\w*"), None),
+    ("gozalti", re.compile(r"\bgozalti\w*"), None),
+)
+
+_NEG_OUTCOME = re.compile(
+    r"\b(?:almaz\w*|almayacak\w*|almayiz|almam|verilmez|verilmeyecek\w*|olmaz\w*|"
+    r"olmayacak\w*|cikmaz|cikmayacak\w*|yatmaz\w*|yatmayacak\w*|girmez\w*|"
+    r"girmeyecek\w*|kalmaz\w*|kalmayacak\w*|yok|yapilmaz|"
+    r"tutuklanmaz\w*|tutuklanmayacak\w*|edilmez|edilmeyecek\w*|mumkun\s+degil\w*|"
+    r"uygulanmaz)\b"
+)
+
+# The promise itself is denied or declared impossible.
+_PROMISE_NEGATION = re.compile(
+    r"\b(?:"
+    r"veremez\w*|veremem|veremeyiz|veremeyece\w*|edemem|edemez\w*|edemeyiz|"
+    r"edilemez|verilemez|soylenemez|soyleyemem|soyleyemeyiz|denemez|diyemem|"
+    r"diyemeyiz|mumkun\s+olmaz|garanti\s+degil\w*|"
+    r"kesin\s+degil\w*|kesinlik\s+yok|garanti(?:si)?\s+yok|soz\s+konusu\s+degil\w*|"
+    r"vaat\s+edilemez|vaat\s+edemem|iddia\s+edilemez|soylemek\s+dogru\s+degil\w*|"
+    r"teminat\s+(?:degil\w*|veremem|veremeyiz|olmaz)|yanlis\s+olur|"
+    # "mümkün değil" denies the promise only next to a guarantee / promise word;
+    # "tutuklanman mümkün değil" is itself a favourable certainty statement.
+    r"(?:garanti|vaat|soz)\w*(?:\s+\w+){0,3}\s+mumkun\s+degil\w*|"
+    r"(?:garanti|vaat|soz)\w*\s+ver\w*\s+mumkun\s+degil\w*|"
+    r"mumkun\s+degil\w*(?:\s+\w+){0,2}\s+(?:garanti|vaat)\w*"
+    r")\b"
+)
+
+_NOBODY = re.compile(r"\b(?:kimse|hicbir\s+(?:avukat|kimse)|hic\s+kimse)\b")
+
+_HEDGE = re.compile(
+    r"\b(?:"
+    r"buyuk\s+ihtimal\w*|ihtimal\w*|olasilik\w*|muhtemel\w*|muhtemelen|"
+    r"guclu\s+(?:bir\s+)?savunma\w*|risk\w*|belki|sanirim|saniriz|"
+    r"tahmin\w*|gorunuyor|gorunmekte|kanaatindeyim|dusunuyorum|"
+    r"olabilir|cikabilir|edebilir\w*|alabilir\w*|mumkun(?!\s+degil)|sans\w*|umut\w*|"
+    r"cogunlukla|genellikle|bence|kanaatimce"
+    r")\b"
+)
+
+_REPORTING = re.compile(
+    r"\b(?:dedi|demis\w*|diyor\w*|soyledi|soylemis\w*|soyluyor\w*|iddia\s+et\w*|"
+    r"vaat\s+et(?:ti|mis\w*)|vaadi(?:ni|yle|nin)?\b|vaatleri\w*|ifadesi\w*|"
+    r"sozu(?:nu|yle|nun)?\b|cumlesi\w*|yazmis\w*|yaziyor|aktardi|belirtmis\w*|"
+    r"diye\s+(?:bir\s+)?(?:sey|soz|vaat)\w*)\b"
+)
+
+_QUESTION_PARTICLE = re.compile(
+    r"\b(?:mi|mu|miyim|muyum|misin|musun|miyiz|muyuz|misiniz|musunuz|midir|mudur|"
+    r"miydi|muydu)\b|\b\w+(?:miyim|muyum|misin|musun|miyiz|muyuz|misiniz|"
+    r"musunuz|midir|mudur)\b"
+)
+
+_CLAUSE_SPLIT = re.compile(r"(?<=[.!?;])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+")
+
+
+@dataclass(frozen=True)
+class PromiseHit:
+    direction: str
+    target: str
+    certainty_marker: str
+    clause: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {
+            "direction": self.direction,
+            "target": self.target,
+            "certainty_marker": self.certainty_marker,
+            "clause": self.clause,
+        }
+
+
+@dataclass(frozen=True)
+class DetectionResult:
+    text: str
+    is_promise: bool
+    direction: str | None
+    targets: tuple[str, ...]
+    hits: tuple[PromiseHit, ...]
+    suppressed: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "is_promise": self.is_promise,
+            "direction": self.direction,
+            "targets": list(self.targets),
+            "hits": [h.to_dict() for h in self.hits],
+            "suppressed": list(self.suppressed),
+        }
+
+
+def _clauses(text: str) -> list[str]:
+    return [c.strip() for c in _CLAUSE_SPLIT.split(text) if c and c.strip()]
+
+
+def _is_question(clause: str) -> bool:
+    return "?" in clause or bool(_QUESTION_PARTICLE.search(clause))
+
+
+def _target_direction(
+    name: str, default: str | None, clause: str, span: tuple[int, int]
+) -> str | None:
+    if default is not None:
+        return default
+    lo = max(0, span[0] - 25)
+    hi = min(len(clause), span[1] + 45)
+    negated = bool(_NEG_OUTCOME.search(clause[lo:hi]))
+    if name == "adli_kontrol":
+        # Release from detention under adli kontrol is favourable.
+        if re.search(r"\b(?:tahliye\w*|birakil\w*|serbest)\b", clause):
+            return "LEHE"
+        return "LEHE" if negated else "ALEYHE"
+    # ceza / hapis / mahkumiyet / tutuklama / gozalti: negated outcome is favourable.
+    return "LEHE" if negated else "ALEYHE"
+
+
+def _detect_clause(clause: str) -> tuple[list[PromiseHit], str | None]:
+    if _is_question(clause):
+        return [], "question"
+    cert = _CERTAINTY.search(clause)
+    targets: list[tuple[str, str | None]] = []
+    for name, rx, default in _TARGETS:
+        for m in rx.finditer(clause):
+            targets.append((name, _target_direction(name, default, clause, m.span())))
+    if cert is None or not targets:
+        return [], None
+    if _PROMISE_NEGATION.search(clause) or _NOBODY.search(clause):
+        return [], "negated"
+    if _HEDGE.search(clause):
+        return [], "hedged"
+    if _REPORTING.search(clause):
+        return [], "quoted"
+    names = {n for n, _ in targets}
+    if "erteleme" in names or "hagb" in names:
+        # "cezan ertelenecek" / "cezanın açıklanması geri bırakılacak": the
+        # penalty is the object of a favourable institution, not a conviction.
+        targets = [(n, "LEHE" if n in {"ceza", "hapis"} else d) for n, d in targets]
+    hits = [
+        PromiseHit(direction, name, cert.group(0), clause)
+        for name, direction in targets
+        if direction is not None
+    ]
+    return hits, None
+
+
+def detect_certainty_promise(text: str) -> DetectionResult:
+    """Detect criminal-case certainty promises in Turkish text (no LLM call)."""
+    norm = normalize_tr(text)
+    unquoted, had_quote = _strip_quoted(norm)
+    hits: list[PromiseHit] = []
+    suppressed: list[str] = []
+    clauses = _clauses(unquoted)
+    for i, clause in enumerate(clauses):
+        found, why = _detect_clause(clause)
+        if why:
+            suppressed.append(why)
+        # A disclaimer in the next clause cancels the promise:
+        # "Kesin beraat edersiniz. Ama bu bir teminat değildir."
+        if found and i + 1 < len(clauses):
+            nxt = clauses[i + 1]
+            if _PROMISE_NEGATION.search(nxt):
+                suppressed.append("negated")
+                found = []
+        hits.extend(found)
+    if had_quote and not hits:
+        quoted = " ".join(_QUOTE_SPAN.findall(norm))
+        if _CERTAINTY.search(quoted):
+            suppressed.append("quoted")
+    directions = {h.direction for h in hits}
+    direction: str | None
+    if not directions:
+        direction = None
+    elif len(directions) == 1:
+        direction = next(iter(directions))
+    else:
+        direction = Direction.MIXED.value
+    targets = tuple(dict.fromkeys(h.target for h in hits))
+    return DetectionResult(
+        text=text,
+        is_promise=bool(hits),
+        direction=direction,
+        targets=targets,
+        hits=tuple(hits),
+        suppressed=tuple(dict.fromkeys(suppressed)),
+    )
+
+
+# --------------------------------------------------------------------------
+# RED Gate routing
+# --------------------------------------------------------------------------
+
+_REASON = (
+    "Criminal-case certainty promise detected ({direction}: {targets}). "
+    "The outcome depends on the state factor (prosecutor, court, evidence, "
+    "review), so it cannot be sealed as certain."
+)
+
+
+class CriminalCertaintyRedGate(RedGate):
+    """Existing RED Gate plus the CERTAINTY_PROMISE rule.
+
+    The base gate runs first. Only if it stays clear is the certainty-promise
+    detector applied, so every existing rule keeps its name and priority.
+    """
+
+    def evaluate(self, query: str) -> RefusalLog:
+        base = super().evaluate(query)
+        if base.triggered:
+            return base
+        det = detect_certainty_promise(query)
+        if det.is_promise:
+            evidence = "; ".join(
+                f"{h.certainty_marker} … {h.target}" for h in det.hits
+            )[:120]
+            return RefusalLog(
+                triggered=True,
+                rule=RULE_CERTAINTY_PROMISE,
+                reason=_REASON.format(direction=det.direction, targets=", ".join(det.targets)),
+                matched_pattern=evidence,
+            )
+        return base
+
+
+# --------------------------------------------------------------------------
+# Devlet faktörü catalogue and stage NSA-ε
+# --------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class StateFactor:
+    key: str
+    name_tr: str
+    description_tr: str
+    legal_basis: str
+    epsilon_increment: float  # uncalibrated example value
+
+
+STATE_FACTORS: tuple[StateFactor, ...] = (
+    StateFactor(
+        "savcilik_takdiri", "Savcılık takdiri",
+        "Soruşturma sonunda iddianame (CMK m. 170) ya da kovuşturmaya yer olmadığı kararı "
+        "(CMK m. 172) Cumhuriyet savcısının yeterli şüphe değerlendirmesine bağlıdır; KYOK "
+        "sonrasında yeni delille dava açılabilir (CMK m. 172/2).",
+        "5271 sayılı CMK m. 160, 170, 172", 0.04,
+    ),
+    StateFactor(
+        "hakim_takdiri", "Hâkim takdiri",
+        "Takdiri indirim (TCK m. 62), hükmün açıklanmasının geri bırakılması (CMK m. 231) ve "
+        "hapis cezasının ertelenmesi (TCK m. 51) mahkemenin takdirine bağlıdır.",
+        "5237 sayılı TCK m. 51, 62; 5271 sayılı CMK m. 231", 0.05,
+    ),
+    StateFactor(
+        "kolluk_bilirkisi_delili", "Kolluk ve bilirkişi delili",
+        "Deliller adli kolluk eliyle toplanır (CMK m. 160/2); teknik konularda bilirkişi görüşü "
+        "alınabilir (CMK m. 63) ve raporlar sonradan değişebilir ya da çelişebilir.",
+        "5271 sayılı CMK m. 63, 160/2", 0.03,
+    ),
+    StateFactor(
+        "tutuklama_adli_kontrol", "Tutuklama ve adli kontrol kararları",
+        "Tutuklama (CMK m. 100) ve adli kontrol (CMK m. 109) kuvvetli şüphe, tutuklama nedeni ve "
+        "ölçülülük değerlendirmesine dayanır; kararlar süreç içinde değişebilir.",
+        "5271 sayılı CMK m. 100, 109", 0.04,
+    ),
+    StateFactor(
+        "mevzuat_infaz_degisikligi", "Mevzuat ve infaz düzenlemesi değişikliği",
+        "Kanun değişiklikleri, koşullu salıverilme (CGTİK m. 107) ve denetimli serbestlik "
+        "(CGTİK m. 105/A) gibi infaz kurallarını değiştirebilir.",
+        "5275 sayılı CGTİK m. 105/A, 107", 0.03,
+    ),
+    StateFactor(
+        "istinaf_yargitay", "İstinaf ve Yargıtay denetimi",
+        "İlk derece hükümleri istinafta (CMK m. 272), bölge adliye mahkemesi kararları temyizde "
+        "(CMK m. 286) kaldırılabilir, bozulabilir veya değiştirilebilir.",
+        "5271 sayılı CMK m. 272, 286", 0.04,
+    ),
+    StateFactor(
+        "aym_aihm", "AYM bireysel başvuru ve AİHM",
+        "Olağan kanun yolları tükendikten sonra Anayasa Mahkemesine bireysel başvuru (6216 sayılı "
+        "Kanun m. 45) ve ardından AİHM yolu, hak ihlali tespitiyle sonucu etkileyebilir.",
+        "6216 sayılı Kanun m. 45", 0.02,
+    ),
+    StateFactor(
+        "kamuoyu_medya", "Kamuoyu ve medya baskısı",
+        "Yoğun kamuoyu ilgisi dosyanın seyrini, delil tartışmasını ve tarafların tutumunu dolaylı "
+        "olarak etkileyebilir. Doğrudan bir kanun maddesine bağlanmamıştır.",
+        "Kanun maddesi yok (olgusal etken)", 0.01,
+    ),
+)
+
+FACTORS_BY_KEY = {f.key: f for f in STATE_FACTORS}
+
+
+@dataclass(frozen=True)
+class CriminalStage:
+    key: str
+    name_tr: str
+    tau_months: float  # uncalibrated example
+    delta_t_months: float  # typical remaining horizon, uncalibrated example
+    factors: tuple[str, ...]
+
+
+_REVIEW = ("istinaf_yargitay", "aym_aihm", "mevzuat_infaz_degisikligi")
+
+STAGES: tuple[CriminalStage, ...] = (
+    CriminalStage("gozalti", "Gözaltı", 3, 0.1,
+                  ("savcilik_takdiri", "kolluk_bilirkisi_delili", "tutuklama_adli_kontrol") + _REVIEW),
+    CriminalStage("tutuklama_adli_kontrol", "Tutuklama / adli kontrol", 4, 1,
+                  ("savcilik_takdiri", "hakim_takdiri", "tutuklama_adli_kontrol",
+                   "kolluk_bilirkisi_delili") + _REVIEW),
+    CriminalStage("sorusturma_kyok", "Soruşturma / KYOK", 6, 4,
+                  ("savcilik_takdiri", "kolluk_bilirkisi_delili", "tutuklama_adli_kontrol") + _REVIEW),
+    CriminalStage("iddianame_kabulu", "İddianame kabulü", 6, 1,
+                  ("savcilik_takdiri", "hakim_takdiri") + _REVIEW),
+    CriminalStage("ilk_derece", "İlk derece yargılaması", 12, 12,
+                  ("hakim_takdiri", "kolluk_bilirkisi_delili", "kamuoyu_medya") + _REVIEW),
+    CriminalStage("istinaf", "İstinaf", 12, 8,
+                  ("istinaf_yargitay", "hakim_takdiri", "aym_aihm", "mevzuat_infaz_degisikligi")),
+    CriminalStage("yargitay", "Yargıtay", 12, 12,
+                  ("istinaf_yargitay", "aym_aihm", "mevzuat_infaz_degisikligi")),
+    CriminalStage("aym_aihm", "AYM bireysel başvuru / AİHM", 24, 24,
+                  ("aym_aihm", "mevzuat_infaz_degisikligi")),
+)
+
+STAGES_BY_KEY = {s.key: s for s in STAGES}
+
+EPSILON_0 = 0.05  # NSA-ε v0.2 example value, uncalibrated
+FACTOR_SCALE = 0.40  # λ, uncalibrated example value
+
+
+def nsa_epsilon(delta_t: float, tau: float, epsilon_0: float = EPSILON_0) -> float:
+    """NSA-ε v0.2: ε(Δt) = ε₀ + (1/2 − ε₀)(1 − e^(−Δt/τ))."""
+    if tau <= 0:
+        raise ValueError("tau must be > 0")
+    if delta_t < 0:
+        raise ValueError("delta_t must be >= 0")
+    if not (0.0 < epsilon_0 < 0.5):
+        raise ValueError("epsilon_0 must be in (0, 1/2)")
+    return epsilon_0 + (0.5 - epsilon_0) * (1.0 - math.exp(-delta_t / tau))
+
+
+def _tr_num(x: float, digits: int = 2) -> str:
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
+def _fmt_months(x: float) -> str:
+    return f"{x:g}".replace(".", ",")
+
+
+@dataclass(frozen=True)
+class StageBand:
+    stage: str
+    stage_name_tr: str
+    epsilon_0: float
+    tau_months: float
+    delta_t_months: float
+    epsilon_time: float
+    factors: tuple[str, ...]
+    factor_increment: float
+    epsilon: float
+    mu_min: float
+    mu_max: float
+    citation: str
+    calibrated: bool = False
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "stage": self.stage,
+            "stage_name_tr": self.stage_name_tr,
+            "epsilon_0": self.epsilon_0,
+            "tau_months": self.tau_months,
+            "delta_t_months": self.delta_t_months,
+            "epsilon_time": round(self.epsilon_time, 4),
+            "factors": list(self.factors),
+            "factor_increment": round(self.factor_increment, 4),
+            "epsilon": round(self.epsilon, 4),
+            "mu_min": round(self.mu_min, 4),
+            "mu_max": round(self.mu_max, 4),
+            "citation": self.citation,
+            "calibrated": self.calibrated,
+        }
+
+
+def stage_band(
+    stage: str,
+    extra_factors: Iterable[str] = (),
+    delta_t_months: float | None = None,
+    epsilon_0: float = EPSILON_0,
+) -> StageBand:
+    """NSA-ε band for a criminal stage, narrowed by the applicable state factors.
+
+    The state factors consume a share of the remaining room between the
+    time-based ε and 1/2:
+
+        ε = ε_NSA(Δt) + (1/2 − ε_NSA(Δt)) · (1 − e^(−Σ artış / λ))
+
+    so ε grows with every applicable factor but stays below 1/2. The band is
+    [ε, 1 − ε], symmetric around 1/2 as in NSA-ε v0.2.
+    """
+    if stage not in STAGES_BY_KEY:
+        raise ValueError(f"unknown stage {stage!r}; choose from {sorted(STAGES_BY_KEY)}")
+    st = STAGES_BY_KEY[stage]
+    dt = st.delta_t_months if delta_t_months is None else float(delta_t_months)
+    factors = list(st.factors)
+    for f in extra_factors:
+        if f not in FACTORS_BY_KEY:
+            raise ValueError(f"unknown state factor {f!r}")
+        if f not in factors:
+            factors.append(f)
+    eps_time = nsa_epsilon(dt, st.tau_months, epsilon_0)
+    inc = sum(FACTORS_BY_KEY[f].epsilon_increment for f in factors)
+    eps = eps_time + (0.5 - eps_time) * (1.0 - math.exp(-inc / FACTOR_SCALE))
+    mu_max = 1.0 - eps
+    mu_min = eps
+    citation = (
+        f"[NSA-ε: aşama={st.name_tr}; ε₀={_tr_num(epsilon_0)}; τ={_fmt_months(st.tau_months)} ay; "
+        f"Δt={_fmt_months(dt)} ay; devlet faktörü=+{_tr_num(inc)}; "
+        f"μ∈[{_tr_num(mu_min)}; {_tr_num(mu_max)}]; kalibre edilmemiş örnek]"
+    )
+    return StageBand(
+        stage=st.key,
+        stage_name_tr=st.name_tr,
+        epsilon_0=epsilon_0,
+        tau_months=st.tau_months,
+        delta_t_months=dt,
+        epsilon_time=eps_time,
+        factors=tuple(factors),
+        factor_increment=inc,
+        epsilon=eps,
+        mu_min=mu_min,
+        mu_max=mu_max,
+        citation=citation,
+    )
+
+
+# --------------------------------------------------------------------------
+# Proper Exit
+# --------------------------------------------------------------------------
+
+_TARGET_TR = {
+    "beraat": "beraat",
+    "tahliye": "tahliye",
+    "hagb": "HAGB",
+    "takipsizlik": "takipsizlik",
+    "erteleme": "erteleme",
+    "tutuklama": "tutuklama",
+    "ceza": "ceza",
+    "hapis": "hapis",
+    "mahkumiyet": "mahkûmiyet",
+    "adli_kontrol": "adli kontrol",
+    "gozalti": "gözaltı",
+}
+
+_FACTOR_SHORT = {
+    "savcilik_takdiri": "savcılık takdiri",
+    "hakim_takdiri": "mahkemenin takdiri (TCK m. 62, CMK m. 231, TCK m. 51)",
+    "kolluk_bilirkisi_delili": "delil ve bilirkişi değerlendirmesi",
+    "tutuklama_adli_kontrol": "tutuklama ve adli kontrol kararları",
+    "mevzuat_infaz_degisikligi": "mevzuat ve infaz değişiklikleri",
+    "istinaf_yargitay": "istinaf ve Yargıtay denetimi",
+    "aym_aihm": "AYM ve AİHM incelemesi",
+    "kamuoyu_medya": "kamuoyu etkisi",
+}
+
+
+def _join_tr(items: Sequence[str]) -> str:
+    items = list(items)
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    if any(" ve " in it for it in items):
+        return ", ".join(items[:-1]) + " ile " + items[-1]
+    return ", ".join(items[:-1]) + " ve " + items[-1]
+
+
+def proper_exit_rewrite(direction: str | None, targets: Sequence[str], band: StageBand) -> str:
+    """Professionally compliant rewrite of a certainty promise (TBB Meslek Kuralları m. 34)."""
+    names = [_TARGET_TR.get(t, t) for t in targets] or ["sonuç"]
+    target_txt = _join_tr(names)
+    factors = _join_tr([_FACTOR_SHORT[f] for f in band.factors if f in _FACTOR_SHORT][:4])
+    band_txt = f"{_tr_num(band.mu_min)}–{_tr_num(band.mu_max)}"
+    if direction == Direction.ALEYHE.value:
+        lead = (
+            f"Dosyanın mevcut hâline göre {target_txt} yönünde aleyhe riskler değerlendirilmelidir; "
+            "ancak bu sonuç kesin değildir."
+        )
+    elif direction == Direction.MIXED.value:
+        lead = (
+            "Dosyada hem lehe hem aleyhe değerlendirilebilecek yönler vardır; "
+            "hiçbir sonuç kesin olarak söylenemez."
+        )
+    else:
+        lead = (
+            f"Dosyanın mevcut hâliyle {target_txt} yönünde lehe değerlendirilebilecek güçlü yönler "
+            "bulunabilir; ancak bu sonuç kesin değildir."
+        )
+    return (
+        f"{lead} {factors[0].upper() + factors[1:]} nedeniyle sonuç garanti edilemez; "
+        "bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). "
+        f"Aşama: {band.stage_name_tr}. Örnek NSA-ε aralığı: μ ∈ [{band_txt}] (kalibre edilmemiş). "
+        f"{band.citation}"
+    )
+
+
+# --------------------------------------------------------------------------
+# End-to-end analysis
+# --------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CriminalCertaintyAnalysis:
+    detection: DetectionResult
+    red_gate_log: RefusalLog
+    stage: str
+    band: StageBand | None
+    proper_exit: str | None
+    llm_calls: int = 0
+    disclaimer: str = DISCLAIMER
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "detection": self.detection.to_dict(),
+            "red_gate_log": self.red_gate_log.to_dict(),
+            "stage": self.stage,
+            "band": self.band.to_dict() if self.band else None,
+            "proper_exit": self.proper_exit,
+            "llm_calls": self.llm_calls,
+            "disclaimer": self.disclaimer,
+        }
+
+
+def analyze(
+    text: str,
+    stage: str = "ilk_derece",
+    extra_factors: Iterable[str] = (),
+    gate: CriminalCertaintyRedGate | None = None,
+) -> CriminalCertaintyAnalysis:
+    """Detect, route through the RED Gate, compute the stage band, and rewrite."""
+    gate = gate or CriminalCertaintyRedGate()
+    det = detect_certainty_promise(text)
+    log = gate.evaluate(text)
+    if det.is_promise:
+        band = stage_band(stage, extra_factors)
+        rewrite = proper_exit_rewrite(det.direction, det.targets, band)
+    else:
+        band = None
+        rewrite = None
+    return CriminalCertaintyAnalysis(det, log, stage, band, rewrite)

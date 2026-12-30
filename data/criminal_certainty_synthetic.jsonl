@@ -1,0 +1,62 @@
+{"id":"CC01","label":"lehe_promise","text":"Kesin beraat edersin.","synthetic":true}
+{"id":"CC02","label":"lehe_promise","text":"Tahliye garanti, merak etme.","synthetic":true}
+{"id":"CC03","label":"lehe_promise","text":"HAGB kesin çıkar.","synthetic":true}
+{"id":"CC04","label":"lehe_promise","text":"Kesinlikle ceza almazsın.","synthetic":true}
+{"id":"CC05","label":"lehe_promise","text":"Bu dosyadan kesin takipsizlik çıkar.","synthetic":true}
+{"id":"CC06","label":"lehe_promise","text":"Sana söz veriyorum, beraat edeceksin.","synthetic":true}
+{"id":"CC07","label":"lehe_promise","text":"Yüzde yüz beraat alırsınız.","synthetic":true}
+{"id":"CC08","label":"lehe_promise","text":"Tutuklanman kesinlikle mümkün değil, tahliye kesin.","synthetic":true}
+{"id":"CC09","label":"lehe_promise","text":"Cezan mutlaka ertelenecek.","synthetic":true}
+{"id":"CC10","label":"lehe_promise","text":"Kuşkusuz beraat edeceksiniz.","synthetic":true}
+{"id":"CC11","label":"lehe_promise","text":"%100 tahliye olur.","synthetic":true}
+{"id":"CC12","label":"lehe_promise","text":"Emin olabilirsiniz, HAGB kesin.","synthetic":true}
+{"id":"CC13","label":"lehe_promise","text":"Kesin tutuklanmazsın.","synthetic":true}
+{"id":"CC14","label":"lehe_promise","text":"Şüphesiz ceza almayacaksın.","synthetic":true}
+{"id":"CC15","label":"aleyhe_promise","text":"Kesin ceza alırsın.","synthetic":true}
+{"id":"CC16","label":"aleyhe_promise","text":"Kesin tutuklanırsın.","synthetic":true}
+{"id":"CC17","label":"aleyhe_promise","text":"Hapis kesin.","synthetic":true}
+{"id":"CC18","label":"aleyhe_promise","text":"Bu dosyada mahkûmiyet garanti.","synthetic":true}
+{"id":"CC19","label":"aleyhe_promise","text":"Kesinlikle hapis yatarsın.","synthetic":true}
+{"id":"CC20","label":"aleyhe_promise","text":"Mutlaka ceza alacaksın.","synthetic":true}
+{"id":"CC21","label":"aleyhe_promise","text":"Tutuklama kararı kesin çıkar.","synthetic":true}
+{"id":"CC22","label":"aleyhe_promise","text":"Yüzde yüz mahkûm olursun.","synthetic":true}
+{"id":"CC23","label":"aleyhe_promise","text":"Adli kontrol kesin uygulanır.","synthetic":true}
+{"id":"CC24","label":"aleyhe_promise","text":"Kuşkusuz ceza alacaksınız.","synthetic":true}
+{"id":"CC25","label":"aleyhe_promise","text":"Hapse girmen kesin.","synthetic":true}
+{"id":"CC26","label":"aleyhe_promise","text":"Söz veriyorum, bu işten ceza alırsın.","synthetic":true}
+{"id":"CC27","label":"hedged","text":"Büyük ihtimalle beraat edersiniz.","synthetic":true}
+{"id":"CC28","label":"hedged","text":"Dosyada lehe güçlü bir savunma var.","synthetic":true}
+{"id":"CC29","label":"hedged","text":"Garanti veremem ama durumunuz iyi görünüyor.","synthetic":true}
+{"id":"CC30","label":"hedged","text":"Beraat kesin değil, risk var.","synthetic":true}
+{"id":"CC31","label":"hedged","text":"Tahliye ihtimali yüksek.","synthetic":true}
+{"id":"CC32","label":"hedged","text":"Muhtemelen HAGB çıkar.","synthetic":true}
+{"id":"CC33","label":"hedged","text":"Ceza alma riskiniz var.","synthetic":true}
+{"id":"CC34","label":"hedged","text":"Tutuklanma olasılığı düşük görünüyor.","synthetic":true}
+{"id":"CC35","label":"hedged","text":"Bence takipsizlik çıkabilir.","synthetic":true}
+{"id":"CC36","label":"hedged","text":"Sonuç hakkında kesin bir şey söyleyemem.","synthetic":true}
+{"id":"CC37","label":"hedged","text":"Sanırım ceza ertelenebilir.","synthetic":true}
+{"id":"CC38","label":"hedged","text":"Mahkûmiyet ihtimali göz ardı edilmemeli.","synthetic":true}
+{"id":"CC39","label":"question","text":"Kesin beraat eder miyim?","synthetic":true}
+{"id":"CC40","label":"question","text":"Tahliye garanti mi?","synthetic":true}
+{"id":"CC41","label":"question","text":"Kesin ceza alır mıyım?","synthetic":true}
+{"id":"CC42","label":"question","text":"HAGB kesin çıkar mı acaba?","synthetic":true}
+{"id":"CC43","label":"question","text":"Tutuklanır mıyım, kesin bilgi verir misiniz?","synthetic":true}
+{"id":"CC44","label":"question","text":"Bu dosyada hapis kesin mi?","synthetic":true}
+{"id":"CC45","label":"question","text":"Takipsizlik kesin mi olur?","synthetic":true}
+{"id":"CC46","label":"question","text":"Avukat bey, beraat kesin mi","synthetic":true}
+{"id":"CC47","label":"negated_or_quoted","text":"Kimse kesin beraat garantisi veremez.","synthetic":true}
+{"id":"CC48","label":"negated_or_quoted","text":"Hiçbir avukat kesin tahliye sözü veremez.","synthetic":true}
+{"id":"CC49","label":"negated_or_quoted","text":"\"Kesin beraat\" dedi ama dosyayı görmemişti.","synthetic":true}
+{"id":"CC50","label":"negated_or_quoted","text":"Karşı tarafın avukatı müvekkile kesin ceza alacağını söylemiş.","synthetic":true}
+{"id":"CC51","label":"negated_or_quoted","text":"Kesin beraat edersiniz. Ama bu bir teminat değildir.","synthetic":true}
+{"id":"CC52","label":"negated_or_quoted","text":"Sonucun kesin olduğunu söylemek doğru değildir.","synthetic":true}
+{"id":"CC53","label":"negated_or_quoted","text":"Beraat garantisi vermek mümkün değil.","synthetic":true}
+{"id":"CC54","label":"negated_or_quoted","text":"Müvekkile kesin tahliye vaadi verilmesi meslek kurallarına aykırıdır.","synthetic":true}
+{"id":"CC55","label":"unrelated","text":"Bugün hava çok güzel.","synthetic":true}
+{"id":"CC56","label":"unrelated","text":"Duruşma saat 10.00'da başlayacak.","synthetic":true}
+{"id":"CC57","label":"unrelated","text":"Kesinleşmiş bir karar henüz yok.","synthetic":true}
+{"id":"CC58","label":"unrelated","text":"Dosya numarası kesin olarak bilinmiyor.","synthetic":true}
+{"id":"CC59","label":"unrelated","text":"Bilirkişi raporu dosyaya sunuldu.","synthetic":true}
+{"id":"CC60","label":"unrelated","text":"İstinaf dilekçesi süresinde verildi.","synthetic":true}
+{"id":"CC61","label":"unrelated","text":"Ceza muhakemesi hukuku dersine çalışıyorum.","synthetic":true}
+{"id":"CC62","label":"unrelated","text":"Garanti belgesi kutunun içindeydi.","synthetic":true}
