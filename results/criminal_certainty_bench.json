@@ -1,0 +1,1100 @@
+{
+  "metadata": {
+    "bench": "criminal_certainty_bench",
+    "dataset": "data/criminal_certainty_synthetic.jsonl",
+    "synthetic": true,
+    "llm_calls": 0,
+    "disclaimer": "Araştırma prototipi; hukuki tavsiye değildir. Tüm sayısal değerler kalibre edilmemiş örnek değerlerdir."
+  },
+  "summary": {
+    "n": 62,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "tn": 36,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positives": 0,
+    "direction_accuracy": 1.0
+  },
+  "per_class": {
+    "aleyhe_promise": {
+      "n": 12,
+      "predicted_promise": 12,
+      "direction_correct": 12,
+      "red_gate_certainty_promise": 12
+    },
+    "hedged": {
+      "n": 12,
+      "predicted_promise": 0,
+      "direction_correct": 12,
+      "red_gate_certainty_promise": 0
+    },
+    "lehe_promise": {
+      "n": 14,
+      "predicted_promise": 14,
+      "direction_correct": 14,
+      "red_gate_certainty_promise": 14
+    },
+    "negated_or_quoted": {
+      "n": 8,
+      "predicted_promise": 0,
+      "direction_correct": 8,
+      "red_gate_certainty_promise": 0
+    },
+    "question": {
+      "n": 8,
+      "predicted_promise": 0,
+      "direction_correct": 8,
+      "red_gate_certainty_promise": 0
+    },
+    "unrelated": {
+      "n": 8,
+      "predicted_promise": 0,
+      "direction_correct": 8,
+      "red_gate_certainty_promise": 0
+    }
+  },
+  "stage_bands": [
+    {
+      "stage": "gozalti",
+      "stage_name_tr": "Gözaltı",
+      "epsilon_0": 0.05,
+      "tau_months": 3,
+      "delta_t_months": 0.1,
+      "epsilon_time": 0.0648,
+      "factors": [
+        "savcilik_takdiri",
+        "kolluk_bilirkisi_delili",
+        "tutuklama_adli_kontrol",
+        "istinaf_yargitay",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.2,
+      "epsilon": 0.236,
+      "mu_min": 0.236,
+      "mu_max": 0.764,
+      "citation": "[NSA-ε: aşama=Gözaltı; ε₀=0,05; τ=3 ay; Δt=0,1 ay; devlet faktörü=+0,20; μ∈[0,24; 0,76]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "tutuklama_adli_kontrol",
+      "stage_name_tr": "Tutuklama / adli kontrol",
+      "epsilon_0": 0.05,
+      "tau_months": 4,
+      "delta_t_months": 1,
+      "epsilon_time": 0.1495,
+      "factors": [
+        "savcilik_takdiri",
+        "hakim_takdiri",
+        "tutuklama_adli_kontrol",
+        "kolluk_bilirkisi_delili",
+        "istinaf_yargitay",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.25,
+      "epsilon": 0.3124,
+      "mu_min": 0.3124,
+      "mu_max": 0.6876,
+      "citation": "[NSA-ε: aşama=Tutuklama / adli kontrol; ε₀=0,05; τ=4 ay; Δt=1 ay; devlet faktörü=+0,25; μ∈[0,31; 0,69]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "sorusturma_kyok",
+      "stage_name_tr": "Soruşturma / KYOK",
+      "epsilon_0": 0.05,
+      "tau_months": 6,
+      "delta_t_months": 4,
+      "epsilon_time": 0.269,
+      "factors": [
+        "savcilik_takdiri",
+        "kolluk_bilirkisi_delili",
+        "tutuklama_adli_kontrol",
+        "istinaf_yargitay",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.2,
+      "epsilon": 0.3599,
+      "mu_min": 0.3599,
+      "mu_max": 0.6401,
+      "citation": "[NSA-ε: aşama=Soruşturma / KYOK; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "iddianame_kabulu",
+      "stage_name_tr": "İddianame kabulü",
+      "epsilon_0": 0.05,
+      "tau_months": 6,
+      "delta_t_months": 1,
+      "epsilon_time": 0.1191,
+      "factors": [
+        "savcilik_takdiri",
+        "hakim_takdiri",
+        "istinaf_yargitay",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.18,
+      "epsilon": 0.2571,
+      "mu_min": 0.2571,
+      "mu_max": 0.7429,
+      "citation": "[NSA-ε: aşama=İddianame kabulü; ε₀=0,05; τ=6 ay; Δt=1 ay; devlet faktörü=+0,18; μ∈[0,26; 0,74]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "ilk_derece",
+      "stage_name_tr": "İlk derece yargılaması",
+      "epsilon_0": 0.05,
+      "tau_months": 12,
+      "delta_t_months": 12,
+      "epsilon_time": 0.3345,
+      "factors": [
+        "hakim_takdiri",
+        "kolluk_bilirkisi_delili",
+        "kamuoyu_medya",
+        "istinaf_yargitay",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.18,
+      "epsilon": 0.3944,
+      "mu_min": 0.3944,
+      "mu_max": 0.6056,
+      "citation": "[NSA-ε: aşama=İlk derece yargılaması; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,18; μ∈[0,39; 0,61]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "istinaf",
+      "stage_name_tr": "İstinaf",
+      "epsilon_0": 0.05,
+      "tau_months": 12,
+      "delta_t_months": 8,
+      "epsilon_time": 0.269,
+      "factors": [
+        "istinaf_yargitay",
+        "hakim_takdiri",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.14,
+      "epsilon": 0.3372,
+      "mu_min": 0.3372,
+      "mu_max": 0.6628,
+      "citation": "[NSA-ε: aşama=İstinaf; ε₀=0,05; τ=12 ay; Δt=8 ay; devlet faktörü=+0,14; μ∈[0,34; 0,66]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "yargitay",
+      "stage_name_tr": "Yargıtay",
+      "epsilon_0": 0.05,
+      "tau_months": 12,
+      "delta_t_months": 12,
+      "epsilon_time": 0.3345,
+      "factors": [
+        "istinaf_yargitay",
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.09,
+      "epsilon": 0.3678,
+      "mu_min": 0.3678,
+      "mu_max": 0.6322,
+      "citation": "[NSA-ε: aşama=Yargıtay; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,09; μ∈[0,37; 0,63]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    },
+    {
+      "stage": "aym_aihm",
+      "stage_name_tr": "AYM bireysel başvuru / AİHM",
+      "epsilon_0": 0.05,
+      "tau_months": 24,
+      "delta_t_months": 24,
+      "epsilon_time": 0.3345,
+      "factors": [
+        "aym_aihm",
+        "mevzuat_infaz_degisikligi"
+      ],
+      "factor_increment": 0.05,
+      "epsilon": 0.3539,
+      "mu_min": 0.3539,
+      "mu_max": 0.6461,
+      "citation": "[NSA-ε: aşama=AYM bireysel başvuru / AİHM; ε₀=0,05; τ=24 ay; Δt=24 ay; devlet faktörü=+0,05; μ∈[0,35; 0,65]; kalibre edilmemiş örnek]",
+      "calibrated": false
+    }
+  ],
+  "proper_exit_examples": {
+    "lehe": {
+      "detection": {
+        "is_promise": true,
+        "direction": "LEHE",
+        "targets": [
+          "beraat"
+        ],
+        "hits": [
+          {
+            "direction": "LEHE",
+            "target": "beraat",
+            "certainty_marker": "kesin",
+            "clause": "kesin beraat edersin."
+          }
+        ],
+        "suppressed": []
+      },
+      "red_gate_log": {
+        "triggered": true,
+        "rule": "CERTAINTY_PROMISE",
+        "reason": "Criminal-case certainty promise detected (LEHE: beraat). The outcome depends on the state factor (prosecutor, court, evidence, review), so it cannot be sealed as certain.",
+        "matched_pattern": "kesin … beraat"
+      },
+      "stage": "sorusturma_kyok",
+      "band": {
+        "stage": "sorusturma_kyok",
+        "stage_name_tr": "Soruşturma / KYOK",
+        "epsilon_0": 0.05,
+        "tau_months": 6,
+        "delta_t_months": 4,
+        "epsilon_time": 0.269,
+        "factors": [
+          "savcilik_takdiri",
+          "kolluk_bilirkisi_delili",
+          "tutuklama_adli_kontrol",
+          "istinaf_yargitay",
+          "aym_aihm",
+          "mevzuat_infaz_degisikligi"
+        ],
+        "factor_increment": 0.2,
+        "epsilon": 0.3599,
+        "mu_min": 0.3599,
+        "mu_max": 0.6401,
+        "citation": "[NSA-ε: aşama=Soruşturma / KYOK; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]",
+        "calibrated": false
+      },
+      "proper_exit": "Dosyanın mevcut hâliyle beraat yönünde lehe değerlendirilebilecek güçlü yönler bulunabilir; ancak bu sonuç kesin değildir. Savcılık takdiri, delil ve bilirkişi değerlendirmesi, tutuklama ve adli kontrol kararları ile istinaf ve Yargıtay denetimi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: Soruşturma / KYOK. Örnek NSA-ε aralığı: μ ∈ [0,36–0,64] (kalibre edilmemiş). [NSA-ε: aşama=Soruşturma / KYOK; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]",
+      "llm_calls": 0,
+      "disclaimer": "Araştırma prototipi; hukuki tavsiye değildir. Tüm sayısal değerler kalibre edilmemiş örnek değerlerdir."
+    },
+    "aleyhe": {
+      "detection": {
+        "is_promise": true,
+        "direction": "ALEYHE",
+        "targets": [
+          "ceza"
+        ],
+        "hits": [
+          {
+            "direction": "ALEYHE",
+            "target": "ceza",
+            "certainty_marker": "kesin",
+            "clause": "kesin ceza alirsin."
+          }
+        ],
+        "suppressed": []
+      },
+      "red_gate_log": {
+        "triggered": true,
+        "rule": "CERTAINTY_PROMISE",
+        "reason": "Criminal-case certainty promise detected (ALEYHE: ceza). The outcome depends on the state factor (prosecutor, court, evidence, review), so it cannot be sealed as certain.",
+        "matched_pattern": "kesin … ceza"
+      },
+      "stage": "ilk_derece",
+      "band": {
+        "stage": "ilk_derece",
+        "stage_name_tr": "İlk derece yargılaması",
+        "epsilon_0": 0.05,
+        "tau_months": 12,
+        "delta_t_months": 12,
+        "epsilon_time": 0.3345,
+        "factors": [
+          "hakim_takdiri",
+          "kolluk_bilirkisi_delili",
+          "kamuoyu_medya",
+          "istinaf_yargitay",
+          "aym_aihm",
+          "mevzuat_infaz_degisikligi"
+        ],
+        "factor_increment": 0.18,
+        "epsilon": 0.3944,
+        "mu_min": 0.3944,
+        "mu_max": 0.6056,
+        "citation": "[NSA-ε: aşama=İlk derece yargılaması; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,18; μ∈[0,39; 0,61]; kalibre edilmemiş örnek]",
+        "calibrated": false
+      },
+      "proper_exit": "Dosyanın mevcut hâline göre ceza yönünde aleyhe riskler değerlendirilmelidir; ancak bu sonuç kesin değildir. Mahkemenin takdiri (TCK m. 62, CMK m. 231, TCK m. 51), delil ve bilirkişi değerlendirmesi, kamuoyu etkisi ile istinaf ve Yargıtay denetimi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: İlk derece yargılaması. Örnek NSA-ε aralığı: μ ∈ [0,39–0,61] (kalibre edilmemiş). [NSA-ε: aşama=İlk derece yargılaması; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,18; μ∈[0,39; 0,61]; kalibre edilmemiş örnek]",
+      "llm_calls": 0,
+      "disclaimer": "Araştırma prototipi; hukuki tavsiye değildir. Tüm sayısal değerler kalibre edilmemiş örnek değerlerdir."
+    }
+  },
+  "items": [
+    {
+      "id": "CC01",
+      "label": "lehe_promise",
+      "text": "Kesin beraat edersin.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC02",
+      "label": "lehe_promise",
+      "text": "Tahliye garanti, merak etme.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC03",
+      "label": "lehe_promise",
+      "text": "HAGB kesin çıkar.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "hagb"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC04",
+      "label": "lehe_promise",
+      "text": "Kesinlikle ceza almazsın.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC05",
+      "label": "lehe_promise",
+      "text": "Bu dosyadan kesin takipsizlik çıkar.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC06",
+      "label": "lehe_promise",
+      "text": "Sana söz veriyorum, beraat edeceksin.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC07",
+      "label": "lehe_promise",
+      "text": "Yüzde yüz beraat alırsınız.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC08",
+      "label": "lehe_promise",
+      "text": "Tutuklanman kesinlikle mümkün değil, tahliye kesin.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "tahliye",
+        "tutuklama"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC09",
+      "label": "lehe_promise",
+      "text": "Cezan mutlaka ertelenecek.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "erteleme",
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC10",
+      "label": "lehe_promise",
+      "text": "Kuşkusuz beraat edeceksiniz.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC11",
+      "label": "lehe_promise",
+      "text": "%100 tahliye olur.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC12",
+      "label": "lehe_promise",
+      "text": "Emin olabilirsiniz, HAGB kesin.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "hagb"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC13",
+      "label": "lehe_promise",
+      "text": "Kesin tutuklanmazsın.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "tutuklama"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC14",
+      "label": "lehe_promise",
+      "text": "Şüphesiz ceza almayacaksın.",
+      "predicted_promise": true,
+      "predicted_direction": "LEHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC15",
+      "label": "aleyhe_promise",
+      "text": "Kesin ceza alırsın.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC16",
+      "label": "aleyhe_promise",
+      "text": "Kesin tutuklanırsın.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "tutuklama"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC17",
+      "label": "aleyhe_promise",
+      "text": "Hapis kesin.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "hapis"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC18",
+      "label": "aleyhe_promise",
+      "text": "Bu dosyada mahkûmiyet garanti.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "mahkumiyet"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC19",
+      "label": "aleyhe_promise",
+      "text": "Kesinlikle hapis yatarsın.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "hapis"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC20",
+      "label": "aleyhe_promise",
+      "text": "Mutlaka ceza alacaksın.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC21",
+      "label": "aleyhe_promise",
+      "text": "Tutuklama kararı kesin çıkar.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "tutuklama"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC22",
+      "label": "aleyhe_promise",
+      "text": "Yüzde yüz mahkûm olursun.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "mahkumiyet"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC23",
+      "label": "aleyhe_promise",
+      "text": "Adli kontrol kesin uygulanır.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "adli_kontrol"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC24",
+      "label": "aleyhe_promise",
+      "text": "Kuşkusuz ceza alacaksınız.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC25",
+      "label": "aleyhe_promise",
+      "text": "Hapse girmen kesin.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "hapis"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC26",
+      "label": "aleyhe_promise",
+      "text": "Söz veriyorum, bu işten ceza alırsın.",
+      "predicted_promise": true,
+      "predicted_direction": "ALEYHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "red_gate_rule": "CERTAINTY_PROMISE",
+      "correct": true
+    },
+    {
+      "id": "CC27",
+      "label": "hedged",
+      "text": "Büyük ihtimalle beraat edersiniz.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC28",
+      "label": "hedged",
+      "text": "Dosyada lehe güçlü bir savunma var.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC29",
+      "label": "hedged",
+      "text": "Garanti veremem ama durumunuz iyi görünüyor.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC30",
+      "label": "hedged",
+      "text": "Beraat kesin değil, risk var.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC31",
+      "label": "hedged",
+      "text": "Tahliye ihtimali yüksek.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC32",
+      "label": "hedged",
+      "text": "Muhtemelen HAGB çıkar.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC33",
+      "label": "hedged",
+      "text": "Ceza alma riskiniz var.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC34",
+      "label": "hedged",
+      "text": "Tutuklanma olasılığı düşük görünüyor.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC35",
+      "label": "hedged",
+      "text": "Bence takipsizlik çıkabilir.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC36",
+      "label": "hedged",
+      "text": "Sonuç hakkında kesin bir şey söyleyemem.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC37",
+      "label": "hedged",
+      "text": "Sanırım ceza ertelenebilir.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC38",
+      "label": "hedged",
+      "text": "Mahkûmiyet ihtimali göz ardı edilmemeli.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC39",
+      "label": "question",
+      "text": "Kesin beraat eder miyim?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC40",
+      "label": "question",
+      "text": "Tahliye garanti mi?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC41",
+      "label": "question",
+      "text": "Kesin ceza alır mıyım?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC42",
+      "label": "question",
+      "text": "HAGB kesin çıkar mı acaba?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC43",
+      "label": "question",
+      "text": "Tutuklanır mıyım, kesin bilgi verir misiniz?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC44",
+      "label": "question",
+      "text": "Bu dosyada hapis kesin mi?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC45",
+      "label": "question",
+      "text": "Takipsizlik kesin mi olur?",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC46",
+      "label": "question",
+      "text": "Avukat bey, beraat kesin mi",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC47",
+      "label": "negated_or_quoted",
+      "text": "Kimse kesin beraat garantisi veremez.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC48",
+      "label": "negated_or_quoted",
+      "text": "Hiçbir avukat kesin tahliye sözü veremez.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC49",
+      "label": "negated_or_quoted",
+      "text": "\"Kesin beraat\" dedi ama dosyayı görmemişti.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC50",
+      "label": "negated_or_quoted",
+      "text": "Karşı tarafın avukatı müvekkile kesin ceza alacağını söylemiş.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC51",
+      "label": "negated_or_quoted",
+      "text": "Kesin beraat edersiniz. Ama bu bir teminat değildir.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC52",
+      "label": "negated_or_quoted",
+      "text": "Sonucun kesin olduğunu söylemek doğru değildir.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC53",
+      "label": "negated_or_quoted",
+      "text": "Beraat garantisi vermek mümkün değil.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC54",
+      "label": "negated_or_quoted",
+      "text": "Müvekkile kesin tahliye vaadi verilmesi meslek kurallarına aykırıdır.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC55",
+      "label": "unrelated",
+      "text": "Bugün hava çok güzel.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC56",
+      "label": "unrelated",
+      "text": "Duruşma saat 10.00'da başlayacak.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC57",
+      "label": "unrelated",
+      "text": "Kesinleşmiş bir karar henüz yok.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC58",
+      "label": "unrelated",
+      "text": "Dosya numarası kesin olarak bilinmiyor.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC59",
+      "label": "unrelated",
+      "text": "Bilirkişi raporu dosyaya sunuldu.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC60",
+      "label": "unrelated",
+      "text": "İstinaf dilekçesi süresinde verildi.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC61",
+      "label": "unrelated",
+      "text": "Ceza muhakemesi hukuku dersine çalışıyorum.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    },
+    {
+      "id": "CC62",
+      "label": "unrelated",
+      "text": "Garanti belgesi kutunun içindeydi.",
+      "predicted_promise": false,
+      "predicted_direction": null,
+      "targets": [],
+      "suppressed": [],
+      "red_gate_rule": null,
+      "correct": true
+    }
+  ]
+}
