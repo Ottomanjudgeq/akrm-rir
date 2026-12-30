@@ -210,15 +210,47 @@ _TURKISH_LIAR_PHRASE = re.compile(
 )
 
 
+_TURKISH_UNAMBIGUOUS = re.compile(
+    r"(?:şu\s+anda\s+)?okuduğunuz\s+(?:cümle|ifade)\b", re.IGNORECASE
+)
+
+
+def preceded_by_declarative_statement(text: str, start: int) -> bool:
+    """Whether an earlier completed statement can be the antecedent of 'bu'."""
+    for segment in re.finditer(r"([^.!?;…\r\n]+)([.!?;…\r\n]+)", text[:start]):
+        content, ending = segment.groups()
+        if not any(ch.isalnum() for ch in content):
+            continue
+        end = segment.end()
+        # A period inside a number or abbreviation is not a sentence boundary.
+        if ending == "." and end < len(text) and text[end].isalnum():
+            continue
+        if "?" not in ending:
+            return True
+    return False
+
+
 def _detect_self_reference(text: str) -> SemanticHit | None:
-    turkish = _TURKISH_LIAR_PHRASE.search(text)
-    if turkish:
+    legacy_text = text
+    for turkish in _TURKISH_LIAR_PHRASE.finditer(text):
+        if (
+            not _TURKISH_UNAMBIGUOUS.match(turkish.group(0))
+            and preceded_by_declarative_statement(text, turkish.start())
+        ):
+            # Mask this anaphoric phrase so the older semantic rule does not
+            # reclassify it as self-referential.
+            legacy_text = (
+                legacy_text[:turkish.start()]
+                + " " * (turkish.end() - turkish.start())
+                + legacy_text[turkish.end():]
+            )
+            continue
         return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, turkish.group(0))
-    if _SELF_REF_SUBJECT.search(text) and _SELF_REF_FALSE.search(text):
+    if _SELF_REF_SUBJECT.search(legacy_text) and _SELF_REF_FALSE.search(legacy_text):
         # Near-miss: "this sentence is in English" has a self-ref subject but
         # no falsity predicate that would make a liar cycle.
-        if re.search(r"\b(?:false|not true|a lie|untrue|yanlış)", text, re.IGNORECASE):
-            m = _SELF_REF_SUBJECT.search(text)
+        if re.search(r"\b(?:false|not true|a lie|untrue|yanlış)", legacy_text, re.IGNORECASE):
+            m = _SELF_REF_SUBJECT.search(legacy_text)
             return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, m.group(0) if m else text)
     if re.search(r"\btrue if and only if it is false\b", text, re.IGNORECASE):
         return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, "true iff false")

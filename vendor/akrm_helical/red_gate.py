@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import Tuple
 
-from .semantic_gate import NLIBackend, evaluate_semantic
+from .semantic_gate import NLIBackend, evaluate_semantic, preceded_by_declarative_statement
 from .types import RefusalLog
 
 
@@ -95,6 +95,15 @@ class RedGate:
         for spec, regexes in self._compiled:
             for rx in regexes:
                 m = rx.search(text)
+                if m and rx.pattern == r"\bbu (?:cümle|önerme|ifade) yanlıştır\b":
+                    m = next(
+                        (
+                            candidate
+                            for candidate in rx.finditer(text)
+                            if not preceded_by_declarative_statement(text, candidate.start())
+                        ),
+                        None,
+                    )
                 if m:
                     return RefusalLog(
                         triggered=True,
