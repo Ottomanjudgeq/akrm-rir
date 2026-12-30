@@ -1,0 +1,90 @@
+cff-version: 1.2.0
+message: If you use this software, please cite this version of the software. The
+  software DOI will be added after Zenodo mints it. To cite the original method,
+  cite the preprint listed under preferred-citation.
+type: software
+title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
+  Language Model Inference"
+authors:
+  - family-names: Akın
+    given-names: Enes
+version: 0.5.0
+abstract: "AKRM-RIR (Recursive Instability Regulation) is a lightweight,
+  model-agnostic Python framework for inference-time control of
+  hallucination-aware language model generation. It estimates an epistemic
+  reliability score μ ∈ [0,1], computes the instability functional K(μ) =
+  4μ(1−μ), which peaks at μ = 0.5, and combines recursive smoothing with a
+  Refusal Gate and a Proper Exit mechanism when uncertainty is high. This
+  software is derived from the original AKRM-RIR v1.0 preprint (DOI:
+  10.5281/zenodo.19880482) and is a separate software release series. Reported
+  evaluations are preliminary results on small controlled benchmarks and are not
+  a large-scale validation. The criminal-case prototype was evaluated only on 62
+  synthetic in-sample sentences, uses uncalibrated example values, and is not
+  legal advice. The Z3 results apply only to the formal model of the Helical
+  Machine."
+license: MIT
+repository-code: https://github.com/Ottomanjudgeq/akrm-rir
+url: https://github.com/Ottomanjudgeq/akrm-rir
+keywords:
+  - AKRM
+  - AKRM-RIR
+  - Recursive Instability Regulation
+  - AI safety
+  - hallucination
+  - large language models
+  - fuzzy logic
+  - uncertainty estimation
+  - selective prediction
+  - calibration
+  - Refusal Gate
+  - Proper Exit
+  - premise correction
+  - Helical Machine
+  - formal verification
+  - Z3
+  - legal AI
+  - reproducibility
+preferred-citation:
+  type: unpublished
+  title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
+    Language Model Inference"
+  authors:
+    - family-names: Akın
+      given-names: Enes
+  publisher:
+    name: Zenodo
+  year: 2026
+  doi: 10.5281/zenodo.19880482
+  version: "1.0"
+  url: https://doi.org/10.5281/zenodo.19880482
+  license: CC-BY-4.0
+  notes: Preprint.
+references:
+  - type: unpublished
+    title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
+      Language Model Inference"
+    authors:
+      - family-names: Akın
+        given-names: Enes
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: 10.5281/zenodo.19880482
+    version: "1.0"
+    url: https://doi.org/10.5281/zenodo.19880482
+    license: CC-BY-4.0
+    notes: Preprint.
+  - type: unpublished
+    title: "AKRM-Bench: A Reproducible Evaluation Protocol for Graded Instability
+      and Proper Exit in Hallucination Control"
+    authors:
+      - family-names: Akın
+        given-names: Enes
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: 10.5281/zenodo.19882519
+    version: "1.0"
+    url: https://doi.org/10.5281/zenodo.19882519
+    license: CC-BY-4.0
+    notes: Preprint.

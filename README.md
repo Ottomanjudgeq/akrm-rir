@@ -12,7 +12,7 @@
 
 ## Status
 
-v0.3 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable.
+v0.5.0 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
 
 ## How to run
 
@@ -167,7 +167,22 @@ vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)
 vendor/proofs/verify_z3.py          four Z3 SMT theorems
 tests/                              controller, estimator, eval, and example tests
 .github/workflows/tests.yml         pytest + Z3 proofs on Python 3.10 and 3.12
+.zenodo.json                        Zenodo archiving metadata
+CITATION.cff                        citation metadata
+RELEASE_NOTES.md                    release notes
 ```
+
+## Citation
+
+Software (v0.5.0):
+
+> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.5.0) [Computer software]. https://github.com/Ottomanjudgeq/akrm-rir
+
+The software DOI will be added here after Zenodo mints it for the GitHub release. Until then, no software DOI has been assigned. Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
+
+Original preprint:
+
+> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 1.0) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.19880482
 
 ## License
 
