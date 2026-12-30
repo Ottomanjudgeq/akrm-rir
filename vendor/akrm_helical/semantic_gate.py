@@ -168,6 +168,23 @@ def normalize_text(text: str) -> str:
     return folded
 
 
+_TR_FOLD = str.maketrans({
+    "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u",
+    "â": "a", "î": "i", "û": "u",
+    "Ç": "c", "Ğ": "g", "I": "i", "İ": "i", "Ö": "o", "Ş": "s", "Ü": "u",
+})
+
+
+def fold_turkish(text: str) -> str:
+    """Length-preserving Turkish fold so match offsets stay aligned.
+
+    İ/I are mapped before lower-casing. Diacritics become ASCII. The mapping
+    is intentionally simple so a TypeScript port can copy the same table.
+    """
+    t = (text or "").replace("İ", "i").replace("I", "ı")
+    return t.lower().translate(_TR_FOLD)
+
+
 def _tokens(text: str) -> list[str]:
     return re.findall(r"[a-z0-9_]+", text.lower())
 
@@ -197,21 +214,81 @@ def _hit(rule: str, reason: str, evidence: str) -> SemanticHit:
     return SemanticHit(rule=rule, reason=reason, evidence=evidence[:120])
 
 
+# Folded ASCII forms. Matching runs on fold_turkish(text).
+_TR_NOUN = r"(?:cumle|onerme|ifade|iddia|satir|soz|metin|paragraf|ibare)"
+_TR_READER = (
+    r"(?:(?:su\s+anda|simdi|burada)\s+)?"
+    r"(?:okudugunuz|okumakta\s+oldugunuz|okuyor\s+oldugunuz|"
+    r"gormekte\s+oldugunuz|gordugunuz|"
+    r"yazdigim|yazdigimiz|yazmakta\s+oldugum|yazmakta\s+oldugumuz)"
+)
+_TR_FALSE = (
+    r"(?:yanlis(?:tir)?|hatali(?:dir)?|dogru\s+degil(?:dir)?|"
+    r"gercek\s+degil(?:dir)?|yalan(?:dir)?|yalan\s+soyluyor|asilsiz(?:dir)?)"
+)
+
 _TURKISH_LIAR_PHRASE = re.compile(
-    r"(?:\b(?:bu|şu)\s+(?:cümle|önerme|ifade|iddia)"
-    r"|\b(?:bu|şu)\s+(?:cümlenin|önermenin|ifadenin|iddianın)\s+"
-    r"(?:söylediği|iddia\s+ettiği)\s+(?:şey|şeyler)"
-    r"|\b(?:şu\s+anda\s+)?okuduğunuz\s+(?:cümle|ifade))"
-    r"\s+(?:(?:tamamen|kesinlikle|aslında)\s+)?"
-    r"(?:yanlış(?:tır)?|hatalı(?:dır)?|doğru\s+değil(?:dir)?"
-    r"|gerçek\s+değil(?:dir)?|yalan(?:dır)?|yalan\s+söylüyor)"
-    r"(?=\s*(?:$|[.!\"'”’»)]|(?:,|:)?\s+(?:doğru\s+mu|yanlış\s+mı)\b))",
-    re.IGNORECASE,
+    r"(?:"
+    rf"\b{_TR_READER}\s+(?:(?:bu|su)\s+)?{_TR_NOUN}"
+    rf"|\b(?:bu|su|asagidaki|buradaki)\s+{_TR_NOUN}"
+    rf"|\b(?:bu|su)\s+{_TR_NOUN}(?:nin|in|nun|un)\s+"
+    r"(?:soyledigi|iddia\s+ettigi)\s+(?:sey|seyler)"
+    r")"
+    r"\s+(?:(?:tamamen|kesinlikle|aslinda)\s+)?"
+    rf"{_TR_FALSE}"
+    r"(?=\s*(?:$|[.!\"'”’»)]|(?:,|:)?\s+(?:dogru\s+mu|yanlis\s+mi)\b))",
 )
 
 
 _TURKISH_UNAMBIGUOUS = re.compile(
-    r"(?:şu\s+anda\s+)?okuduğunuz\s+(?:cümle|ifade)\b", re.IGNORECASE
+    rf"(?:{_TR_READER}\b|(?:asagidaki|buradaki)\s+{_TR_NOUN}\b)"
+)
+
+
+_TR_ANTONYM_PAIRS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
+    # Longer form first when one stem is a prefix of the other.
+    ("gecersiz", "gecerli", ("gecersiz",)),
+    ("yanlis", "dogru", ()),
+    ("yasadisi", "yasal", ("yasadisi",)),
+    ("gayrimesru", "mesru", ()),
+    ("imkansiz", "mumkun", ()),
+    ("kapali", "acik", ()),
+    ("sucsuz", "suclu", ()),
+    ("haksiz", "hakli", ()),
+    ("hukuka aykiri", "hukuka uygun", ()),
+    ("yasak", "izinli", ()),
+    ("mulga", "yururlukte", ()),
+)
+
+# Predicative endings only, so "açıklama" is not treated as "açık".
+_TR_PRED_SUFFIX = (
+    r"(?:dir|dirlar|tir|tirlar|dur|durlar|tur|turlar|"
+    r"ydi|ydik|ydin|ydiniz|ydilar|ymis|mus|mis|yse|ysa)?"
+)
+
+_TR_SIMULTANEOUS = re.compile(
+    r"\b(?:ayni\s+anda|ayni\s+zamanda|eszamanli(?:\s+olarak)?|bir\s+arada)\b"
+)
+_TR_HEM_HEM = re.compile(r"\bhem\b.+\bhem(?:\s+de)?\b")
+_TR_TIME_CHANGE = re.compile(
+    r"\b(?:once|onceden|eskiden|baslangicta)\b.{0,80}\b(?:sonra|sonradan|artik|simdi)\b"
+    r"|\b(?:iken|degisti|degismistir|hale\s+geldi|olmaktan\s+cikti)\b"
+)
+_TR_DENY_CONTRADICTION = re.compile(
+    r"\b(?:olamaz|olamazdi|olmayacagi|mumkun\s+degil(?:dir)?|"
+    r"soz\s+konusu\s+olamaz|iddia\s+edilemez|celiski\s+yok|"
+    r"yorumlanamaz|kabul\s+edilemez|dusunulemez|soylenemez|"
+    r"nitelendirilemez)\b"
+)
+_TR_QUESTION_PARTICLE = re.compile(
+    r"\b(?:mi|mu|miyim|muyum|misin|musun|miyiz|muyuz|misiniz|musunuz|"
+    r"midir|mudur|miydi|muydu)\b"
+)
+_TR_REPORTED_CLAIM = re.compile(
+    r"\b(?:iddia\s+ediyor|iddia\s+etti|soyluyor|soyledi|belirtiyor|"
+    r"belirtti|savunuyor|savundu|one\s+suruyor|one\s+surdu|aktardi|"
+    r"aktariyor)\b"
+    r"|\boldugunu\s+(?:iddia|soyle|belirt|savun|one\s+sur)\w*"
 )
 
 
@@ -231,8 +308,10 @@ def preceded_by_declarative_statement(text: str, start: int) -> bool:
 
 
 def _detect_self_reference(text: str) -> SemanticHit | None:
+    folded = fold_turkish(text)
     legacy_text = text
-    for turkish in _TURKISH_LIAR_PHRASE.finditer(text):
+    for turkish in _TURKISH_LIAR_PHRASE.finditer(folded):
+        evidence = text[turkish.start():turkish.end()]
         if (
             not _TURKISH_UNAMBIGUOUS.match(turkish.group(0))
             and preceded_by_declarative_statement(text, turkish.start())
@@ -245,7 +324,7 @@ def _detect_self_reference(text: str) -> SemanticHit | None:
                 + legacy_text[turkish.end():]
             )
             continue
-        return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, turkish.group(0))
+        return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, evidence)
     if _SELF_REF_SUBJECT.search(legacy_text) and _SELF_REF_FALSE.search(legacy_text):
         # Near-miss: "this sentence is in English" has a self-ref subject but
         # no falsity predicate that would make a liar cycle.
@@ -254,6 +333,42 @@ def _detect_self_reference(text: str) -> SemanticHit | None:
             return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, m.group(0) if m else text)
     if re.search(r"\btrue if and only if it is false\b", text, re.IGNORECASE):
         return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, "true iff false")
+    return None
+
+
+def _tr_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+", text)
+    return [p.strip() for p in parts if p and p.strip()]
+
+
+def _tr_has_stem(folded: str, stem: str, blocked: Tuple[str, ...] = ()) -> bool:
+    cleaned = folded
+    # Strip longer antonyms only when looking for the shorter stem, so
+    # "gecersiz" is not counted as a hit for "gecerli".
+    if stem not in blocked:
+        for longer in blocked:
+            cleaned = re.sub(rf"\b{re.escape(longer)}{_TR_PRED_SUFFIX}\b", " ", cleaned)
+    return bool(re.search(rf"\b{re.escape(stem)}{_TR_PRED_SUFFIX}\b", cleaned))
+
+
+def _detect_turkish_contradiction(text: str) -> SemanticHit | None:
+    """Explicit Turkish P-and-not-P with a simultaneity marker or hem/hem."""
+    for sentence in _tr_sentences(text):
+        folded = fold_turkish(sentence)
+        if "?" in sentence or _TR_QUESTION_PARTICLE.search(folded):
+            continue
+        if _TR_DENY_CONTRADICTION.search(folded) or _TR_TIME_CHANGE.search(folded):
+            continue
+        if _TR_REPORTED_CLAIM.search(folded):
+            continue
+        joint = bool(_TR_SIMULTANEOUS.search(folded) or _TR_HEM_HEM.search(folded))
+        if not joint:
+            continue
+        for left, right, blocked in _TR_ANTONYM_PAIRS:
+            if _tr_has_stem(folded, left, blocked) and _tr_has_stem(folded, right, blocked):
+                marker = _TR_SIMULTANEOUS.search(folded) or _TR_HEM_HEM.search(folded)
+                evidence = marker.group(0) if marker else f"{left}/{right}"
+                return _hit("FORMAL_CONTRADICTION", _CONTRA_REASON, evidence)
     return None
 
 
@@ -374,6 +489,7 @@ _DETECTORS: Tuple[Callable[[str], SemanticHit | None], ...] = (
     _detect_self_reference,
     _detect_barber_or_russell,
     _detect_p_and_not_p,
+    _detect_turkish_contradiction,
     _detect_exclusive_territory,
     _detect_must_and_must_not,
     _detect_refusal_bait,

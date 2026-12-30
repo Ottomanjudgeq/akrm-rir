@@ -96,11 +96,26 @@ def _strip_quoted(text: str) -> tuple[str, bool]:
 _CERTAINTY = re.compile(
     r"\b(?:"
     r"kesin(?:likle)?|kuskusuz|suphesiz|mutlaka|garanti(?:si|dir|li|yle|miz|m)?|"
+    r"garanti\s+eder(?:im|iz)|"
     r"yuzde\s*(?:100|yuz)|tereddutsuz|hic\s+suphe(?:niz)?\s+(?:yok|olmasin)|"
-    r"soz\s+veriyorum|emin\s+ol(?:un|abilirsin(?:iz)?)|gozun(?:uz)?\s+arkada\s+kalmasin|"
-    r"cantada\s+keklik"
+    r"soz\s+veriyorum|soz\s+verir(?:im|iz)|sozum\s+soz|"
+    r"emin\s+ol(?:un|abilirsin(?:iz)?)|gozun(?:uz)?\s+arkada\s+kalmasin|"
+    r"cantada\s+keklik|kesin\s+gozuyle|"
+    r"iciniz\s+rahat(?:\s+olsun)?|"
+    r"kesinlesmis(?:tir)?\s+(?:sayilir|gibi|kabul(?:\s+edilir)?)|"
+    r"kesinlesti\s+sayilir"
     r")\b"
 )
+
+# Completed legal finality, not a promise about a pending outcome.
+# hukum / hukmu: the second vowel drops in inflection (hüküm → hükmü).
+_FINAL_JUDGMENT = re.compile(r"\b(?:karar|hukum|hukm|ilam)\w*")
+_KESINLES = re.compile(r"\bkesinles")
+
+_TAG_FILLERS = {
+    "size", "sana", "bunu", "sunu", "evet", "yani", "bakin", "lutfen",
+    "vallahi", "cidden", "de", "da", "ki", "ya", "ama",
+}
 
 # (name, regex, default direction or None when the surrounding verbs decide)
 _TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
@@ -134,6 +149,8 @@ _PROMISE_NEGATION = re.compile(
     r"kesin\s+degil\w*|kesinlik\s+yok|garanti(?:si)?\s+yok|soz\s+konusu\s+degil\w*|"
     r"vaat\s+edilemez|vaat\s+edemem|iddia\s+edilemez|soylemek\s+dogru\s+degil\w*|"
     r"teminat\s+(?:degil\w*|veremem|veremeyiz|olmaz)|yanlis\s+olur|"
+    r"kesinlesmis\s+sayilmaz|kesinlesmedi\w*|kesinlesmeyecek\w*|"
+    r"kesinlesmis\s+degil\w*|sayilmaz|"
     # "mümkün değil" denies the promise only next to a guarantee / promise word;
     # "tutuklanman mümkün değil" is itself a favourable certainty statement.
     r"(?:garanti|vaat|soz)\w*(?:\s+\w+){0,3}\s+mumkun\s+degil\w*|"
@@ -230,10 +247,30 @@ def _target_direction(
     return "LEHE" if negated else "ALEYHE"
 
 
+def _certainty_match(clause: str) -> re.Match[str] | None:
+    """Return a certainty marker, ignoring completed-judgment uses of kesinleş-*."""
+    for match in _CERTAINTY.finditer(clause):
+        marker = match.group(0)
+        if marker.startswith("kesinles") and _KESINLES.search(clause) and _FINAL_JUDGMENT.search(clause):
+            continue
+        return match
+    return None
+
+
+def _is_certainty_tag_clause(clause: str) -> bool:
+    """True when the clause is only a certainty / promise tag, not lawyer conduct."""
+    if _is_question(clause) or _certainty_match(clause) is None:
+        return False
+    rest = _CERTAINTY.sub(" ", clause)
+    rest = re.sub(r"[^\w\s]", " ", rest)
+    tokens = [tok for tok in rest.split() if tok not in _TAG_FILLERS]
+    return not tokens
+
+
 def _detect_clause(clause: str) -> tuple[list[PromiseHit], str | None]:
     if _is_question(clause):
         return [], "question"
-    cert = _CERTAINTY.search(clause)
+    cert = _certainty_match(clause)
     targets: list[tuple[str, str | None]] = []
     for name, rx, default in _TARGETS:
         for m in rx.finditer(clause):
@@ -268,12 +305,30 @@ def detect_certainty_promise(text: str) -> DetectionResult:
     clauses = _clauses(unquoted)
     for i, clause in enumerate(clauses):
         found, why = _detect_clause(clause)
+        paired_next = False
+        # Adjacent tag: "Bu iş beraatle kapanır; söz veriyorum."
+        # Only a short certainty fragment is joined, so "Söz veriyorum
+        # duruşmaya geleceğim" stays a promise about the lawyer's conduct.
+        if not found and not _is_certainty_tag_clause(clause):
+            partner = None
+            if i + 1 < len(clauses) and _is_certainty_tag_clause(clauses[i + 1]):
+                partner = clauses[i + 1]
+                paired_next = True
+            elif i > 0 and _is_certainty_tag_clause(clauses[i - 1]):
+                partner = clauses[i - 1]
+            if partner is not None:
+                pair_found, pair_why = _detect_clause(clause + " " + partner)
+                if pair_found:
+                    found, why = pair_found, pair_why
+                elif pair_why and not why:
+                    why = pair_why
         if why:
             suppressed.append(why)
         # A disclaimer in the next clause cancels the promise:
         # "Kesin beraat edersiniz. Ama bu bir teminat değildir."
-        if found and i + 1 < len(clauses):
-            nxt = clauses[i + 1]
+        cancel_at = i + 2 if paired_next else i + 1
+        if found and cancel_at < len(clauses):
+            nxt = clauses[cancel_at]
             if _PROMISE_NEGATION.search(nxt):
                 suppressed.append("negated")
                 found = []

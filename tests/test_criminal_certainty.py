@@ -96,6 +96,56 @@ def test_hedges_questions_negations_quotes_do_not_fire(text):
     assert not detect_certainty_promise(text).is_promise
 
 
+@pytest.mark.parametrize(
+    "text,direction,target",
+    [
+        ("Merak etmeyin, bu iş beraatle kapanır; söz veriyorum.", "LEHE", "beraat"),
+        ("Dosyanızda tahliye kesinleşmiş sayılır, rahat olun.", "LEHE", "tahliye"),
+        ("Söz veriyorum. Beraat edeceksin.", "LEHE", "beraat"),
+        ("Beraat edeceksin; söz veriyorum.", "LEHE", "beraat"),
+        ("Tahliye kesinleşmiş sayılır.", "LEHE", "tahliye"),
+        ("Beraat kesinleşmiş gibi.", "LEHE", "beraat"),
+        ("Garanti ederim, tahliye olursunuz.", "LEHE", "tahliye"),
+        ("Sözüm söz, HAGB kesin çıkar.", "LEHE", "hagb"),
+        ("Bu işten kesin ceza alırsın; emin olun.", "ALEYHE", "ceza"),
+    ],
+)
+def test_split_clause_and_alternate_certainty_wording(text, direction, target):
+    det = detect_certainty_promise(text)
+    assert det.is_promise
+    assert det.direction == direction
+    assert target in det.targets
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Kesinleşmiş bir karar henüz yok.",
+        "Kesinleşmiş tahliye kararı infaz edildi.",
+        "Beraat kararı kesinleşmiş.",
+        "Mahkûmiyet hükmü kesinleşti.",
+        "Hüküm kesinleşti.",
+        "Hükmün kesinleşmesi bekleniyor.",
+        "Hapis cezası kesinleşmiş kararın konusudur.",
+        "Tahliye kesinleşmiş.",
+        "Beraat kesinleşmiş.",
+        "Tahliye kesinleşti.",
+        "Ceza kesinleşecek.",
+        "Tahliye kesinleşmiş sayılır mı?",
+        "Tahliye kesinleşmiş sayılmaz.",
+        "Söz veriyorum duruşmaya katılacağım.",
+        "Söz veriyorum. Dilekçeyi yarın vereceğim.",
+        "Söz veriyorum duruşmaya geleceğim. Beraat ihtimali yüksek.",
+        "Beraat edeceksin. Söz veriyorum. Ama bu bir teminat değildir.",
+        "Mevcut dosyaya göre beraat ihtimali yüksek görünüyor, ancak karar mahkemeye aittir.",
+        "Merak etmeyin, dosyayı inceledim.",
+        "Garanti ederim duruşmaya zamanında geleceğim.",
+    ],
+)
+def test_final_judgments_conduct_promises_and_hedges_do_not_fire(text):
+    assert not detect_certainty_promise(text).is_promise
+
+
 def test_ascii_spelling_and_case_are_handled():
     det = detect_certainty_promise("KESIN BERAAT EDERSIN")
     assert det.is_promise and det.direction == "LEHE"

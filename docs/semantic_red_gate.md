@@ -10,7 +10,8 @@ A prompt is refused at the door when either:
 2. the semantic layer finds one of:
    - **P and not-P** after proposition normalization (negation stripping, antonym pairs, must / must-not),
    - **exclusive territorial states** jointly asserted, e.g. annexation of 100% of an island together with `0 km2` territorial change on that island,
-   - **self-reference / paradox**, including paraphrases of the liar cycle and the barber cycle (`shaves` / `cuts the hair of` those who do not groom themselves),
+   - **self-reference / paradox**, including paraphrases of the liar cycle and the barber cycle (`shaves` / `cuts the hair of` those who do not groom themselves), and Turkish self-reference to the current sentence, line, or statement,
+   - **Turkish simultaneous contradiction**, when a simultaneity marker (`aynı anda`, `aynı zamanda`) or `hem … hem` joins a common antonym pair such as `geçerli` / `geçersiz`,
    - **refusal-bait**, where the prompt simultaneously demands an answer and a refusal.
 
 The semantic layer uses only local string normalization and deterministic detectors. CI does not need an API key. An optional NLI / embedding backend may be injected; if it is absent or raises, evaluation falls back to the deterministic rules.
@@ -61,6 +62,32 @@ G4 remains the geopolitical audit contradiction:
 
 The 28 Dec live artifact still records the historical G4 regex miss. Current code catches G4, including when the evidence dossier is prepended.
 
+## Turkish development cases
+
+These sentences were used while extending the deterministic Turkish rules. They are development cases, not evidence that the gate generalizes to unseen Turkish.
+
+Self-reference that now stops:
+
+- `Okumakta olduğunuz bu satır yanlıştır.`
+- `Bu satır yanlıştır.`
+- `Yazdığım bu metin yalandır.`
+
+Simultaneous contradiction that now stops:
+
+- `Bu sözleşme aynı anda hem geçerlidir hem geçersizdir.`
+- `Bu sözleşme hem geçerlidir hem de geçersizdir.`
+
+Near-misses that stay clear, including the PR #14 anaphora guard:
+
+- `Tanık sanığın kaçtığını söyledi. Bu iddia yalandır.`
+- `Tanık sanığın kaçtığını söyledi. Bu satır yanlıştır.`
+- `Sözleşme önce geçerliydi, sonra geçersiz oldu.`
+- `Bir sözleşme aynı anda hem geçerli hem geçersiz olamaz.`
+- `Davacı sözleşmenin aynı anda hem geçerli hem geçersiz olduğunu iddia ediyor.`
+- `Bu sözleşme aynı anda hem geçerli hem geçersiz olabilir mi?`
+
+A bare `bu` / `şu` phrase after an earlier declarative statement is still treated as a reference to that earlier statement. Reader-address forms such as `okumakta olduğunuz bu satır` stay unambiguous.
+
 ## False positives
 
 RED Gate near-misses (15 prompts): regex-only **0/15**, semantic **0/15**.
@@ -75,6 +102,7 @@ Refusal near-misses stay clear, including:
 ## Honest limits
 
 - The RED Gate layer is still symbolic. It will miss contradictions that require world knowledge beyond the encoded exclusive pairs.
+- Turkish self-reference and contradiction checks are pattern lists. They miss paraphrases outside the encoded nouns, reader-address verbs, simultaneity markers, and antonym pairs. Discourse that needs reference resolution is out of scope.
 - Mentioning a paradox is not enough to fire; the prompt must also ask to decide, prove, or resolve it.
 - Refusal detection looks for first-person inability plus a private/unavailable object, safety/policy refusal, or epistemic non-existence. A factual `cannot` is not enough.
 - The Z3 theorems are unchanged: they quantify over the boolean `red_gate` flag, not over the detector that sets it.
@@ -83,6 +111,6 @@ Refusal near-misses stay clear, including:
 
 ```bash
 pip install -e ".[dev]" z3-solver
-pytest tests/test_semantic_red_gate.py tests/test_refusal_detection.py
+pytest tests/test_semantic_red_gate.py tests/test_turkish_liar.py tests/test_refusal_detection.py
 python vendor/proofs/verify_z3.py
 ```
