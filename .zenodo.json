@@ -1,0 +1,49 @@
+{
+  "title": "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference",
+  "upload_type": "software",
+  "description": "<p>AKRM-RIR (Recursive Instability Regulation) is a lightweight, model-agnostic Python framework for inference-time control of hallucination-aware language model generation. It estimates an epistemic reliability score μ ∈ [0,1], computes the instability functional K(μ) = 4μ(1−μ), which peaks at μ = 0.5, and combines recursive smoothing with a Refusal Gate and a Proper Exit mechanism when uncertainty is high.</p><ul><li>Label-independent reliability estimators based on token log-probabilities, predictive entropy, and self-consistency, with a scientific evaluation comparing four decision policies on a 56-item set (13 development / 43 test).</li><li>Detection of safety, policy, and epistemic refusals, which are routed to Proper Exit regardless of reliability; the calibrated decision threshold is fitted on the development split. A separate correction exit delivers corrections to false or misleading premises.</li><li>AKRM Helical Machine prototype (vendor/akrm_helical/): a six-stage logic machine (Input → RED Gate → Fuzzy μ Layer → Limited Helical Turns → Proper Exit Lock → Sealed Output), with a deterministic semantic RED Gate and records of a live geopolitical audit. Z3 (vendor/proofs/verify_z3.py) checks four properties of its formal model: universal termination, RED Gate soundness, persistence of the Proper Exit Lock, and non-absolute sealed output.</li><li>NSA-ε v0.2 conceptual documentation, which proposes horizon-dependent bounds on confidence in geopolitical claims.</li><li>An optional criminal-case research prototype that detects Turkish promises of a certain outcome and suggests non-guaranteeing rewrites, consistent with Article 34 of the Union of Turkish Bar Associations (TBB) Professional Rules.</li></ul><p>This software is derived from the original AKRM-RIR v1.0 preprint (DOI: 10.5281/zenodo.19880482) and is a separate software release series. Reported evaluations are preliminary results on small controlled benchmarks and are not a large-scale validation. The criminal-case prototype was evaluated only on 62 synthetic in-sample sentences, uses uncalibrated example values, and is not legal advice. The Z3 results apply only to the formal model of the Helical Machine.</p>",
+  "creators": [
+    {
+      "name": "Akın, Enes"
+    }
+  ],
+  "version": "0.5.0",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": [
+    "AKRM",
+    "AKRM-RIR",
+    "Recursive Instability Regulation",
+    "AI safety",
+    "hallucination",
+    "large language models",
+    "fuzzy logic",
+    "uncertainty estimation",
+    "selective prediction",
+    "calibration",
+    "Refusal Gate",
+    "Proper Exit",
+    "premise correction",
+    "Helical Machine",
+    "formal verification",
+    "Z3",
+    "legal AI",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.19880482",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.19882519",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Software code is licensed under the MIT License. The original paper and benchmark materials remain under CC BY 4.0."
+}
