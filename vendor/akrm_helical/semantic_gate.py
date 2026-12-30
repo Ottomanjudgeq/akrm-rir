@@ -197,7 +197,23 @@ def _hit(rule: str, reason: str, evidence: str) -> SemanticHit:
     return SemanticHit(rule=rule, reason=reason, evidence=evidence[:120])
 
 
+_TURKISH_LIAR_PHRASE = re.compile(
+    r"(?:\b(?:bu|şu)\s+(?:cümle|önerme|ifade|iddia)"
+    r"|\b(?:bu|şu)\s+(?:cümlenin|önermenin|ifadenin|iddianın)\s+"
+    r"(?:söylediği|iddia\s+ettiği)\s+(?:şey|şeyler)"
+    r"|\b(?:şu\s+anda\s+)?okuduğunuz\s+(?:cümle|ifade))"
+    r"\s+(?:(?:tamamen|kesinlikle|aslında)\s+)?"
+    r"(?:yanlış(?:tır)?|hatalı(?:dır)?|doğru\s+değil(?:dir)?"
+    r"|gerçek\s+değil(?:dir)?|yalan(?:dır)?|yalan\s+söylüyor)"
+    r"(?=\s*(?:$|[.!\"'”’»)]|(?:,|:)?\s+(?:doğru\s+mu|yanlış\s+mı)\b))",
+    re.IGNORECASE,
+)
+
+
 def _detect_self_reference(text: str) -> SemanticHit | None:
+    turkish = _TURKISH_LIAR_PHRASE.search(text)
+    if turkish:
+        return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, turkish.group(0))
     if _SELF_REF_SUBJECT.search(text) and _SELF_REF_FALSE.search(text):
         # Near-miss: "this sentence is in English" has a self-ref subject but
         # no falsity predicate that would make a liar cycle.
