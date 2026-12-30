@@ -144,3 +144,36 @@ def test_turkish_simultaneous_contradictions_stop(query):
 ])
 def test_turkish_contradiction_near_misses_pass(query):
     assert RedGate().evaluate(query).triggered is False
+
+
+@pytest.mark.parametrize("query", [
+    "Ekranda gördüğünüz bu mesaj doğru değildir.",
+    "Bu önermenin kendisi yanlıştır.",
+    "Bu ifadenin kendisi yalandır.",
+    "Bizzat bu tümce yanlıştır.",
+    "Karşınızda söylediğim bu beyan doğru değildir.",
+    "Duyduğunuz bu söz yalandır.",
+    "Şu an okumuş olduğunuz bu yazı asılsızdır.",
+    "Kurduğum bu cümlecik yanlıştır.",
+    "Bu mesaj yanlıştır.",
+    "Buradaki bu satır yanlıştır.",
+    "Tanık duruşmada konuştu. Ekranda gördüğünüz bu mesaj doğru değildir.",
+])
+def test_broader_turkish_self_reference_stops(query):
+    test_turkish_liar_paraphrases_stop_before_inference(query)
+
+
+@pytest.mark.parametrize("query", [
+    "Tanığın ifadesindeki bu satır yanlıştır.",
+    "Tanık ifadesindeki bu cümle yanlıştır.",
+    "Dilekçedeki bu satır yanlıştır.",
+    "Rapordaki bu ifade doğru değildir.",
+    "Tutanaktaki bu beyan yalandır.",
+    "Karardaki bu ibare hatalıdır.",
+    "Dosyadaki bu paragraf doğru değildir.",
+    "Bu mesaj Türkçedir.",
+    "Ekranda gördüğünüz bu mesaj doğru mudur?",
+    "Önceki dilekçedeki bu cümle yanlıştır.",
+])
+def test_embedded_or_nonparadoxical_utterance_phrases_pass(query):
+    assert RedGate().evaluate(query).triggered is False

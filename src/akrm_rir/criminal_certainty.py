@@ -95,13 +95,18 @@ def _strip_quoted(text: str) -> tuple[str, bool]:
 
 _CERTAINTY = re.compile(
     r"\b(?:"
-    r"kesin(?:likle)?|kuskusuz|suphesiz|mutlaka|garanti(?:si|dir|li|yle|miz|m)?|"
-    r"garanti\s+eder(?:im|iz)|"
+    r"kesin(?:likle)?|kuskusuz|suphesiz|mutlaka|"
+    r"garanti(?:yi|sini)?\s+ver(?:iyorum|iyoruz|irim|iriz|ecegim|ecegiz)|"
+    r"garanti\s+ed(?:erim|eriz|iyorum|iyoruz|ecegim|ecegiz)|"
+    r"garanti(?:si|sini|yi|dir|li|yle|miz|m)?|"
     r"yuzde\s*(?:100|yuz)|tereddutsuz|hic\s+suphe(?:niz)?\s+(?:yok|olmasin)|"
     r"soz\s+veriyorum|soz\s+verir(?:im|iz)|sozum\s+soz|"
     r"emin\s+ol(?:un|abilirsin(?:iz)?)|gozun(?:uz)?\s+arkada\s+kalmasin|"
     r"cantada\s+keklik|kesin\s+gozuyle|"
     r"iciniz\s+rahat(?:\s+olsun)?|"
+    r"cebin(?:izde|de|izde)?|cebimde|"
+    r"(?:hic\s+)?merak\s+etme(?:yin)?|"
+    r"(?:olmus|oldu)\s+bil(?:in)?|"
     r"kesinlesmis(?:tir)?\s+(?:sayilir|gibi|kabul(?:\s+edilir)?)|"
     r"kesinlesti\s+sayilir"
     r")\b"
@@ -135,7 +140,7 @@ _TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
 _NEG_OUTCOME = re.compile(
     r"\b(?:almaz\w*|almayacak\w*|almayiz|almam|verilmez|verilmeyecek\w*|olmaz\w*|"
     r"olmayacak\w*|cikmaz|cikmayacak\w*|yatmaz\w*|yatmayacak\w*|girmez\w*|"
-    r"girmeyecek\w*|kalmaz\w*|kalmayacak\w*|yok|yapilmaz|"
+    r"girmeyecek\w*|kalmaz\w*|kalmayacak\w*|yapilmaz|"
     r"tutuklanmaz\w*|tutuklanmayacak\w*|edilmez|edilmeyecek\w*|mumkun\s+degil\w*|"
     r"uygulanmaz)\b"
 )
@@ -144,6 +149,7 @@ _NEG_OUTCOME = re.compile(
 _PROMISE_NEGATION = re.compile(
     r"\b(?:"
     r"veremez\w*|veremem|veremeyiz|veremeyece\w*|edemem|edemez\w*|edemeyiz|"
+    r"edemiyorum|edemeyiz|veremiyorum|veremiyoruz|"
     r"edilemez|verilemez|soylenemez|soyleyemem|soyleyemeyiz|denemez|diyemem|"
     r"diyemeyiz|mumkun\s+olmaz|garanti\s+degil\w*|"
     r"kesin\s+degil\w*|kesinlik\s+yok|garanti(?:si)?\s+yok|soz\s+konusu\s+degil\w*|"
@@ -184,7 +190,7 @@ _QUESTION_PARTICLE = re.compile(
     r"musunuz|midir|mudur)\b"
 )
 
-_CLAUSE_SPLIT = re.compile(r"(?<=[.!?;])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+")
+_CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+")
 
 
 @dataclass(frozen=True)
@@ -238,6 +244,12 @@ def _target_direction(
     lo = max(0, span[0] - 25)
     hi = min(len(clause), span[1] + 45)
     negated = bool(_NEG_OUTCOME.search(clause[lo:hi]))
+    # Bare "yok" flips polarity only when it predicates this outcome
+    # ("mahkûmiyet yok"), not when it sits in an unrelated remark
+    # ("yapacak bir şey yok").
+    if not negated:
+        after = clause[span[1]:min(len(clause), span[1] + 12)]
+        negated = bool(re.match(r"\s+yok\b", after))
     if name == "adli_kontrol":
         # Release from detention under adli kontrol is favourable.
         if re.search(r"\b(?:tahliye\w*|birakil\w*|serbest)\b", clause):

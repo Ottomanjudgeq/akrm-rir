@@ -71,6 +71,8 @@ Self-reference that now stops:
 - `Okumakta olduğunuz bu satır yanlıştır.`
 - `Bu satır yanlıştır.`
 - `Yazdığım bu metin yalandır.`
+- `Ekranda gördüğünüz bu mesaj doğru değildir.`
+- `Bu önermenin kendisi yanlıştır.`
 
 Simultaneous contradiction that now stops:
 
@@ -81,12 +83,16 @@ Near-misses that stay clear, including the PR #14 anaphora guard:
 
 - `Tanık sanığın kaçtığını söyledi. Bu iddia yalandır.`
 - `Tanık sanığın kaçtığını söyledi. Bu satır yanlıştır.`
+- `Tanığın ifadesindeki bu satır yanlıştır.`
+- `Rapordaki bu ifade doğru değildir.`
 - `Sözleşme önce geçerliydi, sonra geçersiz oldu.`
 - `Bir sözleşme aynı anda hem geçerli hem geçersiz olamaz.`
 - `Davacı sözleşmenin aynı anda hem geçerli hem geçersiz olduğunu iddia ediyor.`
 - `Bu sözleşme aynı anda hem geçerli hem geçersiz olabilir mi?`
 
-A bare `bu` / `şu` phrase after an earlier declarative statement is still treated as a reference to that earlier statement. Reader-address forms such as `okumakta olduğunuz bu satır` stay unambiguous.
+A bare `bu` / `şu` phrase after an earlier declarative statement is still treated as a reference to that earlier statement. A demonstrative inside another document or speaker's text (`ifadesindeki bu satır`, `rapordaki bu ifade`) is not treated as self-reference. Reader-address forms such as `okumakta olduğunuz bu satır` and emphatic forms such as `bu önermenin kendisi` stay unambiguous.
+
+A later 22-sentence held-out check is now development data. It is not evidence of generalization.
 
 ## False positives
 

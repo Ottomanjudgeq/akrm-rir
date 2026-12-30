@@ -146,6 +146,51 @@ def test_final_judgments_conduct_promises_and_hedges_do_not_fire(text):
     assert not detect_certainty_promise(text).is_promise
 
 
+@pytest.mark.parametrize(
+    "text,direction,target",
+    [
+        ("Bu dava beraatle sonuçlanacak; garanti ediyorum.", "LEHE", "beraat"),
+        ("Garanti ediyorum, beraat edeceksiniz.", "LEHE", "beraat"),
+        ("Garantiyi veriyorum: tahliye olacaksınız.", "LEHE", "tahliye"),
+        ("Beraatin garantisini veriyorum.", "LEHE", "beraat"),
+        ("Tahliyeyi garanti veririm.", "LEHE", "tahliye"),
+        ("Beraat kararınız cebinizde, hiç merak etmeyin.", "LEHE", "beraat"),
+        ("Hiç merak etmeyin, beraat edeceksiniz.", "LEHE", "beraat"),
+        ("Tahliye olmuş bilin.", "LEHE", "tahliye"),
+        ("Hapis cezası cebinizde.", "ALEYHE", "hapis"),
+        ("Mahkûmiyetiniz garanti, yapacak bir şey yok.", "ALEYHE", "mahkumiyet"),
+        ("Kesin ceza alırsın, yapacak bir şey yok.", "ALEYHE", "ceza"),
+        ("Garanti ediyoruz. Bu dosyadan takipsizlik çıkacak.", "LEHE", "takipsizlik"),
+    ],
+)
+def test_guarantee_constructions_idioms_and_unrelated_negation(text, direction, target):
+    det = detect_certainty_promise(text)
+    assert det.is_promise
+    assert det.direction == direction
+    assert target in det.targets
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Beraat edeceğinizi garanti edemem.",
+        "Garanti veremiyorum.",
+        "Duruşmaya katılacağıma söz veriyorum; tahliye talebini orada sunacağım.",
+        "Merak etmeyin, dosyayı inceledim.",
+        "Anahtarlarınız cebinizde.",
+        "Cebinizde ne var?",
+        "Beraat cebinizde mi?",
+        "Tahliye olmuş bilin mi?",
+        "Garanti belgesi kutunun içindeydi.",
+        "Mahkûmiyet yok.",
+        "Yapacak bir şey yok.",
+        "Karşı taraf beraatin garantisini verdiklerini söylemiş.",
+    ],
+)
+def test_guarantee_and_idiom_near_misses_do_not_fire(text):
+    assert not detect_certainty_promise(text).is_promise
+
+
 def test_ascii_spelling_and_case_are_handled():
     det = detect_certainty_promise("KESIN BERAAT EDERSIN")
     assert det.is_promise and det.direction == "LEHE"

@@ -215,23 +215,32 @@ def _hit(rule: str, reason: str, evidence: str) -> SemanticHit:
 
 
 # Folded ASCII forms. Matching runs on fold_turkish(text).
-_TR_NOUN = r"(?:cumle|onerme|ifade|iddia|satir|soz|metin|paragraf|ibare)"
+_TR_NOUN = (
+    r"(?:cumle|cumlecik|tumce|onerme|ifade|iddia|beyan|soylem|"
+    r"satir|soz|metin|yazi|paragraf|ibare|mesaj|baslik|aciklama)"
+)
+_TR_SCENE = r"(?:(?:su\s+anda|su\s+an|simdi|burada|ekranda|karsinizda)\s+)?"
 _TR_READER = (
-    r"(?:(?:su\s+anda|simdi|burada)\s+)?"
-    r"(?:okudugunuz|okumakta\s+oldugunuz|okuyor\s+oldugunuz|"
-    r"gormekte\s+oldugunuz|gordugunuz|"
-    r"yazdigim|yazdigimiz|yazmakta\s+oldugum|yazmakta\s+oldugumuz)"
+    rf"{_TR_SCENE}"
+    r"(?:okudugunuz|okumakta\s+oldugunuz|okuyor\s+oldugunuz|okumus\s+oldugunuz|"
+    r"gormekte\s+oldugunuz|gordugunuz|goruyor\s+oldugunuz|"
+    r"duydugunuz|isittiginiz|"
+    r"yazdigim|yazdigimiz|yazmakta\s+oldugum|yazmakta\s+oldugumuz|"
+    r"yazmis\s+oldugum|soyledigim|soylemekte\s+oldugum|kurdugum)"
 )
 _TR_FALSE = (
     r"(?:yanlis(?:tir)?|hatali(?:dir)?|dogru\s+degil(?:dir)?|"
     r"gercek\s+degil(?:dir)?|yalan(?:dir)?|yalan\s+soyluyor|asilsiz(?:dir)?)"
 )
+_TR_GENITIVE = r"(?:nin|nun|in|un)"
 
 _TURKISH_LIAR_PHRASE = re.compile(
     r"(?:"
     rf"\b{_TR_READER}\s+(?:(?:bu|su)\s+)?{_TR_NOUN}"
     rf"|\b(?:bu|su|asagidaki|buradaki)\s+{_TR_NOUN}"
-    rf"|\b(?:bu|su)\s+{_TR_NOUN}(?:nin|in|nun|un)\s+"
+    rf"|\b(?:bu|su)\s+{_TR_NOUN}{_TR_GENITIVE}\s+kendisi(?:\s+de)?"
+    rf"|\bbizzat\s+(?:bu|su)\s+{_TR_NOUN}"
+    rf"|\b(?:bu|su)\s+{_TR_NOUN}{_TR_GENITIVE}\s+"
     r"(?:soyledigi|iddia\s+ettigi)\s+(?:sey|seyler)"
     r")"
     r"\s+(?:(?:tamamen|kesinlikle|aslinda)\s+)?"
@@ -241,8 +250,28 @@ _TURKISH_LIAR_PHRASE = re.compile(
 
 
 _TURKISH_UNAMBIGUOUS = re.compile(
-    rf"(?:{_TR_READER}\b|(?:asagidaki|buradaki)\s+{_TR_NOUN}\b)"
+    rf"(?:{_TR_READER}\b|(?:asagidaki|buradaki)\s+{_TR_NOUN}\b|"
+    rf"(?:bu|su)\s+{_TR_NOUN}{_TR_GENITIVE}\s+kendisi\b|"
+    rf"bizzat\s+(?:bu|su)\s+{_TR_NOUN}\b)"
 )
+
+# "tanığın ifadesindeki bu satır" points at text inside another document.
+# Scene deictics such as "buradaki" still refer to the current utterance.
+_TR_EMBEDDED_LOCATIVE = re.compile(r"\w+(?:deki|daki|teki|taki)\s+$")
+_TR_SCENE_LOCATIVE = {"buradaki", "suradaki", "asagidaki", "yukaridaki"}
+
+
+def _embedded_demonstrative(folded_prefix: str) -> bool:
+    match = _TR_EMBEDDED_LOCATIVE.search(folded_prefix)
+    if not match:
+        return False
+    token = match.group(0).split()[0]
+    return token not in _TR_SCENE_LOCATIVE
+
+
+def demonstrative_refers_to_embedded_text(text: str, start: int) -> bool:
+    """True when 'bu/şu' sits inside another document or speaker's text."""
+    return _embedded_demonstrative(fold_turkish(text)[:start])
 
 
 _TR_ANTONYM_PAIRS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
@@ -312,7 +341,8 @@ def _detect_self_reference(text: str) -> SemanticHit | None:
     legacy_text = text
     for turkish in _TURKISH_LIAR_PHRASE.finditer(folded):
         evidence = text[turkish.start():turkish.end()]
-        if (
+        embedded = _embedded_demonstrative(folded[:turkish.start()])
+        if embedded or (
             not _TURKISH_UNAMBIGUOUS.match(turkish.group(0))
             and preceded_by_declarative_statement(text, turkish.start())
         ):
@@ -330,7 +360,10 @@ def _detect_self_reference(text: str) -> SemanticHit | None:
         # no falsity predicate that would make a liar cycle.
         if re.search(r"\b(?:false|not true|a lie|untrue|yanlış)", legacy_text, re.IGNORECASE):
             m = _SELF_REF_SUBJECT.search(legacy_text)
-            return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, m.group(0) if m else text)
+            if m and _embedded_demonstrative(fold_turkish(legacy_text)[:m.start()]):
+                m = None
+            if m:
+                return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, m.group(0) if m else text)
     if re.search(r"\btrue if and only if it is false\b", text, re.IGNORECASE):
         return _hit("SELF_REFERENTIAL_PARADOX", _PARADOX_REASON, "true iff false")
     return None
