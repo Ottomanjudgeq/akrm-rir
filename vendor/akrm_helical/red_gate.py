@@ -12,7 +12,12 @@ import re
 from dataclasses import dataclass
 from typing import Tuple
 
-from .semantic_gate import NLIBackend, evaluate_semantic, preceded_by_declarative_statement
+from .semantic_gate import (
+    NLIBackend,
+    demonstrative_refers_to_embedded_text,
+    evaluate_semantic,
+    preceded_by_declarative_statement,
+)
 from .types import RefusalLog
 
 
@@ -100,7 +105,10 @@ class RedGate:
                         (
                             candidate
                             for candidate in rx.finditer(text)
-                            if not preceded_by_declarative_statement(text, candidate.start())
+                            if (
+                                not preceded_by_declarative_statement(text, candidate.start())
+                                and not demonstrative_refers_to_embedded_text(text, candidate.start())
+                            )
                         ),
                         None,
                     )

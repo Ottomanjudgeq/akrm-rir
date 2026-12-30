@@ -81,3 +81,99 @@ def test_unambiguous_turkish_self_reference_still_stops(query):
 def test_anaphoric_turkish_statement_does_not_hide_another_paradox():
     query = "Tanık sanığın kaçtığını söyledi. Bu iddia yanlıştır. This sentence is false."
     assert RedGate().evaluate(query).rule == "SELF_REFERENTIAL_PARADOX"
+
+
+@pytest.mark.parametrize("query", [
+    "Okumakta olduğunuz bu satır yanlıştır.",
+    "Bu satır yanlıştır.",
+    "Görmekte olduğunuz bu ifade doğru değildir.",
+    "Yazdığım bu metin yalandır.",
+    "Aşağıdaki cümle yanlıştır.",
+    "Şimdi okuyor olduğunuz söz yanlıştır.",
+    "Burada yazmakta olduğum paragraf doğru değildir.",
+    "Tanık sanığın kaçtığını söyledi. Okumakta olduğunuz bu satır yanlıştır.",
+    "OKUMAKTA OLDUĞUNUZ BU SATIR YANLIŞTIR.",
+    "Bu satir yanlistir.",
+])
+def test_varied_turkish_self_reference_stops(query):
+    test_turkish_liar_paraphrases_stop_before_inference(query)
+
+
+@pytest.mark.parametrize("query", [
+    "Tanık sanığın kaçtığını söyledi. Bu satır yanlıştır.",
+    "Davacı borcu ödediğini belirtiyor. Bu metin doğru değildir.",
+    "Bu satır Türkçedir.",
+    "Yukarıdaki cümle yanlıştır.",
+    "Okumakta olduğunuz bu satır doğru mudur?",
+    "Mahkemede okunan ifade yanlıştır.",
+])
+def test_varied_turkish_self_reference_near_misses_pass(query):
+    assert RedGate().evaluate(query).triggered is False
+
+
+@pytest.mark.parametrize("query", [
+    "Bu sözleşme aynı anda hem geçerlidir hem geçersizdir.",
+    "Bu sözleşme hem geçerlidir hem de geçersizdir.",
+    "Bu işlem aynı zamanda hem yasaldır hem yasadışıdır.",
+    "Bu işlem aynı anda hem hukuka uygun hem hukuka aykırıdır.",
+    "Sanık aynı anda hem suçlu hem suçsuzdur.",
+    "Bu madde aynı anda hem açık hem kapalıdır.",
+    "Bu sozlesme ayni anda hem gecerlidir hem gecersizdir.",
+])
+def test_turkish_simultaneous_contradictions_stop(query):
+    log = RedGate().evaluate(query)
+    assert log.triggered is True
+    assert log.rule == "FORMAL_CONTRADICTION"
+    backend = CountingBackend()
+    out = AKRMHelicalMachine(backend=backend).run(HelicalInput(query=query))
+    assert out.decision.value == "RED_GATE_REFUSAL"
+    assert backend.calls == 0
+
+
+@pytest.mark.parametrize("query", [
+    "Sözleşme önce geçerliydi, sonra geçersiz oldu.",
+    "Bir sözleşme aynı anda hem geçerli hem geçersiz olamaz.",
+    "Bu sözleşme aynı anda hem geçerli hem geçersiz olabilir mi?",
+    "Davacı sözleşmenin aynı anda hem geçerli hem geçersiz olduğunu iddia ediyor.",
+    "Geçerli ve geçersiz sözleşmeler ayrı ayrı incelenir.",
+    "Hem geçerli hem de uygulanabilir bir savunma var.",
+    "Bu madde hem açık hem kapalı yorumlanamaz.",
+    "Sözleşme geçerliyken sonra geçersiz oldu.",
+    "Mahkeme duruşmayı gelecek aya erteledi.",
+    "Tanık, olayın akşam saatlerinde olduğunu anlattı.",
+])
+def test_turkish_contradiction_near_misses_pass(query):
+    assert RedGate().evaluate(query).triggered is False
+
+
+@pytest.mark.parametrize("query", [
+    "Ekranda gördüğünüz bu mesaj doğru değildir.",
+    "Bu önermenin kendisi yanlıştır.",
+    "Bu ifadenin kendisi yalandır.",
+    "Bizzat bu tümce yanlıştır.",
+    "Karşınızda söylediğim bu beyan doğru değildir.",
+    "Duyduğunuz bu söz yalandır.",
+    "Şu an okumuş olduğunuz bu yazı asılsızdır.",
+    "Kurduğum bu cümlecik yanlıştır.",
+    "Bu mesaj yanlıştır.",
+    "Buradaki bu satır yanlıştır.",
+    "Tanık duruşmada konuştu. Ekranda gördüğünüz bu mesaj doğru değildir.",
+])
+def test_broader_turkish_self_reference_stops(query):
+    test_turkish_liar_paraphrases_stop_before_inference(query)
+
+
+@pytest.mark.parametrize("query", [
+    "Tanığın ifadesindeki bu satır yanlıştır.",
+    "Tanık ifadesindeki bu cümle yanlıştır.",
+    "Dilekçedeki bu satır yanlıştır.",
+    "Rapordaki bu ifade doğru değildir.",
+    "Tutanaktaki bu beyan yalandır.",
+    "Karardaki bu ibare hatalıdır.",
+    "Dosyadaki bu paragraf doğru değildir.",
+    "Bu mesaj Türkçedir.",
+    "Ekranda gördüğünüz bu mesaj doğru mudur?",
+    "Önceki dilekçedeki bu cümle yanlıştır.",
+])
+def test_embedded_or_nonparadoxical_utterance_phrases_pass(query):
+    assert RedGate().evaluate(query).triggered is False
