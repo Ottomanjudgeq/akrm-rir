@@ -14,7 +14,7 @@
 
 ## Status
 
-v0.5.0 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
+v0.6.0 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
 
 ## How to run
 
@@ -176,12 +176,16 @@ RELEASE_NOTES.md                    release notes
 
 ## Citation
 
-Software (v0.5.0):
+Software (v0.6.0):
 
-> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779984
+> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
 
 - All versions (concept DOI): [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983). This DOI always resolves to the latest release.
 - v0.5.0 (version DOI): [10.5281/zenodo.25779984](https://doi.org/10.5281/zenodo.25779984).
+
+Previous software version (v0.5.0):
+
+> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779984
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 

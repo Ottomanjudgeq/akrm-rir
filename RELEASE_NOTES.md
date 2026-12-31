@@ -1,10 +1,12 @@
-# AKRM-RIR — Unreleased — 2026-12-31
+# AKRM-RIR v0.6.0 — 2026-12-31
 
 **Date:** 2026-12-31
 
-Changes on `main` after v0.5.0. No new release or tag has been created for these changes.
+## Changes of 2026-12-31
 
-## Changes
+Changes on `main` after v0.5.0.
+
+### Changes
 
 - **19-stage Turkish criminal procedure chain ([PR #16](https://github.com/Ottomanjudgeq/akrm-rir/pull/16)):** Following feedback from an academic specialising in criminal procedure, the optional criminal-case certainty module `src/akrm_rir/criminal_certainty.py` uses a 19-stage chain of Turkish criminal procedure.
   - Arrest (*yakalama*), custody (*gözaltına alma*), pre-trial detention (*tutuklama*), and judicial control (*adli kontrol*) are separate protective measures.
@@ -14,25 +16,25 @@ Changes on `main` after v0.5.0. No new release or tag has been created for these
   - The legacy stage keys `sorusturma_kyok` and `tutuklama_adli_kontrol` are still accepted and resolve to `sorusturma` and `tutuklama`. Judicial control has its own key, `adli_kontrol`. `StageBand` now also reports `requested_stage`, `stage_kind`, `conditional`, and `non_legal_context`.
   - Details are in `docs/criminal_certainty.md`. The module, first released in v0.5.0 ([PR #11](https://github.com/Ottomanjudgeq/akrm-rir/pull/11)), continues to propose rewrites stating that an assessment is not a guarantee, following TBB Meslek Kuralları m. 34.
 
-## Verification
+### Verification
 
 - Offline test suite: 269 tests passed.
 - Z3: 4/4 properties of the Helical Machine's formal model.
 - Criminal-case prototype: 62/62 synthetic sentences classified correctly, with zero false positives. This is an in-sample result.
 
-## Limitations
+### Limitations
 
 The values for the new stages are example values derived from neighbouring stages and are not calibrated on case data. Not every case goes through every stage in the chain. The criminal-case prototype remains research software: it does not predict case outcomes and is not legal advice.
 
 ---
 
-# AKRM-RIR — Unreleased — 2026-12-30
+## Changes of 2026-12-30
 
 **Date:** 2026-12-30
 
 Changes on `main` after v0.5.0, before the criminal procedure restructuring above.
 
-## Changes
+### Changes
 
 - **Broader Turkish RED Gate and certainty-promise detection ([PR #15](https://github.com/Ottomanjudgeq/akrm-rir/pull/15)):** The semantic RED Gate detects more forms of Turkish self-reference and emphatic self-reference, as well as explicit simultaneous contradictions built from common Turkish antonyms with `aynı anda`, `aynı zamanda`, or `hem … hem`. Demonstratives referring to another document or speaker's text are not treated as self-reference. The criminal-case certainty detector covers more guarantee constructions and certainty expressions, including a short certainty phrase immediately before or after the outcome. Unrelated negations no longer reverse the direction of a detected conviction or punishment statement.
 - **Turkish liar-paradox paraphrases ([PR #14](https://github.com/Ottomanjudgeq/akrm-rir/pull/14)):** The semantic RED Gate in `vendor/akrm_helical/semantic_gate.py` detects additional Turkish statements that assert their own falsity, triggering `SELF_REFERENTIAL_PARADOX` before inference. An ambiguous phrase beginning with `bu` or `şu` that follows an earlier declarative statement is treated as a reference to that statement and is allowed through, for example `Tanık sanığın kaçtığını söyledi. Bu iddia yalandır.`
@@ -41,12 +43,12 @@ Changes on `main` after v0.5.0, before the criminal procedure restructuring abov
   - All software versions (concept DOI): [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
   - Original preprint: [10.5281/zenodo.19880482](https://doi.org/10.5281/zenodo.19880482).
 
-## Verification
+### Verification
 
 - On a separate small set of 26 fresh Turkish sentences, evaluated for the changes in PR #15 against the state after PR #14, the combined Turkish RED Gate and criminal-case certainty detection improved from 5/14 to 10/14 positive cases detected, and false alarms fell from 2/12 to 1/12 negative cases. By module, RED Gate detection went from 0/6 to 4/6 and certainty-promise detection from 5/8 to 6/8; all of these false alarms were in the RED Gate. This set is not included in the repository.
 - The earlier 22-sentence evaluation set was used to develop the PR #15 rules and is development data, not evidence of generalization.
 
-## Limitations
+### Limitations
 
 Both detectors remain deterministic and pattern-based. They miss paraphrases outside the encoded patterns and do not resolve references across a discourse; the 26-sentence evaluation still left four positive cases undetected and produced one false alarm. The Z3 proofs concern the Helical Machine's formal model, not the linguistic accuracy of these detectors.
 
