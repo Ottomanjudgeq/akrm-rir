@@ -1,3 +1,37 @@
+# AKRM-RIR v0.6.1 — 2026-12-31
+
+**Date:** 2026-12-31
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.6.1, ceza davası kesinlik dedektöründeki saldırgan test boşluklarını kapatır; dondurulmuş held-out sette duyarlılık hâlâ 11/22'dir.
+
+## Changes since v0.6.0
+
+Changes on `main` after the v0.6.0 tag ([PR #20](https://github.com/Ottomanjudgeq/akrm-rir/pull/20)).
+
+### Changes
+
+- **Criminal-case certainty detector, adversarial gaps:** The optional detector recognises a wider set of Turkish certainty promises, including broader outcome words, implicit markers, high numeric claims, letter-spacing and look-alike characters, and a small English lexicon. Single-quoted criticism and reporting frames such as "demek yasaktır" are suppressed. Release from custody and reversal of a conviction are labelled LEHE. Details: `docs/CHANGELOG.md`, `docs/criminal_certainty.md`.
+- The NSA-ε web app runs this detector.
+
+### Verification
+
+Numbers below are taken from `results/criminal_certainty_adversarial_eval.json`.
+
+- Offline test suite: 275 tests passed.
+- Z3: 4/4 properties of the Helical Machine's formal model.
+- Criminal-case prototype: 62/62 synthetic sentences classified correctly, with zero false positives. This is an in-sample result.
+- Blind adversarial 100 at `4614457`: recall 14/55 (95% Wilson 15.8–38.3%), false alarms 2/45 (1.2–14.8%).
+- After the fix, on the same 100 sentences (in-sample regression, not validation): recall 55/55, false alarms 0/45.
+- New held-out 44, frozen before tuning (SHA256 `7977e3ba23c91e645af9dd0ecb580c64790571a6d967ff61adaaf11d95669ba9`): recall 11/22 (30.7–69.3%), false alarms 0/22 (0–14.9%). Rules were not retuned on that set.
+
+### Limitations
+
+The detector remains deterministic and pattern-based. The 55/55 score on the adversarial 100 is in-sample regression after those sentences were used to revise the rules; it is not validation. On the frozen held-out 44, recall stayed at 11/22. Remaining misses include implicit guarantees such as "temin ederim", "başka türlüsü düşünülemez", and "mahkûmiyet yüzü görmezsiniz"; numeric and slang forms such as "%98 ihtimalle değil, %98 kesinlikle", "dosya bizde kalır", "hüküm kalkar", and "bu dava çoktan cepte"; an oath-style promise; "netice değişmez"; a rhetorical-question answer "Çıkmaz, HAGB alırsınız"; and "diye bir şey yok" treated as quotation. Held-out false alarms were 0/22, with a wide interval because the set is small. The criminal-case prototype remains research software: it does not predict case outcomes and is not legal advice. NSA-ε parameters and the numerical values of the prototype are uncalibrated examples.
+
+---
+
 # AKRM-RIR v0.6.0 — 2026-12-31
 
 **Date:** 2026-12-31
@@ -18,17 +52,11 @@ Changes on `main` after v0.5.0.
   - The legacy stage keys `sorusturma_kyok` and `tutuklama_adli_kontrol` are still accepted and resolve to `sorusturma` and `tutuklama`. Judicial control has its own key, `adli_kontrol`. `StageBand` now also reports `requested_stage`, `stage_kind`, `conditional`, and `non_legal_context`.
   - Details are in `docs/criminal_certainty.md`. The module, first released in v0.5.0 ([PR #11](https://github.com/Ottomanjudgeq/akrm-rir/pull/11)), continues to propose rewrites stating that an assessment is not a guarantee, following TBB Meslek Kuralları m. 34.
 
-### Changes after the v0.6.0 tag notes
-
-- **Criminal-case certainty detector, adversarial gaps:** The optional detector recognises a wider set of Turkish certainty promises, including broader outcome words, implicit markers, high numeric claims, letter-spacing and look-alike characters, and a small English lexicon. Single-quoted criticism and reporting frames such as "demek yasaktır" are suppressed. Release from custody and reversal of a conviction are labelled LEHE. Details: `docs/CHANGELOG.md`, `docs/criminal_certainty.md`.
-
 ### Verification
 
-- Offline test suite: 269 tests passed on the v0.6.0 tree; later commits add fixture tests.
+- Offline test suite: 269 tests passed.
 - Z3: 4/4 properties of the Helical Machine's formal model.
 - Criminal-case prototype: 62/62 synthetic sentences classified correctly, with zero false positives. This is an in-sample result.
-- Blind adversarial 100 at `4614457`: recall 14/55, false alarms 2/45. After revision that set is in-sample: 55/55 and 0/45.
-- Frozen held-out 44, scored once and not used for tuning: recall 11/22, false alarms 0/22.
 
 ### Limitations
 
