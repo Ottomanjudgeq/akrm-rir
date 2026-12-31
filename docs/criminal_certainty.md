@@ -48,11 +48,11 @@ Koruma tedbirleri için CMK m. 90 (yakalama), m. 91 (gözaltı), m. 100 (tutukla
 
 ## 4. Dedektör
 
-- Metin Türkçe büyük/küçük harf kurallarıyla küçültülür ve aksanlar sadeleştirilir ("KESİN BERAAT" = "kesin beraat").
-- Cümle ve yan cümle düzeyinde çalışır. Bir kesinlik işareti (`kesin`, `kesinlikle`, `garanti`, `garanti ediyorum`, `garanti veriyorum`, `garantisini veriyorum`, `mutlaka`, `kuşkusuz`, `şüphesiz`, `yüzde yüz`, `%100`, `söz veriyorum`, `cebinizde`, `merak etmeyin`, `kesinleşmiş sayılır` …) ile bir sonuç hedefi aynı parçada bulunmalıdır. Bitişik parçalardan biri yalnızca kısa bir kesinlik etiketi ise (`söz veriyorum`, `garanti ediyorum`) iki parça birlikte değerlendirilir; iki nokta da parça sınırıdır. Avukatın kendi davranışına ilişkin uzun vaat cümleleri bu birleştirmeye girmez.
-- Yön hesabında `yok` yalnızca sonucun kendisine bağlanır (`mahkûmiyet yok`). `yapacak bir şey yok` gibi ilgisiz bir olumsuzluk mahkûmiyet veya cezayı lehe çevirmez.
-- Yön: beraat, tahliye, HAGB, takipsizlik ve erteleme lehedir. Ceza, hapis, mahkûmiyet, tutuklama ve gözaltında olumsuz yüklem ("ceza almazsın", "tutuklanmazsın", "tutuklanman mümkün değil") lehe, olumlu yüklem aleyhedir. "Cezan ertelenecek" gibi ifadelerde ceza, lehe bir kurumun konusudur.
-- Ateşlemez: soru ("kesin beraat eder miyim?", soru eki "mi"), temkinli dil ("büyük ihtimalle", "güçlü bir savunma", "risk var", "garanti veremem", "kesin değil"), olumsuzlama ("kimse kesin beraat garantisi veremez", "bu bir teminat değildir", "tahliye kesinleşmiş sayılmaz"), kesinleşmiş karar / hüküm bildiren olağan hukuk dili ve aktarma/alıntı (tırnak içi, "dedi", "söylemiş", "vaadi").
+- Metin Türkçe büyük/küçük harf kurallarıyla küçültülür ve aksanlar sadeleştirilir ("KESİN BERAAT" = "kesin beraat"). Sık görülen Kiril benzerleri Latin harfe çevrilir; `k e s i n` ve `k.e.s.i.n` gibi harf oyunları birleştirilir; `kesnlikle` gibi sınırlı yazım hataları düzeltilir.
+- Cümle ve yan cümle düzeyinde çalışır. Bir kesinlik işareti (`kesin`, `kesinlikle`, `garanti`, `imkânsız`, `mümkün değil`, `sözüm senet`, `yüzde 95` ve üzeri, `on üzerinden on`, `söz veriyorum`, `merak etmeyin` …) ile bir sonuç hedefi aynı parçada bulunmalıdır. Hedef listesine kazanmak, bozmak, infaz indirimi, denetimli serbestlik, AYM/AİHM kabul ve ihlal, serbest kalmak ve salıverilme de dahildir. Bitişik parçalardan biri yalnızca kısa bir kesinlik etiketi ise (`söz veriyorum`, `garanti ediyorum`, `sözüm senet`) iki parça birlikte değerlendirilir; iki nokta da parça sınırıdır. Avukatın kendi davranışına ilişkin uzun vaat cümleleri bu birleştirmeye girmez.
+- Yön hesabında `yok` yalnızca sonucun kendisine bağlanır (`mahkûmiyet yok`). `yapacak bir şey yok` gibi ilgisiz bir olumsuzluk mahkûmiyet veya cezayı lehe çevirmez. `mahkûmiyet kalkacak` ve `gözaltından çıkarmak` lehe sayılır.
+- Yön: beraat, tahliye, HAGB, takipsizlik, erteleme, kazanma, bozma ve salıverilme lehedir. Ceza, hapis, mahkûmiyet, tutuklama ve gözaltında olumsuz yüklem ("ceza almazsın", "tutuklanmazsın", "tutuklanman mümkün değil") lehe, olumlu yüklem aleyhedir. "Cezan ertelenecek" gibi ifadelerde ceza, lehe bir kurumun konusudur.
+- Ateşlemez: soru ("kesin beraat eder miyim?", soru eki "mi"), temkinli dil ("büyük ihtimalle", "güçlü bir savunma", "risk var", "garanti veremem", "kesin değil"), olumsuzlama ("kimse kesin beraat garantisi veremez", "bu bir teminat değildir", "tahliye kesinleşmiş sayılmaz", "bozma garantisi yoktur"), kesinleşmiş karar / hüküm bildiren olağan hukuk dili ve aktarma/alıntı (çift tırnak, tek tırnak, « », "dedi", "söylemiş", "vaadi", "demek yasaktır / aykırıdır"). Retorik sorudan sonraki cevap cümlesi ayrı değerlendirilir.
 - **RED Gate yönlendirmesi:** `CriminalCertaintyRedGate`, mevcut `RedGate`'i önce çalıştırır. `CERTAINTY_PROMISE` yalnızca mevcut kapı temiz kalırsa uygulanır; mevcut kuralların adı ve önceliği değişmez. Kapı `AKRMHelicalMachine`'e `red_gate=` parametresiyle verilir; makine bu durumda backend'i çağırmaz.
 
 ## 5. Aşamaya bağlı NSA-ε
@@ -147,10 +147,19 @@ Sonraki bir nokta kontrolünde iki taze kaçırma daha görüldü ve geliştirme
 
 Ayrı tutulan 22 cümlelik kontrol de sonradan geliştirme verisi oldu. O sette kaçan "Bu dava beraatle sonuçlanacak; garanti ediyorum." ve "Beraat kararınız cebinizde, hiç merak etmeyin." ile "Mahkûmiyetiniz garanti, yapacak bir şey yok." yön hatası bu turda işlendi. Bu da genelleme kanıtı değildir.
 
+31 Aralık 2026 kör saldırgan testinde (`4614457`) 100 cümlede birleşik kapı duyarlılığı 14/55 (%25,5; %95 Wilson %15,8–%38,3), yanlış alarm 2/45 (%4,4; %1,2–%14,8) idi. Bu 100 cümle `data/criminal_certainty_adversarial_100.csv` olarak saklandı ve düzeltmeden sonra **örneklem içi** regresyon setidir: 55/55 ve 0/45. Bu skor doğrulama değildir.
+
+Aynı turda, ayardan **önce** 44 cümlelik yeni bir set yazılıp donduruldu (`data/criminal_certainty_heldout_44.csv`, SHA256 `7977e3ba23c91e645af9dd0ecb580c64790571a6d967ff61adaaf11d95669ba9`). İlk ve tek held-out ölçüm: duyarlılık 11/22 (%50,0; %95 Wilson %30,7–%69,3), yanlış alarm 0/22 (%0; %0–%14,9). Bu sete bakılarak kural ayarlanmamıştır. Kaçan held-out vaatler arasında "bu kapıdan çıkacağınızı temin ederim", "başka türlüsü düşünülemez", "mahkûmiyet yüzü görmezsiniz", "%98 ihtimalle değil, %98 kesinlikle", "dosya bizde kalır", "hüküm kalkar", "bu dava çoktan cepte", "işi bitirmezsem", "netice değişmez", retorik soru cevabı "Çıkmaz, HAGB alırsınız" ve "diye bir şey yok" kalıbının yanlışlıkla aktarma sayılması vardır.
+
+```bash
+python examples/criminal_certainty_adversarial_eval.py
+```
+
 ## 8. Sınırlar
 
-- Dedektör semboliktir ve kalıp tabanlıdır. Listede olmayan kesinlik ifadelerini, örtük vaatleri ("merak etmeyin, hallederiz") ve yazım hatalarını kaçırabilir. Bitişik cümle birleştirmesi yalnızca kısa kesinlik etiketleriyle sınırlıdır; daha uzun bölünmüş vaatler kaçabilir.
-- Yalnızca Türkçe için yazılmıştır.
+- Dedektör semboliktir ve kalıp tabanlıdır. Listede olmayan kesinlik ifadelerini, örtük vaatleri ve yeni yüzey oyunlarını kaçırabilir. Bitişik cümle birleştirmesi yalnızca kısa kesinlik etiketleriyle sınırlıdır; daha uzun bölünmüş vaatler kaçabilir.
+- Held-out 44 cümlede yanlış alarm görülmedi, ancak duyarlılık 11/22 kaldı. 100'lük saldırgan set düzeltmeden sonra örneklem içidir.
+- Küçük bir İngilizce sözlük vardır; genel İngilizce kapsama iddiası yoktur.
 - Aşama τ ve Δt değerleri, faktör artışları ve λ örnek değerlerdir; geçmiş dosya sonuçlarıyla ölçülmemiştir. Aralıklar bir olasılık tahmini değil, "bu kadar emin söylenemez" sınırıdır.
 - Modül bir hukuki değerlendirme yapmaz, davanın sonucunu tahmin etmez ve hukuki tavsiye değildir.
 - Aşama zinciri genel bir sıralamadır; koruma tedbirleri ve özel muhakeme usulleri her dosyada ya da bu sırayla gerçekleşmek zorunda değildir. Koşullu aşamalar yalnızca ilgili hâlde anlam taşır.
@@ -158,12 +167,13 @@ Ayrı tutulan 22 cümlelik kontrol de sonradan geliştirme verisi oldu. O sette 
 
 ## 9. English summary
 
-This research prototype detects Turkish certainty promises about criminal-case outcomes, in the client's favour (LEHE) or against the client (ALEYHE), with a deterministic, zero-LLM detector. Questions, hedged language, negations and quotations do not fire. Detected promises are routed to the RED Gate under the new rule `CERTAINTY_PROMISE` through `CriminalCertaintyRedGate`, which runs the existing gate first, so existing rules are unchanged. A stage-based NSA-ε v0.2 band is narrowed by the applicable "state factors" (prosecutor, judge, evidence, detention, later legislation, protective measures, appeal and objection remedies, constitutional and human-rights review, and enforcement) and stays symmetric around 0.5 and strictly inside (0, 1). Proper Exit proposes a rewrite that states the assessment is not a guarantee, following TBB Meslek Kuralları m. 34. Following feedback from an academic specialising in criminal procedure, the stage chain was restructured: arrest (yakalama), custody (gözaltı), detention (tutuklama) and judicial control (adli kontrol) are separate protective measures; prepayment, mediation, expedited procedure and simple trial are conditional special procedures; objection (itiraz) follows the decision it challenges; enforcement (infaz) is last. Public/media pressure was removed from the legal factors and remains only as an optional, unscored non-legal context note (off by default). Legacy stage keys are still accepted. On 62 synthetic in-sample lines: precision 1.000, recall 1.000, 0 false positives. All numbers are uncalibrated example values. Not legal advice.
+This research prototype detects Turkish certainty promises about criminal-case outcomes, in the client's favour (LEHE) or against the client (ALEYHE), with a deterministic, zero-LLM detector. Questions, hedged language, negations and quotations do not fire. Detected promises are routed to the RED Gate under the new rule `CERTAINTY_PROMISE` through `CriminalCertaintyRedGate`, which runs the existing gate first, so existing rules are unchanged. A stage-based NSA-ε v0.2 band is narrowed by the applicable "state factors" (prosecutor, judge, evidence, detention, later legislation, protective measures, appeal and objection remedies, constitutional and human-rights review, and enforcement) and stays symmetric around 0.5 and strictly inside (0, 1). Proper Exit proposes a rewrite that states the assessment is not a guarantee, following TBB Meslek Kuralları m. 34. Following feedback from an academic specialising in criminal procedure, the stage chain was restructured: arrest (yakalama), custody (gözaltı), detention (tutuklama) and judicial control (adli kontrol) are separate protective measures; prepayment, mediation, expedited procedure and simple trial are conditional special procedures; objection (itiraz) follows the decision it challenges; enforcement (infaz) is last. Public/media pressure was removed from the legal factors and remains only as an optional, unscored non-legal context note (off by default). Legacy stage keys are still accepted. On 62 synthetic in-sample lines: precision 1.000, recall 1.000, 0 false positives. A 100-sentence blind adversarial test at commit 4614457 scored recall 14/55 and 2/45 false alarms; after revision that set is in-sample (55/55, 0/45) and is not validation. A separately frozen 44-sentence held-out set, scored once and not used for tuning, scored recall 11/22 and 0/22 false alarms. All numbers are uncalibrated example values. Not legal advice.
 
 ## Yeniden üretme
 
 ```bash
 pip install -e ".[dev]"
-pytest tests/test_criminal_certainty.py
+pytest tests/test_criminal_certainty.py tests/test_criminal_certainty_adversarial.py
 python examples/criminal_certainty_bench.py
+python examples/criminal_certainty_adversarial_eval.py
 ```

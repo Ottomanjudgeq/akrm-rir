@@ -18,11 +18,17 @@ Changes on `main` after v0.5.0.
   - The legacy stage keys `sorusturma_kyok` and `tutuklama_adli_kontrol` are still accepted and resolve to `sorusturma` and `tutuklama`. Judicial control has its own key, `adli_kontrol`. `StageBand` now also reports `requested_stage`, `stage_kind`, `conditional`, and `non_legal_context`.
   - Details are in `docs/criminal_certainty.md`. The module, first released in v0.5.0 ([PR #11](https://github.com/Ottomanjudgeq/akrm-rir/pull/11)), continues to propose rewrites stating that an assessment is not a guarantee, following TBB Meslek Kuralları m. 34.
 
+### Changes after the v0.6.0 tag notes
+
+- **Criminal-case certainty detector, adversarial gaps:** The optional detector recognises a wider set of Turkish certainty promises, including broader outcome words, implicit markers, high numeric claims, letter-spacing and look-alike characters, and a small English lexicon. Single-quoted criticism and reporting frames such as "demek yasaktır" are suppressed. Release from custody and reversal of a conviction are labelled LEHE. Details: `docs/CHANGELOG.md`, `docs/criminal_certainty.md`.
+
 ### Verification
 
-- Offline test suite: 269 tests passed.
+- Offline test suite: 269 tests passed on the v0.6.0 tree; later commits add fixture tests.
 - Z3: 4/4 properties of the Helical Machine's formal model.
 - Criminal-case prototype: 62/62 synthetic sentences classified correctly, with zero false positives. This is an in-sample result.
+- Blind adversarial 100 at `4614457`: recall 14/55, false alarms 2/45. After revision that set is in-sample: 55/55 and 0/45.
+- Frozen held-out 44, scored once and not used for tuning: recall 11/22, false alarms 0/22.
 
 ### Limitations
 
