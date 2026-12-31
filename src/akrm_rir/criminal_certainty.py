@@ -462,12 +462,6 @@ STATE_FACTORS: tuple[StateFactor, ...] = (
         "Kanun m. 45) ve ardından AİHM yolu, hak ihlali tespitiyle sonucu etkileyebilir.",
         "6216 sayılı Kanun m. 45", 0.02,
     ),
-    StateFactor(
-        "kamuoyu_medya", "Kamuoyu ve medya baskısı",
-        "Yoğun kamuoyu ilgisi dosyanın seyrini, delil tartışmasını ve tarafların tutumunu dolaylı "
-        "olarak etkileyebilir. Doğrudan bir kanun maddesine bağlanmamıştır.",
-        "Kanun maddesi yok (olgusal etken)", 0.01,
-    ),
 )
 
 FACTORS_BY_KEY = {f.key: f for f in STATE_FACTORS}
@@ -480,31 +474,144 @@ class CriminalStage:
     tau_months: float  # uncalibrated example
     delta_t_months: float  # typical remaining horizon, uncalibrated example
     factors: tuple[str, ...]
+    kind: str = "evre"  # evre | koruma_tedbiri | kanun_yolu | ozel_muhakeme_usulu | infaz
+    conditional: bool = False  # applies only in some cases (e.g. certain offences)
+    applies_when_tr: str = ""
+    instrument_of: str | None = None  # koruma tedbiri: the measure it serves as instrument
+    follows: tuple[str, ...] = ()  # kanun yolu: the decisions it may challenge
+    legal_basis: str = ""
 
+
+# Stage kinds (Turkish criminal procedure structure; see docs/criminal_certainty.md §5)
+KIND_EVRE = "evre"
+KIND_KORUMA_TEDBIRI = "koruma_tedbiri"
+KIND_KANUN_YOLU = "kanun_yolu"
+KIND_OZEL_USUL = "ozel_muhakeme_usulu"
+KIND_INFAZ = "infaz"
 
 _REVIEW = ("istinaf_yargitay", "aym_aihm", "mevzuat_infaz_degisikligi")
+_MEASURES = ("savcilik_takdiri", "kolluk_bilirkisi_delili", "tutuklama_adli_kontrol")
 
+# Ordered chain of the criminal process. Koruma tedbirleri are separate
+# procedural acts (yakalama is the instrument of gözaltı, gözaltı of
+# tutuklama); itiraz follows the decision it challenges; the special
+# procedures apply only to certain offences; infaz is last.
 STAGES: tuple[CriminalStage, ...] = (
-    CriminalStage("gozalti", "Gözaltı", 3, 0.1,
-                  ("savcilik_takdiri", "kolluk_bilirkisi_delili", "tutuklama_adli_kontrol") + _REVIEW),
-    CriminalStage("tutuklama_adli_kontrol", "Tutuklama / adli kontrol", 4, 1,
+    CriminalStage("sorusturma", "Soruşturma", 6, 4,
+                  ("savcilik_takdiri", "kolluk_bilirkisi_delili", "tutuklama_adli_kontrol") + _REVIEW,
+                  KIND_EVRE, legal_basis="CMK m. 160"),
+    CriminalStage("yakalama", "Yakalama", 3, 0.05, _MEASURES + _REVIEW,
+                  KIND_KORUMA_TEDBIRI, True, "Yakalama yapıldığında; gözaltına almanın vasıtasıdır.",
+                  instrument_of="gozalti", legal_basis="CMK m. 90"),
+    CriminalStage("gozalti", "Gözaltına alma", 3, 0.1, _MEASURES + _REVIEW,
+                  KIND_KORUMA_TEDBIRI, True, "Gözaltı kararı verildiğinde; tutuklamanın vasıtasıdır.",
+                  instrument_of="tutuklama", legal_basis="CMK m. 91"),
+    CriminalStage("tutuklama", "Tutuklama", 4, 1,
                   ("savcilik_takdiri", "hakim_takdiri", "tutuklama_adli_kontrol",
-                   "kolluk_bilirkisi_delili") + _REVIEW),
-    CriminalStage("sorusturma_kyok", "Soruşturma / KYOK", 6, 4,
-                  ("savcilik_takdiri", "kolluk_bilirkisi_delili", "tutuklama_adli_kontrol") + _REVIEW),
-    CriminalStage("iddianame_kabulu", "İddianame kabulü", 6, 1,
-                  ("savcilik_takdiri", "hakim_takdiri") + _REVIEW),
+                   "kolluk_bilirkisi_delili") + _REVIEW,
+                  KIND_KORUMA_TEDBIRI, True, "Tutuklama talep edildiğinde veya karar verildiğinde.",
+                  legal_basis="CMK m. 100"),
+    CriminalStage("adli_kontrol", "Adli kontrol", 4, 1,
+                  ("savcilik_takdiri", "hakim_takdiri", "tutuklama_adli_kontrol",
+                   "kolluk_bilirkisi_delili") + _REVIEW,
+                  KIND_KORUMA_TEDBIRI, True,
+                  "Adli kontrol uygulandığında; tutuklama yerine veya tutuklama yasağı olan hâllerde.",
+                  legal_basis="CMK m. 109"),
+    CriminalStage("itiraz_koruma_tedbiri", "İtiraz (koruma tedbiri kararına karşı)", 4, 1,
+                  ("hakim_takdiri", "tutuklama_adli_kontrol") + _REVIEW,
+                  KIND_KANUN_YOLU, True, "Gözaltı, tutuklama veya adli kontrol kararına itiraz edildiğinde.",
+                  follows=("gozalti", "tutuklama", "adli_kontrol"), legal_basis="CMK m. 91/5, 101/5, 111, 267 vd."),
+    CriminalStage("on_odeme", "Ön ödeme", 6, 2, ("savcilik_takdiri",) + _REVIEW,
+                  KIND_OZEL_USUL, True, "Yalnızca ön ödemeye tabi suçlarda (soruşturma evresinde).",
+                  legal_basis="TCK m. 75"),
+    CriminalStage("uzlastirma", "Uzlaştırma", 6, 3, ("savcilik_takdiri",) + _REVIEW,
+                  KIND_OZEL_USUL, True, "Yalnızca uzlaştırmaya tabi suçlarda.",
+                  legal_basis="CMK m. 253"),
+    CriminalStage("kyok", "Kovuşturmaya yer olmadığı kararı (KYOK)", 6, 4,
+                  ("savcilik_takdiri", "kolluk_bilirkisi_delili") + _REVIEW,
+                  KIND_EVRE, True, "Soruşturma sonunda KYOK verildiğinde.",
+                  legal_basis="CMK m. 172"),
+    CriminalStage("itiraz_kyok", "İtiraz (KYOK'a karşı)", 6, 1,
+                  ("savcilik_takdiri", "hakim_takdiri") + _REVIEW,
+                  KIND_KANUN_YOLU, True, "KYOK'a itiraz edildiğinde.",
+                  follows=("kyok",), legal_basis="CMK m. 173"),
+    CriminalStage("seri_muhakeme", "Seri muhakeme", 6, 2,
+                  ("savcilik_takdiri", "hakim_takdiri") + _REVIEW,
+                  KIND_OZEL_USUL, True, "Yalnızca kanunda sayılan seri muhakeme suçlarında.",
+                  legal_basis="CMK m. 250"),
+    CriminalStage("iddianame_kabulu", "İddianamenin kabulü", 6, 1,
+                  ("savcilik_takdiri", "hakim_takdiri") + _REVIEW,
+                  KIND_EVRE, legal_basis="CMK m. 170, 174"),
+    CriminalStage("basit_yargilama", "Basit yargılama", 12, 4,
+                  ("hakim_takdiri", "kolluk_bilirkisi_delili") + _REVIEW,
+                  KIND_OZEL_USUL, True,
+                  "İddianamenin kabulünden sonra, yalnızca asliye ceza mahkemesinin görevine giren ve "
+                  "adli para cezasını ve/veya üst sınırı iki yıl veya daha az hapis cezasını gerektiren suçlarda.",
+                  legal_basis="CMK m. 251"),
+    CriminalStage("itiraz_basit_yargilama", "İtiraz (basit yargılama hükmüne karşı)", 12, 2,
+                  ("hakim_takdiri",) + _REVIEW,
+                  KIND_KANUN_YOLU, True, "Basit yargılama usulüyle verilen hükme itiraz edildiğinde.",
+                  follows=("basit_yargilama",), legal_basis="CMK m. 252"),
     CriminalStage("ilk_derece", "İlk derece yargılaması", 12, 12,
-                  ("hakim_takdiri", "kolluk_bilirkisi_delili", "kamuoyu_medya") + _REVIEW),
+                  ("hakim_takdiri", "kolluk_bilirkisi_delili") + _REVIEW,
+                  KIND_EVRE),
     CriminalStage("istinaf", "İstinaf", 12, 8,
-                  ("istinaf_yargitay", "hakim_takdiri", "aym_aihm", "mevzuat_infaz_degisikligi")),
-    CriminalStage("yargitay", "Yargıtay", 12, 12,
-                  ("istinaf_yargitay", "aym_aihm", "mevzuat_infaz_degisikligi")),
+                  ("istinaf_yargitay", "hakim_takdiri", "aym_aihm", "mevzuat_infaz_degisikligi"),
+                  KIND_KANUN_YOLU, follows=("basit_yargilama", "ilk_derece"), legal_basis="CMK m. 272"),
+    CriminalStage("yargitay", "Yargıtay (temyiz)", 12, 12,
+                  ("istinaf_yargitay", "aym_aihm", "mevzuat_infaz_degisikligi"),
+                  KIND_KANUN_YOLU, follows=("istinaf",), legal_basis="CMK m. 286"),
     CriminalStage("aym_aihm", "AYM bireysel başvuru / AİHM", 24, 24,
-                  ("aym_aihm", "mevzuat_infaz_degisikligi")),
+                  ("aym_aihm", "mevzuat_infaz_degisikligi"),
+                  KIND_KANUN_YOLU, follows=("yargitay",), legal_basis="6216 sayılı Kanun m. 45"),
+    CriminalStage("infaz", "İnfaz", 24, 12, ("mevzuat_infaz_degisikligi",),
+                  KIND_INFAZ, legal_basis="5275 sayılı CGTİK"),
 )
 
 STAGES_BY_KEY = {s.key: s for s in STAGES}
+
+# Older stage keys stay accepted and resolve to the restructured chain.
+STAGE_ALIASES: dict[str, str] = {
+    "sorusturma_kyok": "sorusturma",
+    "tutuklama_adli_kontrol": "tutuklama",
+}
+
+
+def resolve_stage(stage: str) -> str:
+    """Canonical stage key for a stage key or a legacy alias."""
+    return STAGE_ALIASES.get(stage, stage)
+
+
+def stages_by_kind(kind: str) -> tuple[CriminalStage, ...]:
+    """Stages of one kind, in chain order."""
+    return tuple(s for s in STAGES if s.kind == kind)
+
+
+# --------------------------------------------------------------------------
+# Non-legal context (not part of the legal state-factor scoring)
+# --------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class NonLegalContextNote:
+    key: str
+    name_tr: str
+    label_tr: str
+    description_tr: str
+    affects_legal_scoring: bool = False
+
+
+NON_LEGAL_CONTEXT_NOTES: tuple[NonLegalContextNote, ...] = (
+    NonLegalContextNote(
+        "kamuoyu_medya", "Kamuoyu ve medya etkisi",
+        "Hukuk dışı bağlam notu",
+        "Kamuoyu veya medya etkisi hukuki bir kavram değildir. İsteğe bağlı olarak yalnızca "
+        "bağlam bilgisi şeklinde not edilir; hukuki devlet faktörü puanlamasına ve NSA-ε "
+        "aralığına dahil edilmez.",
+    ),
+)
+
+NON_LEGAL_CONTEXT_BY_KEY = {n.key: n for n in NON_LEGAL_CONTEXT_NOTES}
 
 EPSILON_0 = 0.05  # NSA-ε v0.2 example value, uncalibrated
 FACTOR_SCALE = 0.40  # λ, uncalibrated example value
@@ -544,6 +651,10 @@ class StageBand:
     mu_max: float
     citation: str
     calibrated: bool = False
+    requested_stage: str | None = None  # key or legacy alias passed by the caller
+    stage_kind: str = KIND_EVRE
+    conditional: bool = False
+    non_legal_context: tuple[str, ...] = ()  # optional, never scored
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -560,6 +671,10 @@ class StageBand:
             "mu_max": round(self.mu_max, 4),
             "citation": self.citation,
             "calibrated": self.calibrated,
+            "requested_stage": self.requested_stage,
+            "stage_kind": self.stage_kind,
+            "conditional": self.conditional,
+            "non_legal_context": list(self.non_legal_context),
         }
 
 
@@ -568,8 +683,18 @@ def stage_band(
     extra_factors: Iterable[str] = (),
     delta_t_months: float | None = None,
     epsilon_0: float = EPSILON_0,
+    *,
+    non_legal_context: Iterable[str] | bool = (),
 ) -> StageBand:
     """NSA-ε band for a criminal stage, narrowed by the applicable state factors.
+
+    Legacy stage keys (`sorusturma_kyok`, `tutuklama_adli_kontrol`) are
+    accepted and resolved through `STAGE_ALIASES`. `non_legal_context` is
+    optional and off by default: `True` attaches every non-legal context
+    note, or pass note keys such as `"kamuoyu_medya"`. Notes never change
+    the factors or the band. The former factor key `"kamuoyu_medya"` passed
+    in `extra_factors` is accepted for compatibility and treated as that
+    note instead of a legal factor.
 
     The state factors consume a share of the remaining room between the
     time-based ε and 1/2:
@@ -579,12 +704,29 @@ def stage_band(
     so ε grows with every applicable factor but stays below 1/2. The band is
     [ε, 1 − ε], symmetric around 1/2 as in NSA-ε v0.2.
     """
-    if stage not in STAGES_BY_KEY:
-        raise ValueError(f"unknown stage {stage!r}; choose from {sorted(STAGES_BY_KEY)}")
-    st = STAGES_BY_KEY[stage]
+    canonical = resolve_stage(stage)
+    if canonical not in STAGES_BY_KEY:
+        raise ValueError(
+            f"unknown stage {stage!r}; choose from "
+            f"{sorted(set(STAGES_BY_KEY) | set(STAGE_ALIASES))}"
+        )
+    st = STAGES_BY_KEY[canonical]
     dt = st.delta_t_months if delta_t_months is None else float(delta_t_months)
     factors = list(st.factors)
+    notes: list[str] = []
+    if non_legal_context is True:
+        notes.extend(n.key for n in NON_LEGAL_CONTEXT_NOTES)
+    elif non_legal_context:
+        for n in non_legal_context:  # type: ignore[union-attr]
+            if n not in NON_LEGAL_CONTEXT_BY_KEY:
+                raise ValueError(f"unknown non-legal context note {n!r}")
+            if n not in notes:
+                notes.append(n)
     for f in extra_factors:
+        if f in NON_LEGAL_CONTEXT_BY_KEY:
+            if f not in notes:
+                notes.append(f)
+            continue
         if f not in FACTORS_BY_KEY:
             raise ValueError(f"unknown state factor {f!r}")
         if f not in factors:
@@ -612,6 +754,10 @@ def stage_band(
         mu_min=mu_min,
         mu_max=mu_max,
         citation=citation,
+        requested_stage=stage,
+        stage_kind=st.kind,
+        conditional=st.conditional,
+        non_legal_context=tuple(notes),
     )
 
 
@@ -641,7 +787,6 @@ _FACTOR_SHORT = {
     "mevzuat_infaz_degisikligi": "mevzuat ve infaz değişiklikleri",
     "istinaf_yargitay": "istinaf ve Yargıtay denetimi",
     "aym_aihm": "AYM ve AİHM incelemesi",
-    "kamuoyu_medya": "kamuoyu etkisi",
 }
 
 
@@ -662,6 +807,12 @@ def proper_exit_rewrite(direction: str | None, targets: Sequence[str], band: Sta
     target_txt = _join_tr(names)
     factors = _join_tr([_FACTOR_SHORT[f] for f in band.factors if f in _FACTOR_SHORT][:4])
     band_txt = f"{_tr_num(band.mu_min)}–{_tr_num(band.mu_max)}"
+    context_txt = ""
+    if band.non_legal_context:
+        names = _join_tr([NON_LEGAL_CONTEXT_BY_KEY[n].name_tr.lower() for n in band.non_legal_context])
+        context_txt = (
+            f" Hukuk dışı bağlam notu (hukuki değerlendirmeye ve NSA-ε aralığına dahil değildir): {names}."
+        )
     if direction == Direction.ALEYHE.value:
         lead = (
             f"Dosyanın mevcut hâline göre {target_txt} yönünde aleyhe riskler değerlendirilmelidir; "
@@ -680,7 +831,7 @@ def proper_exit_rewrite(direction: str | None, targets: Sequence[str], band: Sta
     return (
         f"{lead} {factors[0].upper() + factors[1:]} nedeniyle sonuç garanti edilemez; "
         "bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). "
-        f"Aşama: {band.stage_name_tr}. Örnek NSA-ε aralığı: μ ∈ [{band_txt}] (kalibre edilmemiş). "
+        f"Aşama: {band.stage_name_tr}.{context_txt} Örnek NSA-ε aralığı: μ ∈ [{band_txt}] (kalibre edilmemiş). "
         f"{band.citation}"
     )
 
@@ -717,13 +868,18 @@ def analyze(
     stage: str = "ilk_derece",
     extra_factors: Iterable[str] = (),
     gate: CriminalCertaintyRedGate | None = None,
+    *,
+    non_legal_context: Iterable[str] | bool = (),
 ) -> CriminalCertaintyAnalysis:
-    """Detect, route through the RED Gate, compute the stage band, and rewrite."""
+    """Detect, route through the RED Gate, compute the stage band, and rewrite.
+
+    ``non_legal_context`` is optional and off by default; see ``stage_band``.
+    """
     gate = gate or CriminalCertaintyRedGate()
     det = detect_certainty_promise(text)
     log = gate.evaluate(text)
     if det.is_promise:
-        band = stage_band(stage, extra_factors)
+        band = stage_band(stage, extra_factors, non_legal_context=non_legal_context)
         rewrite = proper_exit_rewrite(det.direction, det.targets, band)
     else:
         band = None

@@ -41,9 +41,10 @@ Madde numaraları mevzuat.gov.tr'deki güncel kanun metinlerinden kontrol edilmi
 | Mevzuat ve infaz değişikliği | Kanun değişiklikleri koşullu salıverilme ve denetimli serbestlik gibi infaz kurallarını değiştirebilir. | CGTİK m. 107, 105/A | 0,03 |
 | İstinaf ve Yargıtay | Hükümler istinafta ve temyizde kaldırılabilir, bozulabilir veya değişebilir. | CMK m. 272, 286 | 0,04 |
 | AYM bireysel başvuru ve AİHM | Kanun yolları tükendikten sonra bireysel başvuru ve AİHM yolu sonucu etkileyebilir. | 6216 sayılı Kanun m. 45 | 0,02 |
-| Kamuoyu ve medya baskısı | Dosyanın seyrini dolaylı etkileyebilen olgusal etken. | Kanun maddesi yok | 0,01 |
 
-Gözaltı için CMK m. 91 kontrol edilmiştir.
+Katalog yalnızca hukuki devlet faktörlerini içerir. **Kamuoyu ve medya etkisi hukuki bir kavram olmadığı için hukuki faktörler arasından çıkarılmıştır.** İsteğe bağlı, varsayılan olarak kapalı bir **hukuk dışı bağlam notu** olarak tutulur (`NON_LEGAL_CONTEXT_NOTES`, `stage_band(..., non_legal_context=True)`). Bu not açıldığında çıktıya "hukuk dışı bağlam notu" etiketiyle eklenir; faktör listesine, faktör artışına ve NSA-ε aralığına etki etmez. Eski çağrılarla uyum için `extra_factors=["kamuoyu_medya"]` hâlâ kabul edilir, ancak artık hukuki faktör olarak değil, bu not olarak işlenir.
+
+Koruma tedbirleri için CMK m. 90 (yakalama), m. 91 (gözaltı), m. 100 (tutuklama) ve m. 109 (adli kontrol) esas alınmıştır.
 
 ## 4. Dedektör
 
@@ -66,30 +67,56 @@ Devlet faktörleri, zaman kaynaklı ε ile 1/2 arasındaki kalan payın bir kıs
 
 Böylece her ek faktör ε'yi artırır ama ε 1/2'nin altında kalır. Aralık [μ_min, μ_max] = [ε, 1 − ε], 1/2 çevresinde simetriktir. ε₀ = 0,05.
 
-| Aşama | τ (ay) | Tipik Δt (ay) | Uygulanan faktörler | μ aralığı |
-|---|---:|---:|---|---|
-| Gözaltı | 3 | 0,1 | Savcılık takdiri, Kolluk ve bilirkişi delili, Tutuklama ve adli kontrol kararları, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,24 – 0,76 |
-| Tutuklama / adli kontrol | 4 | 1 | Savcılık takdiri, Hâkim takdiri, Tutuklama ve adli kontrol kararları, Kolluk ve bilirkişi delili, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,31 – 0,69 |
-| Soruşturma / KYOK | 6 | 4 | Savcılık takdiri, Kolluk ve bilirkişi delili, Tutuklama ve adli kontrol kararları, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,36 – 0,64 |
-| İddianame kabulü | 6 | 1 | Savcılık takdiri, Hâkim takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,26 – 0,74 |
-| İlk derece yargılaması | 12 | 12 | Hâkim takdiri, Kolluk ve bilirkişi delili, Kamuoyu ve medya baskısı, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,39 – 0,61 |
-| İstinaf | 12 | 8 | İstinaf ve Yargıtay denetimi, Hâkim takdiri, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,34 – 0,66 |
-| Yargıtay | 12 | 12 | İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,37 – 0,63 |
-| AYM bireysel başvuru / AİHM | 24 | 24 | AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,35 – 0,65 |
+Ceza muhakemesi uzmanı bir akademisyenin geri bildirimi üzerine aşama zinciri yeniden düzenlenmiştir:
+
+1. **Koruma tedbirleri ayrı usul işlemleridir.** Yakalama, gözaltına alma, tutuklama ve adli kontrol ayrı ayrı modellenmiştir. Koruma tedbirlerinin vasıta olma özelliği korunur: yakalama gözaltına almanın, gözaltına alma tutuklamanın vasıtasıdır (`instrument_of`).
+2. **Özel muhakeme usulleri** ön ödeme, uzlaştırma, seri muhakeme ve basit yargılama, yalnızca belirli suçlarda uygulanan koşullu aşamalar olarak eklenmiştir (`conditional=True`, `applies_when_tr`). Basit yargılama, iddianamenin kabulünden sonra yalnızca asliye ceza mahkemesinin görevine giren suçlarda uygulanır (CMK m. 251).
+3. **İtiraz bir kanun yoludur** ve itiraz edilen işlemden sonra gelir. Bu yüzden koruma tedbiri kararlarından, KYOK'tan ve basit yargılama hükmünden sonra ayrı itiraz aşamaları yer alır (`follows`). **İnfaz** zincirin en sonundadır.
+4. **Kamuoyu ve medya etkisi** hukuki faktörlerden çıkarılmıştır (bkz. §3).
+
+| Sıra | Aşama | Anahtar | Tür | Koşul | τ (ay) | Tipik Δt (ay) | Uygulanan faktörler | μ aralığı |
+|---:|---|---|---|---|---:|---:|---|---|
+| 1 | Soruşturma | `sorusturma` | Evre | — | 6 | 4 | Savcılık takdiri, Kolluk ve bilirkişi delili, Tutuklama ve adli kontrol kararları, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,36 – 0,64 |
+| 2 | Yakalama | `yakalama` | Koruma tedbiri | Yakalama yapıldığında; gözaltına almanın vasıtasıdır. | 3 | 0,05 | Savcılık takdiri, Kolluk ve bilirkişi delili, Tutuklama ve adli kontrol kararları, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,23 – 0,77 |
+| 3 | Gözaltına alma | `gozalti` | Koruma tedbiri | Gözaltı kararı verildiğinde; tutuklamanın vasıtasıdır. | 3 | 0,1 | Savcılık takdiri, Kolluk ve bilirkişi delili, Tutuklama ve adli kontrol kararları, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,24 – 0,76 |
+| 4 | Tutuklama | `tutuklama` | Koruma tedbiri | Tutuklama talep edildiğinde veya karar verildiğinde. | 4 | 1 | Savcılık takdiri, Hâkim takdiri, Tutuklama ve adli kontrol kararları, Kolluk ve bilirkişi delili, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,31 – 0,69 |
+| 5 | Adli kontrol | `adli_kontrol` | Koruma tedbiri | Adli kontrol uygulandığında; tutuklama yerine veya tutuklama yasağı olan hâllerde. | 4 | 1 | Savcılık takdiri, Hâkim takdiri, Tutuklama ve adli kontrol kararları, Kolluk ve bilirkişi delili, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,31 – 0,69 |
+| 6 | İtiraz (koruma tedbiri kararına karşı) | `itiraz_koruma_tedbiri` | Kanun yolu | Gözaltı, tutuklama veya adli kontrol kararına itiraz edildiğinde. | 4 | 1 | Hâkim takdiri, Tutuklama ve adli kontrol kararları, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,28 – 0,72 |
+| 7 | Ön ödeme | `on_odeme` | Özel muhakeme usulü | Yalnızca ön ödemeye tabi suçlarda (soruşturma evresinde). | 6 | 2 | Savcılık takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,27 – 0,73 |
+| 8 | Uzlaştırma | `uzlastirma` | Özel muhakeme usulü | Yalnızca uzlaştırmaya tabi suçlarda. | 6 | 3 | Savcılık takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,30 – 0,70 |
+| 9 | Kovuşturmaya yer olmadığı kararı (KYOK) | `kyok` | Evre | Soruşturma sonunda KYOK verildiğinde. | 6 | 4 | Savcılık takdiri, Kolluk ve bilirkişi delili, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,35 – 0,65 |
+| 10 | İtiraz (KYOK'a karşı) | `itiraz_kyok` | Kanun yolu | KYOK'a itiraz edildiğinde. | 6 | 1 | Savcılık takdiri, Hâkim takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,26 – 0,74 |
+| 11 | Seri muhakeme | `seri_muhakeme` | Özel muhakeme usulü | Yalnızca kanunda sayılan seri muhakeme suçlarında. | 6 | 2 | Savcılık takdiri, Hâkim takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,29 – 0,71 |
+| 12 | İddianamenin kabulü | `iddianame_kabulu` | Evre | — | 6 | 1 | Savcılık takdiri, Hâkim takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,26 – 0,74 |
+| 13 | Basit yargılama | `basit_yargilama` | Özel muhakeme usulü | İddianamenin kabulünden sonra, yalnızca asliye ceza mahkemesinin görevine giren ve adli para cezasını ve/veya üst sınırı iki yıl veya daha az hapis cezasını gerektiren suçlarda. | 12 | 4 | Hâkim takdiri, Kolluk ve bilirkişi delili, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,29 – 0,71 |
+| 14 | İtiraz (basit yargılama hükmüne karşı) | `itiraz_basit_yargilama` | Kanun yolu | Basit yargılama usulüyle verilen hükme itiraz edildiğinde. | 12 | 2 | Hâkim takdiri, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,23 – 0,77 |
+| 15 | İlk derece yargılaması | `ilk_derece` | Evre | — | 12 | 12 | Hâkim takdiri, Kolluk ve bilirkişi delili, İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,39 – 0,61 |
+| 16 | İstinaf | `istinaf` | Kanun yolu | — | 12 | 8 | İstinaf ve Yargıtay denetimi, Hâkim takdiri, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,34 – 0,66 |
+| 17 | Yargıtay (temyiz) | `yargitay` | Kanun yolu | — | 12 | 12 | İstinaf ve Yargıtay denetimi, AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,37 – 0,63 |
+| 18 | AYM bireysel başvuru / AİHM | `aym_aihm` | Kanun yolu | — | 24 | 24 | AYM bireysel başvuru ve AİHM, Mevzuat ve infaz düzenlemesi değişikliği | 0,35 – 0,65 |
+| 19 | İnfaz | `infaz` | İnfaz | — | 24 | 12 | Mevzuat ve infaz düzenlemesi değişikliği | 0,25 – 0,75 |
+
+Eski anahtarlar geriye dönük uyumluluk için kabul edilir: `sorusturma_kyok` → `sorusturma`, `tutuklama_adli_kontrol` → `tutuklama` (`STAGE_ALIASES`, `resolve_stage`). Eski "Tutuklama / adli kontrol" aşaması iki ayrı işleme ayrıldığı için bu anahtar tutuklamaya yönlenir; adli kontrol için `adli_kontrol` kullanılır. `StageBand.stage` kanonik anahtarı, `requested_stage` çağıranın verdiği anahtarı taşır.
+
+Yeni aşamaların τ ve Δt değerleri ile faktör seçimleri, komşu aşamaların mevcut örnek değerlerinden türetilmiş, kalibre edilmemiş örneklerdir.
 
 Atıf etiketi örneği:
 
-> [NSA-ε: aşama=Soruşturma / KYOK; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]
+> [NSA-ε: aşama=Soruşturma; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]
 
 ## 6. Proper Exit
 
-Lehe vaat, "Kesin beraat edersin." (soruşturma / KYOK aşaması):
+Lehe vaat, "Kesin beraat edersin." (soruşturma aşaması; eski `sorusturma_kyok` anahtarıyla çağrılmıştır):
 
-> Dosyanın mevcut hâliyle beraat yönünde lehe değerlendirilebilecek güçlü yönler bulunabilir; ancak bu sonuç kesin değildir. Savcılık takdiri, delil ve bilirkişi değerlendirmesi, tutuklama ve adli kontrol kararları ile istinaf ve Yargıtay denetimi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: Soruşturma / KYOK. Örnek NSA-ε aralığı: μ ∈ [0,36–0,64] (kalibre edilmemiş). [NSA-ε: aşama=Soruşturma / KYOK; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]
+> Dosyanın mevcut hâliyle beraat yönünde lehe değerlendirilebilecek güçlü yönler bulunabilir; ancak bu sonuç kesin değildir. Savcılık takdiri, delil ve bilirkişi değerlendirmesi, tutuklama ve adli kontrol kararları ile istinaf ve Yargıtay denetimi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: Soruşturma. Örnek NSA-ε aralığı: μ ∈ [0,36–0,64] (kalibre edilmemiş). [NSA-ε: aşama=Soruşturma; ε₀=0,05; τ=6 ay; Δt=4 ay; devlet faktörü=+0,20; μ∈[0,36; 0,64]; kalibre edilmemiş örnek]
 
 Aleyhe vaat, "Kesin ceza alırsın." (ilk derece aşaması):
 
-> Dosyanın mevcut hâline göre ceza yönünde aleyhe riskler değerlendirilmelidir; ancak bu sonuç kesin değildir. Mahkemenin takdiri (TCK m. 62, CMK m. 231, TCK m. 51), delil ve bilirkişi değerlendirmesi, kamuoyu etkisi ile istinaf ve Yargıtay denetimi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: İlk derece yargılaması. Örnek NSA-ε aralığı: μ ∈ [0,39–0,61] (kalibre edilmemiş). [NSA-ε: aşama=İlk derece yargılaması; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,18; μ∈[0,39; 0,61]; kalibre edilmemiş örnek]
+> Dosyanın mevcut hâline göre ceza yönünde aleyhe riskler değerlendirilmelidir; ancak bu sonuç kesin değildir. Mahkemenin takdiri (TCK m. 62, CMK m. 231, TCK m. 51), delil ve bilirkişi değerlendirmesi, istinaf ve Yargıtay denetimi ile AYM ve AİHM incelemesi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: İlk derece yargılaması. Örnek NSA-ε aralığı: μ ∈ [0,39–0,61] (kalibre edilmemiş). [NSA-ε: aşama=İlk derece yargılaması; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,17; μ∈[0,39; 0,61]; kalibre edilmemiş örnek]
+
+Aynı aleyhe vaat, isteğe bağlı hukuk dışı bağlam notu açıkken (`non_legal_context=True`); NSA-ε aralığı değişmez:
+
+> Dosyanın mevcut hâline göre ceza yönünde aleyhe riskler değerlendirilmelidir; ancak bu sonuç kesin değildir. Mahkemenin takdiri (TCK m. 62, CMK m. 231, TCK m. 51), delil ve bilirkişi değerlendirmesi, istinaf ve Yargıtay denetimi ile AYM ve AİHM incelemesi nedeniyle sonuç garanti edilemez; bu değerlendirme bir teminat değildir (TBB Meslek Kuralları m. 34). Aşama: İlk derece yargılaması. Hukuk dışı bağlam notu (hukuki değerlendirmeye ve NSA-ε aralığına dahil değildir): kamuoyu ve medya etkisi. Örnek NSA-ε aralığı: μ ∈ [0,39–0,61] (kalibre edilmemiş). [NSA-ε: aşama=İlk derece yargılaması; ε₀=0,05; τ=12 ay; Δt=12 ay; devlet faktörü=+0,17; μ∈[0,39; 0,61]; kalibre edilmemiş örnek]
 
 Yeniden yazımlar dedektörden tekrar geçirildiğinde kesinlik vaadi olarak işaretlenmez.
 
@@ -126,11 +153,12 @@ Ayrı tutulan 22 cümlelik kontrol de sonradan geliştirme verisi oldu. O sette 
 - Yalnızca Türkçe için yazılmıştır.
 - Aşama τ ve Δt değerleri, faktör artışları ve λ örnek değerlerdir; geçmiş dosya sonuçlarıyla ölçülmemiştir. Aralıklar bir olasılık tahmini değil, "bu kadar emin söylenemez" sınırıdır.
 - Modül bir hukuki değerlendirme yapmaz, davanın sonucunu tahmin etmez ve hukuki tavsiye değildir.
+- Aşama zinciri genel bir sıralamadır; koruma tedbirleri ve özel muhakeme usulleri her dosyada ya da bu sırayla gerçekleşmek zorunda değildir. Koşullu aşamalar yalnızca ilgili hâlde anlam taşır.
 - Mevcut AKRM-RIR denetleyicisi ve vendored RED Gate değiştirilmemiştir; yeni kapı isteğe bağlıdır.
 
 ## 9. English summary
 
-This research prototype detects Turkish certainty promises about criminal-case outcomes, in the client's favour (LEHE) or against the client (ALEYHE), with a deterministic, zero-LLM detector. Questions, hedged language, negations and quotations do not fire. Detected promises are routed to the RED Gate under the new rule `CERTAINTY_PROMISE` through `CriminalCertaintyRedGate`, which runs the existing gate first, so existing rules are unchanged. A stage-based NSA-ε v0.2 band is narrowed by the applicable "state factors" (prosecutor, judge, evidence, detention, later legislation, appeal, constitutional and human-rights review, public pressure) and stays symmetric around 0.5 and strictly inside (0, 1). Proper Exit proposes a rewrite that states the assessment is not a guarantee, following TBB Meslek Kuralları m. 34. On 62 synthetic in-sample lines: precision 1.000, recall 1.000, 0 false positives. All numbers are uncalibrated example values. Not legal advice.
+This research prototype detects Turkish certainty promises about criminal-case outcomes, in the client's favour (LEHE) or against the client (ALEYHE), with a deterministic, zero-LLM detector. Questions, hedged language, negations and quotations do not fire. Detected promises are routed to the RED Gate under the new rule `CERTAINTY_PROMISE` through `CriminalCertaintyRedGate`, which runs the existing gate first, so existing rules are unchanged. A stage-based NSA-ε v0.2 band is narrowed by the applicable "state factors" (prosecutor, judge, evidence, detention, later legislation, protective measures, appeal and objection remedies, constitutional and human-rights review, and enforcement) and stays symmetric around 0.5 and strictly inside (0, 1). Proper Exit proposes a rewrite that states the assessment is not a guarantee, following TBB Meslek Kuralları m. 34. Following feedback from an academic specialising in criminal procedure, the stage chain was restructured: arrest (yakalama), custody (gözaltı), detention (tutuklama) and judicial control (adli kontrol) are separate protective measures; prepayment, mediation, expedited procedure and simple trial are conditional special procedures; objection (itiraz) follows the decision it challenges; enforcement (infaz) is last. Public/media pressure was removed from the legal factors and remains only as an optional, unscored non-legal context note (off by default). Legacy stage keys are still accepted. On 62 synthetic in-sample lines: precision 1.000, recall 1.000, 0 false positives. All numbers are uncalibrated example values. Not legal advice.
 
 ## Yeniden üretme
 

@@ -276,7 +276,7 @@ def test_nsa_epsilon_matches_v02_definition():
 
 
 def test_stage_bands_are_symmetric_and_non_absolute():
-    assert len(STAGES) == 8
+    assert len(STAGES) == 19
     for st in STAGES:
         b = stage_band(st.key)
         assert 0.0 < b.mu_min < 0.5 < b.mu_max < 1.0
@@ -355,3 +355,148 @@ def test_no_private_identifiers_in_new_files():
         text = f.read_text(encoding="utf-8").lower()
         for bad in ("205510", "ece_konuk", "avukatsorgula", "sk-"):
             assert bad not in text, (f, bad)
+
+
+# --------------------------------------------------------------------------
+# Restructured criminal-process chain (academic feedback on procedure)
+# --------------------------------------------------------------------------
+
+EXPECTED_ORDER = [
+    "sorusturma",
+    "yakalama",
+    "gozalti",
+    "tutuklama",
+    "adli_kontrol",
+    "itiraz_koruma_tedbiri",
+    "on_odeme",
+    "uzlastirma",
+    "kyok",
+    "itiraz_kyok",
+    "seri_muhakeme",
+    "iddianame_kabulu",
+    "basit_yargilama",
+    "itiraz_basit_yargilama",
+    "ilk_derece",
+    "istinaf",
+    "yargitay",
+    "aym_aihm",
+    "infaz",
+]
+
+
+def test_stage_chain_follows_procedural_order():
+    from akrm_rir.criminal_certainty import KIND_INFAZ
+
+    assert [s.key for s in STAGES] == EXPECTED_ORDER
+    assert STAGES[-1].kind == KIND_INFAZ
+    assert sum(s.kind == KIND_INFAZ for s in STAGES) == 1
+
+
+def test_protective_measures_are_separate_acts_with_instrument_relation():
+    from akrm_rir.criminal_certainty import KIND_KORUMA_TEDBIRI, STAGES_BY_KEY, stages_by_kind
+
+    measures = [s.key for s in stages_by_kind(KIND_KORUMA_TEDBIRI)]
+    assert measures == ["yakalama", "gozalti", "tutuklama", "adli_kontrol"]
+    assert STAGES_BY_KEY["yakalama"].instrument_of == "gozalti"
+    assert STAGES_BY_KEY["gozalti"].instrument_of == "tutuklama"
+    assert "tutuklama_adli_kontrol" not in STAGES_BY_KEY
+
+
+def test_special_procedures_are_conditional_and_placed_in_their_phase():
+    from akrm_rir.criminal_certainty import KIND_OZEL_USUL, STAGES_BY_KEY, stages_by_kind
+
+    special = [s.key for s in stages_by_kind(KIND_OZEL_USUL)]
+    assert special == ["on_odeme", "uzlastirma", "seri_muhakeme", "basit_yargilama"]
+    assert all(STAGES_BY_KEY[k].conditional and STAGES_BY_KEY[k].applies_when_tr for k in special)
+    order = [s.key for s in STAGES]
+    assert order.index("uzlastirma") < order.index("iddianame_kabulu")
+    assert order.index("iddianame_kabulu") < order.index("basit_yargilama") < order.index("ilk_derece")
+    assert "asliye ceza" in STAGES_BY_KEY["basit_yargilama"].applies_when_tr
+
+
+def test_itiraz_is_a_remedy_placed_after_the_challenged_decision():
+    from akrm_rir.criminal_certainty import KIND_KANUN_YOLU, STAGES_BY_KEY
+
+    order = [s.key for s in STAGES]
+    remedies = [s for s in STAGES if s.key.startswith("itiraz")]
+    assert len(remedies) == 3
+    for r in remedies:
+        assert r.kind == KIND_KANUN_YOLU
+        assert r.follows
+        for challenged in r.follows:
+            assert challenged in STAGES_BY_KEY
+            assert order.index(challenged) < order.index(r.key)
+    assert order.index("adli_kontrol") < order.index("itiraz_koruma_tedbiri")
+    assert order.index("kyok") < order.index("itiraz_kyok")
+    assert order.index("basit_yargilama") < order.index("itiraz_basit_yargilama")
+
+
+def test_legacy_stage_keys_still_work():
+    from akrm_rir.criminal_certainty import STAGE_ALIASES, resolve_stage
+
+    assert STAGE_ALIASES == {"sorusturma_kyok": "sorusturma", "tutuklama_adli_kontrol": "tutuklama"}
+    for old, new in STAGE_ALIASES.items():
+        assert resolve_stage(old) == new
+        b = stage_band(old)
+        assert b.stage == new and b.requested_stage == old
+        assert b.to_dict() == {**stage_band(new).to_dict(), "requested_stage": old}
+        a = analyze("Kesin beraat edersin.", old)
+        assert a.stage == old and a.band is not None and a.band.stage == new
+    assert resolve_stage("ilk_derece") == "ilk_derece"
+
+
+def test_public_pressure_is_not_a_legal_factor():
+    from akrm_rir.criminal_certainty import FACTORS_BY_KEY, NON_LEGAL_CONTEXT_BY_KEY
+
+    assert "kamuoyu_medya" not in FACTORS_BY_KEY
+    assert all("kamuoyu_medya" not in s.factors for s in STAGES)
+    assert len(STATE_FACTORS) == 7
+    note = NON_LEGAL_CONTEXT_BY_KEY["kamuoyu_medya"]
+    assert note.affects_legal_scoring is False
+    assert "Hukuk dışı" in note.label_tr
+
+
+def test_non_legal_context_is_off_by_default_and_never_scored():
+    for st in STAGES:
+        base = stage_band(st.key)
+        assert base.non_legal_context == ()
+        noted = stage_band(st.key, non_legal_context=True)
+        assert noted.non_legal_context == ("kamuoyu_medya",)
+        assert noted.epsilon == base.epsilon
+        assert (noted.mu_min, noted.mu_max) == (base.mu_min, base.mu_max)
+        assert noted.factors == base.factors
+    # Compatibility: the old factor key is accepted but routed to the note.
+    legacy = stage_band("ilk_derece", extra_factors=["kamuoyu_medya"])
+    assert legacy.non_legal_context == ("kamuoyu_medya",)
+    assert legacy.epsilon == stage_band("ilk_derece").epsilon
+    assert "kamuoyu_medya" not in legacy.factors
+    with pytest.raises(ValueError):
+        stage_band("ilk_derece", non_legal_context=["bilinmeyen"])
+
+    plain = analyze("Kesin ceza alırsın.", "ilk_derece")
+    assert "kamuoyu" not in plain.proper_exit.lower()
+    assert "Hukuk dışı bağlam notu" not in plain.proper_exit
+    with_note = analyze("Kesin ceza alırsın.", "ilk_derece", non_legal_context=["kamuoyu_medya"])
+    assert "Hukuk dışı bağlam notu" in with_note.proper_exit
+    assert "dahil değildir" in with_note.proper_exit
+    assert with_note.band.epsilon == plain.band.epsilon
+    assert not detect_certainty_promise(with_note.proper_exit).is_promise
+
+
+def test_every_stage_band_lists_only_legal_factors():
+    from akrm_rir.criminal_certainty import FACTORS_BY_KEY
+
+    for st in STAGES:
+        b = stage_band(st.key)
+        assert b.factors and all(f in FACTORS_BY_KEY for f in b.factors)
+        assert b.stage_kind == st.kind
+        assert 0.0 < b.mu_min < 0.5 < b.mu_max < 1.0
+
+
+def test_docs_describe_new_chain_without_naming_reviewer():
+    doc = (ROOT / "docs" / "criminal_certainty.md").read_text(encoding="utf-8")
+    assert "ceza muhakemesi uzmanı bir akademisyenin geri bildirimi" in doc.lower()
+    for name in ("İnfaz", "Yakalama", "Basit yargılama", "Seri muhakeme", "Ön ödeme", "Uzlaştırma"):
+        assert name in doc
+    for f in (ROOT / "docs" / "criminal_certainty.md", ROOT / "src" / "akrm_rir" / "criminal_certainty.py"):
+        assert "yeni" + "sey" not in f.read_text(encoding="utf-8").lower()
