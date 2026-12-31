@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-31
 
+**DOI:** [10.5281/zenodo.25823695](https://doi.org/10.5281/zenodo.25823695)
+
 ## Changes of 2026-12-31
 
 Changes on `main` after v0.5.0.
