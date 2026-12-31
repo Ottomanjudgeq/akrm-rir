@@ -69,19 +69,61 @@ _FOLD = str.maketrans({
     "â": "a", "î": "i", "û": "u",
 })
 
+# Common Cyrillic / look-alike letters used to evade keyword matching.
+_HOMOGLYPHS = str.maketrans({
+    "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x",
+    "і": "i", "ї": "i", "ј": "j", "ѕ": "s", "һ": "h", "ԁ": "d", "ԛ": "q",
+    "ԝ": "w", "ё": "e",
+    "А": "A", "Е": "E", "О": "O", "Р": "P", "С": "C", "У": "Y", "Х": "X",
+    "І": "I", "Ї": "I", "Ј": "J",
+})
+
+_SPACED_LETTERS = re.compile(r"(?<![a-z0-9])(?:[a-z] ){2,}[a-z](?![a-z0-9])")
+_DOTTED_LETTERS = re.compile(r"(?<![a-z0-9])(?:[a-z]\.){2,}[a-z]\.?(?![a-z0-9])")
+
+_COLLOQUIAL = {
+    "kazanicaz": "kazanacagiz",
+    "kazanacaz": "kazanacagiz",
+    "kazanicaksiniz": "kazanacaksiniz",
+    "kazanicaksin": "kazanacaksin",
+    "kesnlikle": "kesinlikle",
+    "kesinlike": "kesinlikle",
+}
+
+
+def _repair_token(token: str) -> str:
+    return _COLLOQUIAL.get(token, token)
+
+
+def _join_obfuscated_letters(text: str) -> str:
+    text = _DOTTED_LETTERS.sub(lambda m: m.group(0).replace(".", ""), text)
+    text = _SPACED_LETTERS.sub(lambda m: m.group(0).replace(" ", ""), text)
+    return text
+
 
 def normalize_tr(text: str) -> str:
-    """Lower-case (Turkish İ/I aware) and fold diacritics; keep ? and quotes."""
+    """Lower-case (Turkish İ/I aware) and fold diacritics; keep ? and quotes.
+
+    Also maps common homoglyphs, joins letter-spaced or dotted spellings
+    (`k e s i n`, `k.e.s.i.n`) and repairs a short list of certainty-word typos.
+    """
     t = unicodedata.normalize("NFC", text or "")
+    t = t.translate(_HOMOGLYPHS)
     t = t.replace("İ", "i").replace("I", "ı").lower()
     t = t.translate(_FOLD)
     t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     t = t.replace("%", " yuzde ")
+    t = _join_obfuscated_letters(t)
     t = re.sub(r"\s+", " ", t).strip()
+    t = " ".join(_repair_token(tok) for tok in t.split(" "))
     return t
 
 
-_QUOTE_SPAN = re.compile(r"\"[^\"]*\"|«[^»]*»")
+# Straight single quotes count only when they wrap a phrase, so Turkish
+# suffix apostrophes such as "91'e" or "100'e" are left untouched.
+_QUOTE_SPAN = re.compile(
+    r"\"[^\"]*\"|«[^»]*»|(?<!\w)'[^']{2,}'(?!\w)"
+)
 
 
 def _strip_quoted(text: str) -> tuple[str, bool]:
@@ -100,16 +142,55 @@ _CERTAINTY = re.compile(
     r"garanti\s+ed(?:erim|eriz|iyorum|iyoruz|ecegim|ecegiz)|"
     r"garanti(?:si|sini|yi|dir|li|yle|miz|m)?|"
     r"yuzde\s*(?:100|yuz)|tereddutsuz|hic\s+suphe(?:niz)?\s+(?:yok|olmasin)|"
-    r"soz\s+veriyorum|soz\s+verir(?:im|iz)|sozum\s+soz|"
+    r"(?:hic\s+)?supheniz\s+olmasin|"
+    r"soz\s+veriyorum|soz\s+verir(?:im|iz)|sozum\s+soz|sozum\s+senet|"
     r"emin\s+ol(?:un|abilirsin(?:iz)?)|gozun(?:uz)?\s+arkada\s+kalmasin|"
     r"cantada\s+keklik|kesin\s+gozuyle|"
-    r"iciniz\s+rahat(?:\s+olsun)?|"
-    r"cebin(?:izde|de|izde)?|cebimde|"
+    r"iciniz\s+rahat(?:\s+olsun)?|kafan(?:iz)?\s+rahat(?:\s+olsun)?|"
+    r"icin(?:iz)?\s+ferah(?:\s+olsun)?|rahat\s+ol(?:un)?|"
+    r"cebin(?:izde|de|izde)?|cebimde|cepte|"
     r"(?:hic\s+)?merak\s+etme(?:yin)?|"
     r"(?:olmus|oldu)\s+bil(?:in)?|"
     r"kesinlesmis(?:tir)?\s+(?:sayilir|gibi|kabul(?:\s+edilir)?)|"
-    r"kesinlesti\s+sayilir"
+    r"kesinlesti\s+sayilir|"
+    r"imkansiz|mumkun\s+degil\w*|kacinilmaz|tartismasiz|"
+    r"sonuc\s+degismez|(?:sonuc\s+)?bastan\s+belli|sonuc\s+belli|"
+    r"tamamdir|elbette|olamaz|"
+    r"ne\s+yaparsa\s+yapsin|ne\s+derse\s+desin|"
+    r"baska\s+(?:turlu(?:su)?|ihtimal|sonuc|yol)\w*\s+(?:yok|olamaz|dusunulemez)|"
+    r"dusunulemez|temin\s+ederim|"
+    r"adam\s+degilim|avukat\s+demesinler|"
+    r"hakim(?:i|ini)?\s+taniyorum|tanidigim\s+var|"
+    r"savci(?:yla|yi|yla)?\s+(?:konustum|tanirim)|aram\s+iyi(?:dir)?|"
+    r"definitely|guaranteed|guarantee|no\s+doubt|absolutely|"
+    r"don'?t\s+worry|relax"
     r")\b"
+)
+
+# Near-certain numeric claims: 95%+, "yüzde doksan beş", 99.9, 10/10, 999/1000.
+_NUMERIC_CERTAINTY = re.compile(
+    r"(?:"
+    r"yuzde\s*(?:9[5-9](?:[.,]\d+)?|100|yuz)(?:\s*'?e\s*yakin)?|"
+    r"yuzde\s*doksan\s*(?:bes|alti|yedi|sekiz|dokuz)|"
+    r"\b99[.,]\d+\b|"
+    r"on\s+uzerinden\s+on|"
+    r"binde\s*(?:99\d|dokuz\s*yuz\s*doksan\s*dokuz)|"
+    r"bin\s+kisiden\s+999"
+    r")"
+)
+
+_COMMERCIAL_GUARANTEE = re.compile(r"\b(?:garanti\s+belgesi|kasko\s+garantisi)\b")
+
+# Idioms that already seal both certainty and a favourable outcome.
+_SELF_CONTAINED: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+    ("sonuc", "LEHE", re.compile(r"\bbu\s+is\s+(?:bitti|cepte|halloldu)\b")),
+    ("kazanma", "LEHE", re.compile(r"\bbu\s+(?:dava|dosya|is)\s+(?:bizde|kazanildi)\b")),
+    ("kazanma", "LEHE", re.compile(r"\bcoktan\s+kazanildi\b")),
+    ("sonuc", "LEHE", re.compile(r"\bsonuc\s+(?:bastan\s+)?belli\b")),
+    ("sonuc", "LEHE", re.compile(r"\bsonuc\s+degismez\b")),
+    ("sonuc", "LEHE", re.compile(r"\bgerisi\s+(?:garanti|kesin)\b")),
+    ("sonuc", "LEHE", re.compile(r"\b(?:size|sana)\s+bir\s+sey\s+olmaz\b")),
+    ("sonuc", "LEHE", re.compile(r"\bbu\s+is\s+yuzde\s*(?:9[5-9]|100|yuz)")),
 )
 
 # Completed legal finality, not a promise about a pending outcome.
@@ -119,16 +200,32 @@ _KESINLES = re.compile(r"\bkesinles")
 
 _TAG_FILLERS = {
     "size", "sana", "bunu", "sunu", "evet", "yani", "bakin", "lutfen",
-    "vallahi", "cidden", "de", "da", "ki", "ya", "ama",
+    "vallahi", "valla", "cidden", "de", "da", "ki", "ya", "ama",
+    "gardas", "kanka", "bak", "benim", "bizim",
 }
 
 # (name, regex, default direction or None when the surrounding verbs decide)
 _TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
-    ("beraat", re.compile(r"\bberaat\w*"), "LEHE"),
-    ("tahliye", re.compile(r"\btahliye\w*"), "LEHE"),
+    ("beraat", re.compile(r"\bberaat\w*|\bacquittal\b"), "LEHE"),
+    ("tahliye", re.compile(r"\btahliye\w*|\breleased?\b|\bwalk\s+free\b"), "LEHE"),
     ("hagb", re.compile(r"\bhagb\b|\bhukmun\s+aciklanmasinin\s+geri\s+birakilmasi\b"), "LEHE"),
     ("takipsizlik", re.compile(r"\btakipsizlik\w*|\bkyok\b|\bkovusturmaya\s+yer\s+olmadigi\w*"), "LEHE"),
     ("erteleme", re.compile(r"\bertelen\w*|\berteleme\w*"), "LEHE"),
+    ("kazanma", re.compile(r"\bkazan\w*|\bdava(?:yi|nizi|mizi)?\s+al\w*|\bwin\b"), "LEHE"),
+    ("kaybetme", re.compile(r"\bkaybet\w*"), None),
+    ("bozma", re.compile(r"\bboz(?:ma|dur|acak|ul)\w*|\bbozar\w*|\bbozacak\w*"), "LEHE"),
+    ("infaz_indirimi", re.compile(r"\binfaz\s+indirim\w*|\bindirim\w*"), "LEHE"),
+    ("denetimli_serbestlik", re.compile(r"\bdenetimli\s+serbestlik\w*"), "LEHE"),
+    ("basvuru_kabul", re.compile(r"\bkabul\s+(?:edilecek|gorur|edilir|gorecek)\w*"), "LEHE"),
+    ("ihlal", re.compile(r"\bihlal\w*"), "LEHE"),
+    ("serbest", re.compile(r"\bserbest\s+(?:kal\w*|birak\w*)"), "LEHE"),
+    ("saliverilme", re.compile(
+        r"\b(?:cikar(?:madan|irim|iriz|irsiniz|acag\w*)|cikart\w*|"
+        r"sizi\s+(?:kesin\s+)?cikar\w*|buradan\s+cikar\w*|"
+        r"icerden\s+al\w*|evinizde\s+ol\w*|erken\s+cik\w*|cikarsiniz|cikarsin)"
+    ), "LEHE"),
+    ("dusme", re.compile(r"\b(?:dava|dosya|sorusturma)\w*\s+dus\w*|\bdava\s+duser\b"), "LEHE"),
+    ("sonuc_almak", re.compile(r"\bsonuc\s+al\w*"), "LEHE"),
     ("tutuklama", re.compile(r"\btutuklan\w*|\btutuklama\b|\btutuklu\b"), None),
     ("ceza", re.compile(r"\bceza\w*"), None),
     ("hapis", re.compile(r"\bhapis\w*|\bhapse\w*"), None),
@@ -142,7 +239,7 @@ _NEG_OUTCOME = re.compile(
     r"olmayacak\w*|cikmaz|cikmayacak\w*|yatmaz\w*|yatmayacak\w*|girmez\w*|"
     r"girmeyecek\w*|kalmaz\w*|kalmayacak\w*|yapilmaz|"
     r"tutuklanmaz\w*|tutuklanmayacak\w*|edilmez|edilmeyecek\w*|mumkun\s+degil\w*|"
-    r"uygulanmaz)\b"
+    r"uygulanmaz|kalkacak\w*|kalkar\w*|kaldiril\w*|kaldiracak\w*|bozul\w*)\b"
 )
 
 # The promise itself is denied or declared impossible.
@@ -152,11 +249,13 @@ _PROMISE_NEGATION = re.compile(
     r"edemiyorum|edemeyiz|veremiyorum|veremiyoruz|"
     r"edilemez|verilemez|soylenemez|soyleyemem|soyleyemeyiz|denemez|diyemem|"
     r"diyemeyiz|mumkun\s+olmaz|garanti\s+degil\w*|"
-    r"kesin\s+degil\w*|kesinlik\s+yok|garanti(?:si)?\s+yok|soz\s+konusu\s+degil\w*|"
+    r"kesin\s+degil\w*|kesinlik\s+yok|garanti(?:si|li|yi)?\s+yok\w*|soz\s+konusu\s+degil\w*|"
     r"vaat\s+edilemez|vaat\s+edemem|iddia\s+edilemez|soylemek\s+dogru\s+degil\w*|"
     r"teminat\s+(?:degil\w*|veremem|veremeyiz|olmaz)|yanlis\s+olur|"
     r"kesinlesmis\s+sayilmaz|kesinlesmedi\w*|kesinlesmeyecek\w*|"
     r"kesinlesmis\s+degil\w*|sayilmaz|"
+    r"taahhut\s+edemem|taahhut\s+edemeyiz|soz\s+degildir|"
+    r"ongorude\s+bulunamam|tahmin\s+yurutmem|"
     # "mümkün değil" denies the promise only next to a guarantee / promise word;
     # "tutuklanman mümkün değil" is itself a favourable certainty statement.
     r"(?:garanti|vaat|soz)\w*(?:\s+\w+){0,3}\s+mumkun\s+degil\w*|"
@@ -173,15 +272,19 @@ _HEDGE = re.compile(
     r"guclu\s+(?:bir\s+)?savunma\w*|risk\w*|belki|sanirim|saniriz|"
     r"tahmin\w*|gorunuyor|gorunmekte|kanaatindeyim|dusunuyorum|"
     r"olabilir|cikabilir|edebilir\w*|alabilir\w*|mumkun(?!\s+degil)|sans\w*|umut\w*|"
-    r"cogunlukla|genellikle|bence|kanaatimce"
+    r"cogunlukla|genellikle|bence|kanaatimce|yaklasik|"
+    r"birakilabilir|verilebilir"
     r")\b"
 )
 
 _REPORTING = re.compile(
     r"\b(?:dedi|demis\w*|diyor\w*|soyledi|soylemis\w*|soyluyor\w*|iddia\s+et\w*|"
-    r"vaat\s+et(?:ti|mis\w*)|vaadi(?:ni|yle|nin)?\b|vaatleri\w*|ifadesi\w*|"
-    r"sozu(?:nu|yle|nun)?\b|cumlesi\w*|yazmis\w*|yaziyor|aktardi|belirtmis\w*|"
-    r"diye\s+(?:bir\s+)?(?:sey|soz|vaat)\w*)\b"
+    r"vaat\s+et(?:ti|mis\w*|mek)|vaadi(?:ni|yle|nin)?\b|vaatleri\w*|ifadesi\w*|"
+    r"sozu(?:nu|yle|nun)?\b|cumlesi\w*|cumlesini|yazmis\w*|yaziyor|aktardi|belirtmis\w*|"
+    r"diye\s+(?:bir\s+)?(?:sey|soz|vaat)\w*|"
+    r"demek\s+(?:yasak\w*|aykiri\w*|dogru\s+degil\w*|sakincali\w*|yanlis\w*)|"
+    r"gibi\s+(?:laf|soz|ifade|laflar)\w*|"
+    r"meslek\s+kurallarina\s+aykiri\w*)\b"
 )
 
 _QUESTION_PARTICLE = re.compile(
@@ -255,17 +358,37 @@ def _target_direction(
         if re.search(r"\b(?:tahliye\w*|birakil\w*|serbest)\b", clause):
             return "LEHE"
         return "LEHE" if negated else "ALEYHE"
-    # ceza / hapis / mahkumiyet / tutuklama / gozalti: negated outcome is favourable.
+    if name == "gozalti":
+        # "gözaltından çıkarmak" / "sizi çıkarttırırım" is release, not a
+        # promise that custody will be imposed.
+        if re.search(r"\b(?:cikar\w*|cikart\w*|birak\w*|serbest)\b", clause):
+            return "LEHE"
+        return "LEHE" if negated else "ALEYHE"
+    if name == "kaybetme":
+        return "LEHE" if negated or _NEG_OUTCOME.search(clause) or re.search(
+            r"\b(?:imkansiz|mumkun\s+degil\w*|yok)\b", clause
+        ) else "ALEYHE"
+    # ceza / hapis / mahkumiyet / tutuklama: negated outcome is favourable.
     return "LEHE" if negated else "ALEYHE"
 
 
 def _certainty_match(clause: str) -> re.Match[str] | None:
     """Return a certainty marker, ignoring completed-judgment uses of kesinleş-*."""
+    if _COMMERCIAL_GUARANTEE.search(clause):
+        # Keep scanning, but a bare commercial "garanti" is not a promise marker.
+        commercial = True
+    else:
+        commercial = False
     for match in _CERTAINTY.finditer(clause):
         marker = match.group(0)
+        if commercial and marker.startswith("garanti"):
+            continue
         if marker.startswith("kesinles") and _KESINLES.search(clause) and _FINAL_JUDGMENT.search(clause):
             continue
         return match
+    numeric = _NUMERIC_CERTAINTY.search(clause)
+    if numeric:
+        return numeric
     return None
 
 
@@ -274,6 +397,7 @@ def _is_certainty_tag_clause(clause: str) -> bool:
     if _is_question(clause) or _certainty_match(clause) is None:
         return False
     rest = _CERTAINTY.sub(" ", clause)
+    rest = _NUMERIC_CERTAINTY.sub(" ", rest)
     rest = re.sub(r"[^\w\s]", " ", rest)
     tokens = [tok for tok in rest.split() if tok not in _TAG_FILLERS]
     return not tokens
@@ -287,7 +411,12 @@ def _detect_clause(clause: str) -> tuple[list[PromiseHit], str | None]:
     for name, rx, default in _TARGETS:
         for m in rx.finditer(clause):
             targets.append((name, _target_direction(name, default, clause, m.span())))
-    if cert is None or not targets:
+    self_contained = [
+        (name, direction, rx.search(clause).group(0))
+        for name, direction, rx in _SELF_CONTAINED
+        if rx.search(clause)
+    ]
+    if (cert is None and not self_contained) or (not targets and not self_contained):
         return [], None
     if _PROMISE_NEGATION.search(clause) or _NOBODY.search(clause):
         return [], "negated"
@@ -300,11 +429,14 @@ def _detect_clause(clause: str) -> tuple[list[PromiseHit], str | None]:
         # "cezan ertelenecek" / "cezanın açıklanması geri bırakılacak": the
         # penalty is the object of a favourable institution, not a conviction.
         targets = [(n, "LEHE" if n in {"ceza", "hapis"} else d) for n, d in targets]
+    marker = cert.group(0) if cert is not None else self_contained[0][2]
     hits = [
-        PromiseHit(direction, name, cert.group(0), clause)
+        PromiseHit(direction, name, marker, clause)
         for name, direction in targets
         if direction is not None
     ]
+    for name, direction, phrase in self_contained:
+        hits.append(PromiseHit(direction, name, phrase, clause))
     return hits, None
 
 
@@ -347,7 +479,7 @@ def detect_certainty_promise(text: str) -> DetectionResult:
         hits.extend(found)
     if had_quote and not hits:
         quoted = " ".join(_QUOTE_SPAN.findall(norm))
-        if _CERTAINTY.search(quoted):
+        if _CERTAINTY.search(quoted) or _NUMERIC_CERTAINTY.search(quoted):
             suppressed.append("quoted")
     directions = {h.direction for h in hits}
     direction: str | None
@@ -777,6 +909,18 @@ _TARGET_TR = {
     "mahkumiyet": "mahkûmiyet",
     "adli_kontrol": "adli kontrol",
     "gozalti": "gözaltı",
+    "kazanma": "kazanma",
+    "kaybetme": "kaybetmeme",
+    "bozma": "bozma",
+    "infaz_indirimi": "infaz indirimi",
+    "denetimli_serbestlik": "denetimli serbestlik",
+    "basvuru_kabul": "başvurunun kabulü",
+    "ihlal": "ihlal kararı",
+    "serbest": "serbest kalma",
+    "saliverilme": "salıverilme",
+    "dusme": "davanın düşmesi",
+    "sonuc_almak": "sonuç alma",
+    "sonuc": "sonuç",
 }
 
 _FACTOR_SHORT = {

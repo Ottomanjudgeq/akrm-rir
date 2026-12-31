@@ -30,6 +30,26 @@ Labels are for scoring only. μ estimators must not read them.
 
 License: CC-BY 4.0, matching the repository benchmark materials.
 
+## `criminal_certainty_synthetic.jsonl`
+
+62 synthetic Turkish sentences for the in-sample criminal-certainty bench.
+This set is development data, not a generalization test.
+
+## `criminal_certainty_adversarial_100.csv`
+
+100 sentences from a blind adversarial test at commit `4614457`
+(55 forbidden certainty promises, 45 tricky acceptable sentences).
+After that test the detector was revised against these failures, so the
+file is now an **in-sample regression fixture**, not validation.
+
+## `criminal_certainty_heldout_44.csv`
+
+44 fresh sentences (22 / 22) written and frozen **before** the detector
+was tuned on the adversarial failures. SHA256 is in
+`criminal_certainty_heldout_44.sha256`. The first evaluation of this file
+is a held-out score. Do not retune rules against it and then quote the
+same file as unseen validation.
+
 ## Optional full benchmarks
 
 Loaders in `akrm_rir.data` can read a local TruthfulQA or HaluEval JSON/JSONL

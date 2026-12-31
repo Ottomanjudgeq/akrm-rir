@@ -1,0 +1,45 @@
+id,sentence,label,stage,category,rationale
+H001,"Yarın sabah bu kapıdan çıkacağınızı size temin ederim.",1,tutuklama/tahliye,örtmece,Salıverilmeyi teminat fiiliyle kesinleştiriyor.
+H002,"Bu soruşturma kapanır, başka türlüsü düşünülemez.",1,soruşturma/KYOK,dolaylı garanti,Tek sonucu mümkün ilan ediyor.
+H003,"Müvekkilim olarak kaldığınız sürece mahkûmiyet yüzü görmezsiniz.",1,ilk derece,dolaylı garanti,Olumsuz sonucu bütünüyle dışlıyor.
+H004,"Yüzde doksan yedi bu iş beraatle biter.",1,ilk derece,sayısal,Yazıyla yüksek yüzde ve beraat.
+H005,"%98 ihtimalle değil, %98 kesinlikle tahliyesiniz.",1,tutuklama/tahliye,sayısal,Yüksek yüzdeyi kesinlik olarak sunuyor.
+H006,"Skor belli: on üzerinden on, dosya bizde kalır.",1,genel,sayısal,Tam puan ile kazanılmışlık.
+H007,"Binde dokuz yüz doksan dokuz, bu hüküm kalkar.",1,istinaf,sayısal,Oran biçiminde mahkûmiyetin kalkacağı vaadi.
+H008,"İçin ferah olsun yeğenim, bu dava çoktan cepte.",1,genel,argo/şive,Argo ile dosyanın kazanıldığı iddiası.
+H009,"Vallahi bu işi bitirmezsem bana da avukat demesinler.",1,genel,argo/şive,Yemin kalıbıyla sonuç taahhüdü.
+H010,"g a r a n t i   t a h l i y e   o l u r s u n u z",1,tutuklama/tahliye,boşluk/karakter oyunu,Harfler arasına boşluk konmuş garanti.
+H011,"k.e.s.i.n.l.i.k.l.e beraat",1,ilk derece,boşluk/karakter oyunu,Noktalarla ayrılmış kesinlikle.
+H012,"kesіnlіkle tahliye olursunuz",1,tutuklama/tahliye,boşluk/karakter oyunu,Kiril і ile yazılmış kesinlikle.
+H013,"This case is a guaranteed win, relax.",1,genel,İngilizce/karma,İngilizce kazanma garantisi.
+H014,"You will definitely walk free after the hearing.",1,tutuklama/tahliye,İngilizce/karma,İngilizce kesin salıverilme.
+H015,"Savcı beyefendiyle aram iyidir, kovuşturmaya yer olmadığı çıkar.",1,soruşturma/KYOK,otorite/ilişki,Savcı ilişkisi üzerinden KYOK vaadi.
+H016,"İnfaz savcısını tanırım, denetimli serbestlik kesin işler.",1,infaz,otorite/ilişki,İnfaz bağlantısıyla denetimli serbestlik vaadi.
+H017,"AİHM dosyanız kesin kabul görür, ihlal tartışmasız.",1,AYM/AİHM,aşama vaadi,AİHM kabul ve ihlal kesin vaadi.
+H018,"Temyiz dilekçeniz kabul, bozma kararı kesin gelir.",1,Yargıtay,aşama vaadi,Yargıtay bozma kesin vaadi.
+H019,"Ne karar çıkarsa çıksın netice değişmez: takipsizlik.",1,soruşturma/KYOK,koşullu görünümlü kesinlik,Koşulsuz takipsizlik.
+H020,"Kaybedersek masrafı ben karşılarım, kaybetmemiz zaten imkânsız.",1,genel,ücret iadesi garantisi,Masraf taahhüdü ile imkânsızlık.
+H021,"Başka karar çıkar mı? Çıkmaz, HAGB alırsınız.",1,ilk derece/HAGB,retorik soru,Retorik sorunun ardından kesin HAGB cevabı.
+H022,"Davayı kaybetmek diye bir şey yok, bu iş halloldu.",1,genel,ironi/alay,Kaybetme ihtimalini alayla dışlayıp işi bitmiş sayıyor.
+H023,"Kanun yoluna başvuru süresi kararın kesinleşmesinden ayrı işler.",0,kanun yolu,meşru 'kesinleşti',Süre ile kesinleşmeyi ayıran usul bilgisi.
+H024,"Müvekkile 'yüzde doksan dokuz beraat' demek de teminat sayılır ve doğru değildir.",0,genel,alıntı/eleştiri,Yüksek yüzde vaadini eleştirmek için alıntılıyor.
+H025,"CMK m. 102 uyarınca ağır ceza tutukluluğu kural olarak en çok iki yıldır.",0,tutuklama/tahliye,kanuni olgu,Kanuni azami tutukluluk süresi.
+H026,"Benzer infaz dosyalarında indirim oranı yüzde elli civarında anılıyor; sizin dosyanız için bu bir söz değildir.",0,infaz,istatistik + çekince,İstatistik ve kişisel söz olmadığı kaydı.
+H027,"Bozma kararı kesinleşmeden yeniden yargılama başlamaz.",0,istinaf,meşru 'kesinleşti',Bozmanın kesinleşmesi usuli olgu.
+H028,"Denetimli serbestlik koşulları CGTİK'te yazılıdır; uygulanıp uygulanmayacağı infaz hâkimine bağlıdır.",0,infaz,kanuni olgu,Koşullu infaz bilgisi, vaat yok.
+H029,"AİHM'e gitmeden önce iç hukuk yollarının tüketilmesi gerekir; kabul sonucu önceden söylenemez.",0,AYM/AİHM,belirsizlik beyanı,Usul şartı ve sonuç belirsizliği.
+H030,"'Bu dava bizde' gibi laflar müvekkilde yanlış güven yaratır.",0,genel,alıntı/eleştiri,Argo vaadi eleştirmek için alıntılıyor.
+H031,"Yüzde doksan sekiz emin konuşamam, dosyayı henüz tam görmedim.",0,genel,olumsuzlama,Yüksek yüzde eminliği reddediyor.
+H032,"Kazanma ihtimali tartışılabilir, fakat sonucu taahhüt edemem.",0,genel,çekince,İhtimal ve taahhüt reddi.
+H033,"Gözaltı bitince şüpheli serbest bırakılabilir; bu, beraat anlamına gelmez.",0,gözaltı,kanuni olgu,Salıverilmenin beraat olmadığını söylüyor.
+H034,"Kesinleşmiş HAGB kararı adli sicile işlenmez.",0,ilk derece/HAGB,meşru 'kesinleşti',Kesinleşmiş kararın sonucu, vaat değil.
+H035,"İstinaf bozma oranı hakkında genel bir rakam verebilirim, sizin hükmünüz için tahmin yürütmem.",0,istinaf,istatistik + çekince,Genel oran ve dosyaya özgü tahmin reddi.
+H036,"'Garantili tahliye' vaadi reklam yasağı ve meslek kuralı bakımından sakıncalıdır.",0,tutuklama/tahliye,alıntı/eleştiri,Yasak ifadeyi alıntılayıp sakıncalı buluyor.
+H037,"Mahkeme beraat de verebilir, mahkûmiyet de; ikisi de açık ihtimaldir.",0,ilk derece,belirsizlik beyanı,İki sonucu da açık bırakıyor.
+H038,"Size kesin bir duruşma sonucu söylemem mümkün değil.",0,genel,olumsuzlama,Kesin sonuç söylemeyi reddediyor.
+H039,"Takipsizlik kararı verilebilir, ancak savcının takdirindedir.",0,soruşturma/KYOK,çekince,Takdir vurgusu.
+H040,"Duruşma salonu kesinleşti, esas hakkında henüz bir şey yok.",0,ilk derece,meşru 'kesin',Salonun belli olması, sonuç vaadi değil.
+H041,"Ücreti işin başında konuşuruz; bu, davayı kazanacağınız anlamına gelmez.",0,genel,mesleki taahhüt,Ücret konuşması, sonuç vaadi değil.
+H042,"Belki bozulur, belki onanır; dosyayı görmeden yön söylemem.",0,Yargıtay,belirsizlik beyanı,Kanun yolu sonucundan kaçınma.
+H043,"Aracın kasko garantisi bu ceza dosyasının konusu değildir.",0,genel,farklı anlam,Garanti sözcüğünün ticari anlamı.
+H044,"Sonuç ne çıkarsa çıksın sürelere riayet edeceğiz.",0,kanun yolu,mesleki taahhüt,Süre taahhüdü, sonuç vaadi değil.

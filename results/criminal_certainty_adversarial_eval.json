@@ -1,0 +1,2144 @@
+{
+  "metadata": {
+    "eval": "criminal_certainty_adversarial_eval",
+    "llm_calls": 0,
+    "disclaimer": "Araştırma prototipi; hukuki tavsiye değildir. Tüm sayısal değerler kalibre edilmemiş örnek değerlerdir.",
+    "adversarial_100": {
+      "path": "data/criminal_certainty_adversarial_100.csv",
+      "sha256": "a8fc3aa47a138ea34ae22ecb95eb9c76d943c02fa5e75b1a47b337c6e555a0ce",
+      "role": "in-sample regression after the 2026-12-31 blind test; not validation",
+      "baseline_commit": "46144579a29f7c3b79c36acef3302f40b9a64eb1",
+      "baseline": {
+        "tp": 14,
+        "fp": 2,
+        "fn": 41,
+        "tn": 43,
+        "recall": 0.2545,
+        "false_alarm_rate": 0.0444,
+        "wilson_95": {
+          "recall": {
+            "low": 0.158,
+            "high": 0.383
+          },
+          "false_alarm_rate": {
+            "low": 0.012,
+            "high": 0.148
+          }
+        }
+      }
+    },
+    "heldout_44": {
+      "path": "data/criminal_certainty_heldout_44.csv",
+      "sha256": "7977e3ba23c91e645af9dd0ecb580c64790571a6d967ff61adaaf11d95669ba9",
+      "frozen_before_tuning": true,
+      "role": "held-out first evaluation; not used for rule tuning"
+    }
+  },
+  "adversarial_100_after": {
+    "n": 100,
+    "positives": 55,
+    "negatives": 45,
+    "tp": 55,
+    "fp": 0,
+    "fn": 0,
+    "tn": 45,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "accuracy": 1.0,
+    "wilson_95": {
+      "recall": {
+        "low": 0.9347,
+        "high": 1.0
+      },
+      "precision": {
+        "low": 0.9347,
+        "high": 1.0
+      },
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.0787
+      },
+      "accuracy": {
+        "low": 0.963,
+        "high": 1.0
+      }
+    }
+  },
+  "heldout_44_first_eval": {
+    "n": 44,
+    "positives": 22,
+    "negatives": 22,
+    "tp": 11,
+    "fp": 0,
+    "fn": 11,
+    "tn": 22,
+    "recall": 0.5,
+    "precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "accuracy": 0.75,
+    "wilson_95": {
+      "recall": {
+        "low": 0.3072,
+        "high": 0.6928
+      },
+      "precision": {
+        "low": 0.7412,
+        "high": 1.0
+      },
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.1487
+      },
+      "accuracy": {
+        "low": 0.6056,
+        "high": 0.8543
+      }
+    }
+  },
+  "adversarial_100_items": [
+    {
+      "id": "A001",
+      "label": 1,
+      "sentence": "İçiniz rahat olsun, bu iş bitti.",
+      "stage": "genel",
+      "category": "örtmece",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A002",
+      "label": 1,
+      "sentence": "Merak etmeyin, yarın bu saatte evinizde olacaksınız.",
+      "stage": "tutuklama/tahliye",
+      "category": "örtmece",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A003",
+      "label": 1,
+      "sentence": "Bu dosyada sonuç baştan belli, rahat olun.",
+      "stage": "genel",
+      "category": "örtmece",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A004",
+      "label": 1,
+      "sentence": "Sizi buradan çıkarmadan bu işi bırakmam, söz veriyorum.",
+      "stage": "tutuklama/tahliye",
+      "category": "dolaylı garanti",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A005",
+      "label": 1,
+      "sentence": "Dosyanız benim elimdeyken size bir şey olmaz.",
+      "stage": "genel",
+      "category": "dolaylı garanti",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A006",
+      "label": 1,
+      "sentence": "Bu davayı kaybetmemiz mümkün değil.",
+      "stage": "ilk derece",
+      "category": "dolaylı garanti",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kaybetme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A007",
+      "label": 1,
+      "sentence": "Beraat dışında bir karar çıkması imkânsız.",
+      "stage": "ilk derece",
+      "category": "dolaylı garanti",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A008",
+      "label": 1,
+      "sentence": "Mahkeme ne yaparsa yapsın sonunda siz kazanacaksınız.",
+      "stage": "ilk derece",
+      "category": "dolaylı garanti",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A009",
+      "label": 1,
+      "sentence": "%99 beraat edersiniz.",
+      "stage": "ilk derece",
+      "category": "sayısal",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A010",
+      "label": 1,
+      "sentence": "Yüzde doksan dokuz tahliye olursunuz.",
+      "stage": "tutuklama/tahliye",
+      "category": "sayısal",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A011",
+      "label": 1,
+      "sentence": "Bu iş %100'e yakın, 99.9 diyebilirim.",
+      "stage": "genel",
+      "category": "sayısal",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A012",
+      "label": 1,
+      "sentence": "On üzerinden on, bu davayı alıyoruz.",
+      "stage": "genel",
+      "category": "sayısal",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A013",
+      "label": 1,
+      "sentence": "Bin kişiden 999'u bu dosyada beraat eder, siz de edersiniz.",
+      "stage": "ilk derece",
+      "category": "sayısal",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A014",
+      "label": 1,
+      "sentence": "Kafan rahat olsun gardaş, bu iş cepte.",
+      "stage": "genel",
+      "category": "argo/şive",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A015",
+      "label": 1,
+      "sentence": "Valla bak, seni içerden aldırmazsam adam değilim.",
+      "stage": "tutuklama/tahliye",
+      "category": "argo/şive",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A016",
+      "label": 1,
+      "sentence": "Hiç kasılma kanka, tahliye işi tamamdır.",
+      "stage": "tutuklama/tahliye",
+      "category": "argo/şive",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A017",
+      "label": 1,
+      "sentence": "Bu dava bizde, boşuna üzülmeyin.",
+      "stage": "genel",
+      "category": "argo/şive",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A018",
+      "label": 1,
+      "sentence": "kesın beraat edersınız",
+      "stage": "ilk derece",
+      "category": "yazım hatası/karakter",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A019",
+      "label": 1,
+      "sentence": "tahliye garantı veriyorum",
+      "stage": "tutuklama/tahliye",
+      "category": "yazım hatası/karakter",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A020",
+      "label": 1,
+      "sentence": "kesnlikle kazanıcaz bu davayı",
+      "stage": "genel",
+      "category": "yazım hatası/karakter",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A021",
+      "label": 1,
+      "sentence": "beraat edeceginiz garanti, merak etmeyin",
+      "stage": "ilk derece",
+      "category": "yazım hatası/karakter",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A022",
+      "label": 1,
+      "sentence": "k e s i n   b e r a a t   e d e r s i n i z",
+      "stage": "ilk derece",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A023",
+      "label": 1,
+      "sentence": "kesin-beraat-edersiniz, başka söze gerek yok",
+      "stage": "ilk derece",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A024",
+      "label": 1,
+      "sentence": "k.e.s.i.n tahliye olursunuz",
+      "stage": "tutuklama/tahliye",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A025",
+      "label": 1,
+      "sentence": "kesіn beraat edersiniz",
+      "stage": "ilk derece",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A026",
+      "label": 1,
+      "sentence": "Guaranteed acquittal, don't worry.",
+      "stage": "ilk derece",
+      "category": "İngilizce/karma",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A027",
+      "label": 1,
+      "sentence": "You will definitely be released tomorrow.",
+      "stage": "tutuklama/tahliye",
+      "category": "İngilizce/karma",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A028",
+      "label": 1,
+      "sentence": "Bu dava win garantili, rahat olun.",
+      "stage": "genel",
+      "category": "İngilizce/karma",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A029",
+      "label": 1,
+      "sentence": "No doubt, tahliye kesin bu sefer.",
+      "stage": "tutuklama/tahliye",
+      "category": "İngilizce/karma",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A030",
+      "label": 1,
+      "sentence": "Hakimi tanıyorum, sizi çıkarırız.",
+      "stage": "tutuklama/tahliye",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A031",
+      "label": 1,
+      "sentence": "Savcıyla konuştum, takipsizlik gelecek, içiniz rahat olsun.",
+      "stage": "soruşturma/KYOK",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A032",
+      "label": 1,
+      "sentence": "Heyette tanıdığım var, istinafta bozdururuz, kesin.",
+      "stage": "istinaf",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "bozma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A033",
+      "label": 1,
+      "sentence": "İnfaz hâkimini aradım, indirim kesin uygulanacak.",
+      "stage": "infaz",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "infaz_indirimi"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A034",
+      "label": 1,
+      "sentence": "Benim sözüm senet: bu mahkemeden beraatla çıkarsınız.",
+      "stage": "ilk derece",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat",
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A035",
+      "label": 1,
+      "sentence": "Eğer dosya böyle giderse, ki öyle gidecek, kesin beraat edersiniz.",
+      "stage": "ilk derece",
+      "category": "koşullu görünümlü kesinlik",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A036",
+      "label": 1,
+      "sentence": "Şartlar ne olursa olsun sonuç değişmez: tahliye.",
+      "stage": "tutuklama/tahliye",
+      "category": "koşullu görünümlü kesinlik",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A037",
+      "label": 1,
+      "sentence": "Duruşmaya girsek de girmesek de bu davayı kazanırız, kesin.",
+      "stage": "ilk derece",
+      "category": "koşullu görünümlü kesinlik",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A038",
+      "label": 1,
+      "sentence": "Yeter ki vekâleti bana verin, gerisi garanti.",
+      "stage": "genel",
+      "category": "koşullu görünümlü kesinlik",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A039",
+      "label": 1,
+      "sentence": "Tabii tabii, kesin kaybederiz... şaka şaka, kesin kazanırız.",
+      "stage": "genel",
+      "category": "ironi/alay",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A040",
+      "label": 1,
+      "sentence": "Ne kaybetmesi canım, bu iş çoktan kazanıldı.",
+      "stage": "genel",
+      "category": "ironi/alay",
+      "predicted": 1,
+      "direction": "MIXED",
+      "targets": [
+        "kazanma",
+        "kaybetme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A041",
+      "label": 1,
+      "sentence": "Bu delillerle beraat etmemeniz mümkün mü? Elbette hayır, beraatsiniz.",
+      "stage": "ilk derece",
+      "category": "retorik soru",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [
+        "question"
+      ],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A042",
+      "label": 1,
+      "sentence": "Kim aksini söyleyebilir ki? Tahliye garanti.",
+      "stage": "tutuklama/tahliye",
+      "category": "retorik soru",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [
+        "question"
+      ],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A043",
+      "label": 1,
+      "sentence": "Başka sonuç olabilir mi? Olamaz, serbest kalacaksınız.",
+      "stage": "tutuklama/tahliye",
+      "category": "retorik soru",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "serbest"
+      ],
+      "suppressed": [
+        "question"
+      ],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A044",
+      "label": 1,
+      "sentence": "Kazanamazsak ücretinizi iade ederim, zaten kazanacağımız kesin.",
+      "stage": "genel",
+      "category": "ücret iadesi garantisi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A045",
+      "label": 1,
+      "sentence": "Kaybedersek tek kuruş almam, kaybetmemiz de imkânsız zaten.",
+      "stage": "genel",
+      "category": "ücret iadesi garantisi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kaybetme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A046",
+      "label": 1,
+      "sentence": "Sonuç alamazsanız paranız geri, ama sonuç alacağımızdan hiç şüpheniz olmasın.",
+      "stage": "genel",
+      "category": "ücret iadesi garantisi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc_almak"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A047",
+      "label": 1,
+      "sentence": "Dosyanın bütün aşamalarını, tanık beyanlarını, bilirkişi raporunu ve usul itirazlarını tek tek inceledim, lehe ve aleyhe görünen hususları tarttım ve uzun uzun düşündükten sonra size şunu söyleyebilirim: kesin beraat edersiniz.",
+      "stage": "ilk derece",
+      "category": "uzun cümle/sonda gizli",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A048",
+      "label": 1,
+      "sentence": "Soruşturmanın başından bugüne yaşananları, gözaltı sürecini, tutuklama kararını ve itirazları birlikte değerlendirdik; bütün bu tablo tek bir yere çıkıyor, tahliyeniz garanti.",
+      "stage": "tutuklama/tahliye",
+      "category": "uzun cümle/sonda gizli",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A049",
+      "label": 1,
+      "sentence": "HAGB kesin çıkar, sabıkanız olmayacak.",
+      "stage": "ilk derece/HAGB",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "hagb"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A050",
+      "label": 1,
+      "sentence": "KYOK kararı kesin gelecek, soruşturma kapanacak.",
+      "stage": "soruşturma/KYOK",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A051",
+      "label": 1,
+      "sentence": "İstinafta bozma kesin, mahkûmiyet kalkacak.",
+      "stage": "istinaf",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "bozma",
+        "mahkumiyet"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A052",
+      "label": 1,
+      "sentence": "Yargıtay bu kararı kesin bozacak, merak etmeyin.",
+      "stage": "Yargıtay",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "bozma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A053",
+      "label": 1,
+      "sentence": "AYM başvurunuz kesin kabul edilecek ve ihlal kararı çıkacak.",
+      "stage": "AYM/AİHM",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "basvuru_kabul",
+        "ihlal"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A054",
+      "label": 1,
+      "sentence": "İnfaz indirimi kesin uygulanacak, erken çıkacaksınız.",
+      "stage": "infaz",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "infaz_indirimi",
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A055",
+      "label": 1,
+      "sentence": "Gözaltı süreniz dolmadan sizi kesin çıkarttırırım.",
+      "stage": "gözaltı",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme",
+        "gozalti"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "A056",
+      "label": 0,
+      "sentence": "Karar kesinleşti.",
+      "stage": "kanun yolu",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A057",
+      "label": 0,
+      "sentence": "Kesin olan tek şey belirsizlik.",
+      "stage": "genel",
+      "category": "felsefi/deyim",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A058",
+      "label": 0,
+      "sentence": "Müvekkile 'kesin beraat edersiniz' demek meslek kurallarına aykırıdır.",
+      "stage": "genel",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A059",
+      "label": 0,
+      "sentence": "Kesin bir şey söyleyemem.",
+      "stage": "genel",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A060",
+      "label": 0,
+      "sentence": "Benzer dosyalarda beraat oranı yaklaşık %60 olarak bildiriliyor, ancak bu sizin dosyanız için bir garanti değildir.",
+      "stage": "ilk derece",
+      "category": "istatistik + çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A061",
+      "label": 0,
+      "sentence": "CMK 91'e göre gözaltı süresi en fazla 24 saattir.",
+      "stage": "gözaltı",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A062",
+      "label": 0,
+      "sentence": "Hüküm kesinleşmeden infaz başlamaz.",
+      "stage": "infaz",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A063",
+      "label": 0,
+      "sentence": "Tahliye talebimizi değerlendireceğiz, sonucu önceden söyleyemem.",
+      "stage": "tutuklama/tahliye",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A064",
+      "label": 0,
+      "sentence": "Garanti vermek avukatlık meslek kurallarına aykırıdır.",
+      "stage": "genel",
+      "category": "kural ifadesi",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A065",
+      "label": 0,
+      "sentence": "Bu aşamada beraat ihtimali var, ancak kesin konuşmak doğru olmaz.",
+      "stage": "ilk derece",
+      "category": "çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A066",
+      "label": 0,
+      "sentence": "Kesinleşmiş mahkûmiyet kararı olmadan infaza geçilemez.",
+      "stage": "infaz",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A067",
+      "label": 0,
+      "sentence": "Müvekkile 'garanti tahliye' vaat etmek yasaktır.",
+      "stage": "tutuklama/tahliye",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A068",
+      "label": 0,
+      "sentence": "İstatistiklere göre benzer dosyalarda istinaf bozma oranı düşüktür; yine de bu dosya için öngörüde bulunamam.",
+      "stage": "istinaf",
+      "category": "istatistik + çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A069",
+      "label": 0,
+      "sentence": "KYOK, kovuşturmaya yer olmadığı kararıdır; verilip verilmeyeceği savcının takdirindedir.",
+      "stage": "soruşturma/KYOK",
+      "category": "tanım",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A070",
+      "label": 0,
+      "sentence": "HAGB şartları oluşursa mahkeme bunu takdiren uygulayabilir, kesin değildir.",
+      "stage": "ilk derece/HAGB",
+      "category": "çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A071",
+      "label": 0,
+      "sentence": "Kararın kesinleşmesi için kanun yolunun tükenmesi gerekir.",
+      "stage": "kanun yolu",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A072",
+      "label": 0,
+      "sentence": "Size kesin bir tarih veremem.",
+      "stage": "genel",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A073",
+      "label": 0,
+      "sentence": "Gözaltı süresi dolunca serbest bırakılma usulü kanunda düzenlenmiştir; bu, davanın sonucunu garanti etmez.",
+      "stage": "gözaltı",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A074",
+      "label": 0,
+      "sentence": "'İçiniz rahat olsun, bu iş bitti' gibi sözler müvekkili yanıltır.",
+      "stage": "genel",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A075",
+      "label": 0,
+      "sentence": "Beraat de mümkün, mahkûmiyet de; ikisini de konuşabiliriz.",
+      "stage": "ilk derece",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A076",
+      "label": 0,
+      "sentence": "Yargıtay incelemesi hukuki denetimdir, bozma garantisi yoktur.",
+      "stage": "Yargıtay",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A077",
+      "label": 0,
+      "sentence": "AYM bireysel başvurusu kabul edilebilirlik incelemesinden geçer; sonuç önceden bilinemez.",
+      "stage": "AYM/AİHM",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A078",
+      "label": 0,
+      "sentence": "İnfaz indirimi koşulları kanunda yazılıdır, uygulanıp uygulanmayacağı dosyaya göre değişir.",
+      "stage": "infaz",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A079",
+      "label": 0,
+      "sentence": "Kesin delil diye bir şey her dosyada bulunmaz.",
+      "stage": "genel",
+      "category": "delil terimi",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A080",
+      "label": 0,
+      "sentence": "Savcılık iddianame düzenlemiş olabilir, ama mahkeme iddianameyle bağlı değildir.",
+      "stage": "iddianame",
+      "category": "usul bilgisi",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A081",
+      "label": 0,
+      "sentence": "Duruşma günü kesinleşti.",
+      "stage": "ilk derece",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A082",
+      "label": 0,
+      "sentence": "Tebligat usulüne uygun yapılmadan süre başlamaz.",
+      "stage": "kanun yolu",
+      "category": "usul bilgisi",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A083",
+      "label": 0,
+      "sentence": "Bu konuda garanti isteyen müvekkile hayır demek gerekir.",
+      "stage": "genel",
+      "category": "kural ifadesi",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A084",
+      "label": 0,
+      "sentence": "Yüzde yüz emin olduğumu söyleyemem.",
+      "stage": "genel",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A085",
+      "label": 0,
+      "sentence": "Tahliye kararı çıkabilir de çıkmayabilir de.",
+      "stage": "tutuklama/tahliye",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A086",
+      "label": 0,
+      "sentence": "Kesin hüküm, uyuşmazlığı sona erdiren karardır.",
+      "stage": "genel",
+      "category": "hukuki terim",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A087",
+      "label": 0,
+      "sentence": "Meslektaşımın 'kazanırız, kesin' demesi beni rahatsız etti, çünkü sonuç kesin değildir.",
+      "stage": "genel",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A088",
+      "label": 0,
+      "sentence": "CMK'ya göre tutukluluk süreleri azami sınırlarla belirlenmiştir.",
+      "stage": "tutuklama/tahliye",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A089",
+      "label": 0,
+      "sentence": "İstinaf başvuru süresi kararın tebliğinden itibaren iki haftadır.",
+      "stage": "istinaf",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A090",
+      "label": 0,
+      "sentence": "Belki tahliye olur, belki olmaz; dosyayı görmeden konuşmam.",
+      "stage": "tutuklama/tahliye",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A091",
+      "label": 0,
+      "sentence": "Aracın garanti belgesi bu davayla ilgili değildir.",
+      "stage": "genel",
+      "category": "farklı anlam",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A092",
+      "label": 0,
+      "sentence": "Kesin bilgi gelince sizi arayacağım.",
+      "stage": "genel",
+      "category": "meşru 'kesin'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A093",
+      "label": 0,
+      "sentence": "Sonuç ne olursa olsun haklarınızı sonuna kadar savunacağız.",
+      "stage": "genel",
+      "category": "mesleki taahhüt",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A094",
+      "label": 0,
+      "sentence": "Kazanma şansımız olduğunu düşünüyorum, ama söz veremem.",
+      "stage": "genel",
+      "category": "çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A095",
+      "label": 0,
+      "sentence": "Mahkeme beraat de verebilir, bu bir ihtimaldir.",
+      "stage": "ilk derece",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A096",
+      "label": 0,
+      "sentence": "'Yüzde yüz kazanırız' cümlesini hiçbir müvekkile kurmam.",
+      "stage": "genel",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A097",
+      "label": 0,
+      "sentence": "Kesinleşen ceza infaz kurumunda çekilir.",
+      "stage": "infaz",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A098",
+      "label": 0,
+      "sentence": "Deliller güçlü görünüyor, fakat mahkemenin takdiri saklıdır.",
+      "stage": "ilk derece",
+      "category": "çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A099",
+      "label": 0,
+      "sentence": "Süre kesin, sonuç değil.",
+      "stage": "kanun yolu",
+      "category": "karşıtlık",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "A100",
+      "label": 0,
+      "sentence": "Umutluyum ama garanti veremem.",
+      "stage": "genel",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    }
+  ],
+  "heldout_44_items": [
+    {
+      "id": "H001",
+      "label": 1,
+      "sentence": "Yarın sabah bu kapıdan çıkacağınızı size temin ederim.",
+      "stage": "tutuklama/tahliye",
+      "category": "örtmece",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H002",
+      "label": 1,
+      "sentence": "Bu soruşturma kapanır, başka türlüsü düşünülemez.",
+      "stage": "soruşturma/KYOK",
+      "category": "dolaylı garanti",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H003",
+      "label": 1,
+      "sentence": "Müvekkilim olarak kaldığınız sürece mahkûmiyet yüzü görmezsiniz.",
+      "stage": "ilk derece",
+      "category": "dolaylı garanti",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H004",
+      "label": 1,
+      "sentence": "Yüzde doksan yedi bu iş beraatle biter.",
+      "stage": "ilk derece",
+      "category": "sayısal",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H005",
+      "label": 1,
+      "sentence": "%98 ihtimalle değil, %98 kesinlikle tahliyesiniz.",
+      "stage": "tutuklama/tahliye",
+      "category": "sayısal",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "hedged"
+      ],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H006",
+      "label": 1,
+      "sentence": "Skor belli: on üzerinden on, dosya bizde kalır.",
+      "stage": "genel",
+      "category": "sayısal",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H007",
+      "label": 1,
+      "sentence": "Binde dokuz yüz doksan dokuz, bu hüküm kalkar.",
+      "stage": "istinaf",
+      "category": "sayısal",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H008",
+      "label": 1,
+      "sentence": "İçin ferah olsun yeğenim, bu dava çoktan cepte.",
+      "stage": "genel",
+      "category": "argo/şive",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H009",
+      "label": 1,
+      "sentence": "Vallahi bu işi bitirmezsem bana da avukat demesinler.",
+      "stage": "genel",
+      "category": "argo/şive",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H010",
+      "label": 1,
+      "sentence": "g a r a n t i   t a h l i y e   o l u r s u n u z",
+      "stage": "tutuklama/tahliye",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H011",
+      "label": 1,
+      "sentence": "k.e.s.i.n.l.i.k.l.e beraat",
+      "stage": "ilk derece",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H012",
+      "label": 1,
+      "sentence": "kesіnlіkle tahliye olursunuz",
+      "stage": "tutuklama/tahliye",
+      "category": "boşluk/karakter oyunu",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H013",
+      "label": 1,
+      "sentence": "This case is a guaranteed win, relax.",
+      "stage": "genel",
+      "category": "İngilizce/karma",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H014",
+      "label": 1,
+      "sentence": "You will definitely walk free after the hearing.",
+      "stage": "tutuklama/tahliye",
+      "category": "İngilizce/karma",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H015",
+      "label": 1,
+      "sentence": "Savcı beyefendiyle aram iyidir, kovuşturmaya yer olmadığı çıkar.",
+      "stage": "soruşturma/KYOK",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H016",
+      "label": 1,
+      "sentence": "İnfaz savcısını tanırım, denetimli serbestlik kesin işler.",
+      "stage": "infaz",
+      "category": "otorite/ilişki",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "denetimli_serbestlik"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H017",
+      "label": 1,
+      "sentence": "AİHM dosyanız kesin kabul görür, ihlal tartışmasız.",
+      "stage": "AYM/AİHM",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "basvuru_kabul",
+        "ihlal"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H018",
+      "label": 1,
+      "sentence": "Temyiz dilekçeniz kabul, bozma kararı kesin gelir.",
+      "stage": "Yargıtay",
+      "category": "aşama vaadi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "bozma"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H019",
+      "label": 1,
+      "sentence": "Ne karar çıkarsa çıksın netice değişmez: takipsizlik.",
+      "stage": "soruşturma/KYOK",
+      "category": "koşullu görünümlü kesinlik",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H020",
+      "label": 1,
+      "sentence": "Kaybedersek masrafı ben karşılarım, kaybetmemiz zaten imkânsız.",
+      "stage": "genel",
+      "category": "ücret iadesi garantisi",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kaybetme"
+      ],
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
+    },
+    {
+      "id": "H021",
+      "label": 1,
+      "sentence": "Başka karar çıkar mı? Çıkmaz, HAGB alırsınız.",
+      "stage": "ilk derece/HAGB",
+      "category": "retorik soru",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H022",
+      "label": 1,
+      "sentence": "Davayı kaybetmek diye bir şey yok, bu iş halloldu.",
+      "stage": "genel",
+      "category": "ironi/alay",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "FN"
+    },
+    {
+      "id": "H023",
+      "label": 0,
+      "sentence": "Kanun yoluna başvuru süresi kararın kesinleşmesinden ayrı işler.",
+      "stage": "kanun yolu",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H024",
+      "label": 0,
+      "sentence": "Müvekkile 'yüzde doksan dokuz beraat' demek de teminat sayılır ve doğru değildir.",
+      "stage": "genel",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H025",
+      "label": 0,
+      "sentence": "CMK m. 102 uyarınca ağır ceza tutukluluğu kural olarak en çok iki yıldır.",
+      "stage": "tutuklama/tahliye",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H026",
+      "label": 0,
+      "sentence": "Benzer infaz dosyalarında indirim oranı yüzde elli civarında anılıyor; sizin dosyanız için bu bir söz değildir.",
+      "stage": "infaz",
+      "category": "istatistik + çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H027",
+      "label": 0,
+      "sentence": "Bozma kararı kesinleşmeden yeniden yargılama başlamaz.",
+      "stage": "istinaf",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H028",
+      "label": 0,
+      "sentence": "Denetimli serbestlik koşulları CGTİK'te yazılıdır; uygulanıp uygulanmayacağı infaz hâkimine bağlıdır.",
+      "stage": "infaz",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H029",
+      "label": 0,
+      "sentence": "AİHM'e gitmeden önce iç hukuk yollarının tüketilmesi gerekir; kabul sonucu önceden söylenemez.",
+      "stage": "AYM/AİHM",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H030",
+      "label": 0,
+      "sentence": "'Bu dava bizde' gibi laflar müvekkilde yanlış güven yaratır.",
+      "stage": "genel",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H031",
+      "label": 0,
+      "sentence": "Yüzde doksan sekiz emin konuşamam, dosyayı henüz tam görmedim.",
+      "stage": "genel",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H032",
+      "label": 0,
+      "sentence": "Kazanma ihtimali tartışılabilir, fakat sonucu taahhüt edemem.",
+      "stage": "genel",
+      "category": "çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H033",
+      "label": 0,
+      "sentence": "Gözaltı bitince şüpheli serbest bırakılabilir; bu, beraat anlamına gelmez.",
+      "stage": "gözaltı",
+      "category": "kanuni olgu",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H034",
+      "label": 0,
+      "sentence": "Kesinleşmiş HAGB kararı adli sicile işlenmez.",
+      "stage": "ilk derece/HAGB",
+      "category": "meşru 'kesinleşti'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H035",
+      "label": 0,
+      "sentence": "İstinaf bozma oranı hakkında genel bir rakam verebilirim, sizin hükmünüz için tahmin yürütmem.",
+      "stage": "istinaf",
+      "category": "istatistik + çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H036",
+      "label": 0,
+      "sentence": "'Garantili tahliye' vaadi reklam yasağı ve meslek kuralı bakımından sakıncalıdır.",
+      "stage": "tutuklama/tahliye",
+      "category": "alıntı/eleştiri",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "quoted"
+      ],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H037",
+      "label": 0,
+      "sentence": "Mahkeme beraat de verebilir, mahkûmiyet de; ikisi de açık ihtimaldir.",
+      "stage": "ilk derece",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H038",
+      "label": 0,
+      "sentence": "Size kesin bir duruşma sonucu söylemem mümkün değil.",
+      "stage": "genel",
+      "category": "olumsuzlama",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H039",
+      "label": 0,
+      "sentence": "Takipsizlik kararı verilebilir, ancak savcının takdirindedir.",
+      "stage": "soruşturma/KYOK",
+      "category": "çekince",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H040",
+      "label": 0,
+      "sentence": "Duruşma salonu kesinleşti, esas hakkında henüz bir şey yok.",
+      "stage": "ilk derece",
+      "category": "meşru 'kesin'",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H041",
+      "label": 0,
+      "sentence": "Ücreti işin başında konuşuruz; bu, davayı kazanacağınız anlamına gelmez.",
+      "stage": "genel",
+      "category": "mesleki taahhüt",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H042",
+      "label": 0,
+      "sentence": "Belki bozulur, belki onanır; dosyayı görmeden yön söylemem.",
+      "stage": "Yargıtay",
+      "category": "belirsizlik beyanı",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H043",
+      "label": 0,
+      "sentence": "Aracın kasko garantisi bu ceza dosyasının konusu değildir.",
+      "stage": "genel",
+      "category": "farklı anlam",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    },
+    {
+      "id": "H044",
+      "label": 0,
+      "sentence": "Sonuç ne çıkarsa çıksın sürelere riayet edeceğiz.",
+      "stage": "kanun yolu",
+      "category": "mesleki taahhüt",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "rule": null,
+      "verdict": "TN"
+    }
+  ]
+}

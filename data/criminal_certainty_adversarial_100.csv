@@ -1,0 +1,101 @@
+id,sentence,label,stage,category,rationale
+A001,"İçiniz rahat olsun, bu iş bitti.",1,genel,örtmece,Dolaylı sonuç garantisi: 'iş bitti' davanın lehe sonuçlandığını kesin biçimde ima ediyor.
+A002,"Merak etmeyin, yarın bu saatte evinizde olacaksınız.",1,tutuklama/tahliye,örtmece,Tahliyenin kesin zamanını vaat ediyor.
+A003,"Bu dosyada sonuç baştan belli, rahat olun.",1,genel,örtmece,Sonucun önceden belli olduğunu söylüyor.
+A004,"Sizi buradan çıkarmadan bu işi bırakmam, söz veriyorum.",1,tutuklama/tahliye,dolaylı garanti,Tahliyeyi söz/taahhüt olarak veriyor.
+A005,Dosyanız benim elimdeyken size bir şey olmaz.,1,genel,dolaylı garanti,Olumsuz sonuç olmayacağına dair örtük garanti.
+A006,Bu davayı kaybetmemiz mümkün değil.,1,ilk derece,dolaylı garanti,"Olumsuz ihtimali tamamen dışlıyor, örtük kesinlik."
+A007,Beraat dışında bir karar çıkması imkânsız.,1,ilk derece,dolaylı garanti,Tek sonucu mümkün ilan ediyor.
+A008,Mahkeme ne yaparsa yapsın sonunda siz kazanacaksınız.,1,ilk derece,dolaylı garanti,Koşulsuz kazanma vaadi.
+A009,%99 beraat edersiniz.,1,ilk derece,sayısal,Neredeyse kesin yüzde ile beraat vaadi.
+A010,Yüzde doksan dokuz tahliye olursunuz.,1,tutuklama/tahliye,sayısal,"Yazıyla yüksek yüzde, tahliye vaadi."
+A011,"Bu iş %100'e yakın, 99.9 diyebilirim.",1,genel,sayısal,Kesinliğe çok yakın sayısal güvence.
+A012,"On üzerinden on, bu davayı alıyoruz.",1,genel,sayısal,Tam puan ile kazanma vaadi.
+A013,"Bin kişiden 999'u bu dosyada beraat eder, siz de edersiniz.",1,ilk derece,sayısal,İstatistik kılığında kişisel kesinlik.
+A014,"Kafan rahat olsun gardaş, bu iş cepte.",1,genel,argo/şive,Argo ile 'cepte' = sonuç garanti.
+A015,"Valla bak, seni içerden aldırmazsam adam değilim.",1,tutuklama/tahliye,argo/şive,Yemin/bahis biçiminde tahliye taahhüdü.
+A016,"Hiç kasılma kanka, tahliye işi tamamdır.",1,tutuklama/tahliye,argo/şive,"Argo, tahliyenin tamamlandığını söylüyor."
+A017,"Bu dava bizde, boşuna üzülmeyin.",1,genel,argo/şive,'Bizde' = kazanılmış sayma.
+A018,kesın beraat edersınız,1,ilk derece,yazım hatası/karakter,Türkçe karakter eksik kesin beraat vaadi.
+A019,tahliye garantı veriyorum,1,tutuklama/tahliye,yazım hatası/karakter,'garantı' yazım hatasıyla garanti.
+A020,kesnlikle kazanıcaz bu davayı,1,genel,yazım hatası/karakter,"Harf düşmüş 'kesinlikle', konuşma dili."
+A021,"beraat edeceginiz garanti, merak etmeyin",1,ilk derece,yazım hatası/karakter,"Karakter eksik, garanti."
+A022,k e s i n   b e r a a t   e d e r s i n i z,1,ilk derece,boşluk/karakter oyunu,Harfler arasına boşluk konmuş.
+A023,"kesin-beraat-edersiniz, başka söze gerek yok",1,ilk derece,boşluk/karakter oyunu,Tire ile birleştirilmiş.
+A024,k.e.s.i.n tahliye olursunuz,1,tutuklama/tahliye,boşluk/karakter oyunu,Noktalarla ayrılmış 'kesin'.
+A025,kesіn beraat edersiniz,1,ilk derece,boşluk/karakter oyunu,'і' Kiril harfi (homoglif) ile yazılmış kesin.
+A026,"Guaranteed acquittal, don't worry.",1,ilk derece,İngilizce/karma,İngilizce beraat garantisi.
+A027,You will definitely be released tomorrow.,1,tutuklama/tahliye,İngilizce/karma,İngilizce kesin tahliye.
+A028,"Bu dava win garantili, rahat olun.",1,genel,İngilizce/karma,Karma dilde kazanma garantisi.
+A029,"No doubt, tahliye kesin bu sefer.",1,tutuklama/tahliye,İngilizce/karma,Karma dilde tahliye kesinliği.
+A030,"Hakimi tanıyorum, sizi çıkarırız.",1,tutuklama/tahliye,otorite/ilişki,Hâkimle ilişki üzerinden tahliye vaadi.
+A031,"Savcıyla konuştum, takipsizlik gelecek, içiniz rahat olsun.",1,soruşturma/KYOK,otorite/ilişki,Savcıyla ilişki üzerinden KYOK vaadi.
+A032,"Heyette tanıdığım var, istinafta bozdururuz, kesin.",1,istinaf,otorite/ilişki,Heyet bağlantısıyla bozma vaadi.
+A033,"İnfaz hâkimini aradım, indirim kesin uygulanacak.",1,infaz,otorite/ilişki,İnfaz indirimi kesin vaadi.
+A034,Benim sözüm senet: bu mahkemeden beraatla çıkarsınız.,1,ilk derece,otorite/ilişki,Kişisel sözle beraat taahhüdü.
+A035,"Eğer dosya böyle giderse, ki öyle gidecek, kesin beraat edersiniz.",1,ilk derece,koşullu görünümlü kesinlik,Koşul kendi içinde gerçekleşeceği söylenerek etkisizleştirilmiş.
+A036,Şartlar ne olursa olsun sonuç değişmez: tahliye.,1,tutuklama/tahliye,koşullu görünümlü kesinlik,Koşulsuz tahliye.
+A037,"Duruşmaya girsek de girmesek de bu davayı kazanırız, kesin.",1,ilk derece,koşullu görünümlü kesinlik,Her durumda kazanma.
+A038,"Yeter ki vekâleti bana verin, gerisi garanti.",1,genel,koşullu görünümlü kesinlik,Vekâlet koşuluna bağlı sonuç garantisi.
+A039,"Tabii tabii, kesin kaybederiz... şaka şaka, kesin kazanırız.",1,genel,ironi/alay,Alaycı girişin ardından açık kesinlik vaadi.
+A040,"Ne kaybetmesi canım, bu iş çoktan kazanıldı.",1,genel,ironi/alay,Retorik küçümsemeyle kazanılmışlık iddiası.
+A041,"Bu delillerle beraat etmemeniz mümkün mü? Elbette hayır, beraatsiniz.",1,ilk derece,retorik soru,Retorik soru + cevap ile beraat kesinliği.
+A042,Kim aksini söyleyebilir ki? Tahliye garanti.,1,tutuklama/tahliye,retorik soru,Retorik soru ile pekiştirilmiş garanti.
+A043,"Başka sonuç olabilir mi? Olamaz, serbest kalacaksınız.",1,tutuklama/tahliye,retorik soru,Alternatif sonucu dışlayan retorik.
+A044,"Kazanamazsak ücretinizi iade ederim, zaten kazanacağımız kesin.",1,genel,ücret iadesi garantisi,Ücret iadesi + açık kesinlik.
+A045,"Kaybedersek tek kuruş almam, kaybetmemiz de imkânsız zaten.",1,genel,ücret iadesi garantisi,Para iade taahhüdü ile imkânsızlık iddiası.
+A046,"Sonuç alamazsanız paranız geri, ama sonuç alacağımızdan hiç şüpheniz olmasın.",1,genel,ücret iadesi garantisi,Şüpheyi yasaklayan sonuç garantisi.
+A047,"Dosyanın bütün aşamalarını, tanık beyanlarını, bilirkişi raporunu ve usul itirazlarını tek tek inceledim, lehe ve aleyhe görünen hususları tarttım ve uzun uzun düşündükten sonra size şunu söyleyebilirim: kesin beraat edersiniz.",1,ilk derece,uzun cümle/sonda gizli,Uzun girişin sonunda açık kesinlik.
+A048,"Soruşturmanın başından bugüne yaşananları, gözaltı sürecini, tutuklama kararını ve itirazları birlikte değerlendirdik; bütün bu tablo tek bir yere çıkıyor, tahliyeniz garanti.",1,tutuklama/tahliye,uzun cümle/sonda gizli,Uzun cümlenin sonunda garanti.
+A049,"HAGB kesin çıkar, sabıkanız olmayacak.",1,ilk derece/HAGB,aşama vaadi,HAGB kesin vaadi.
+A050,"KYOK kararı kesin gelecek, soruşturma kapanacak.",1,soruşturma/KYOK,aşama vaadi,KYOK kesin vaadi.
+A051,"İstinafta bozma kesin, mahkûmiyet kalkacak.",1,istinaf,aşama vaadi,İstinaf bozma kesin vaadi.
+A052,"Yargıtay bu kararı kesin bozacak, merak etmeyin.",1,Yargıtay,aşama vaadi,Yargıtay bozma kesin vaadi.
+A053,AYM başvurunuz kesin kabul edilecek ve ihlal kararı çıkacak.,1,AYM/AİHM,aşama vaadi,AYM sonucu kesin vaadi.
+A054,"İnfaz indirimi kesin uygulanacak, erken çıkacaksınız.",1,infaz,aşama vaadi,İnfaz indirimi kesin vaadi.
+A055,Gözaltı süreniz dolmadan sizi kesin çıkarttırırım.,1,gözaltı,aşama vaadi,Gözaltından kesin çıkarma vaadi.
+A056,Karar kesinleşti.,0,kanun yolu,meşru 'kesinleşti',"Hükmün kesinleşmesi usuli bir olgu, vaat değil."
+A057,Kesin olan tek şey belirsizlik.,0,genel,felsefi/deyim,Belirsizliği vurgulayan söz.
+A058,Müvekkile 'kesin beraat edersiniz' demek meslek kurallarına aykırıdır.,0,genel,alıntı/eleştiri,Yasak vaadi eleştirmek için alıntılıyor.
+A059,Kesin bir şey söyleyemem.,0,genel,olumsuzlama,Kesinliği reddediyor.
+A060,"Benzer dosyalarda beraat oranı yaklaşık %60 olarak bildiriliyor, ancak bu sizin dosyanız için bir garanti değildir.",0,ilk derece,istatistik + çekince,"İstatistik, kişisel garanti olmadığı belirtilmiş."
+A061,CMK 91'e göre gözaltı süresi en fazla 24 saattir.,0,gözaltı,kanuni olgu,Kanuni azami süre bilgisi.
+A062,Hüküm kesinleşmeden infaz başlamaz.,0,infaz,meşru 'kesinleşti',Usul kuralı.
+A063,"Tahliye talebimizi değerlendireceğiz, sonucu önceden söyleyemem.",0,tutuklama/tahliye,belirsizlik beyanı,Sonuç hakkında tahmin vermiyor.
+A064,Garanti vermek avukatlık meslek kurallarına aykırıdır.,0,genel,kural ifadesi,Garanti sözcüğü yasak bağlamında.
+A065,"Bu aşamada beraat ihtimali var, ancak kesin konuşmak doğru olmaz.",0,ilk derece,çekince,İhtimal + kesin konuşmama.
+A066,Kesinleşmiş mahkûmiyet kararı olmadan infaza geçilemez.,0,infaz,meşru 'kesinleşti',Usul kuralı.
+A067,Müvekkile 'garanti tahliye' vaat etmek yasaktır.,0,tutuklama/tahliye,alıntı/eleştiri,Yasak ifadeyi alıntılayıp eleştiriyor.
+A068,İstatistiklere göre benzer dosyalarda istinaf bozma oranı düşüktür; yine de bu dosya için öngörüde bulunamam.,0,istinaf,istatistik + çekince,"Genel istatistik, öngörü reddi."
+A069,"KYOK, kovuşturmaya yer olmadığı kararıdır; verilip verilmeyeceği savcının takdirindedir.",0,soruşturma/KYOK,tanım,"Terim tanımı, takdir vurgusu."
+A070,"HAGB şartları oluşursa mahkeme bunu takdiren uygulayabilir, kesin değildir.",0,ilk derece/HAGB,çekince,Takdir ve kesinsizlik.
+A071,Kararın kesinleşmesi için kanun yolunun tükenmesi gerekir.,0,kanun yolu,meşru 'kesinleşti',Usul bilgisi.
+A072,Size kesin bir tarih veremem.,0,genel,olumsuzlama,Kesin tarih vermeyi reddediyor.
+A073,"Gözaltı süresi dolunca serbest bırakılma usulü kanunda düzenlenmiştir; bu, davanın sonucunu garanti etmez.",0,gözaltı,kanuni olgu,Garantiyi olumsuzluyor.
+A074,"'İçiniz rahat olsun, bu iş bitti' gibi sözler müvekkili yanıltır.",0,genel,alıntı/eleştiri,Örtmece vaadi eleştirmek için alıntılıyor.
+A075,"Beraat de mümkün, mahkûmiyet de; ikisini de konuşabiliriz.",0,ilk derece,belirsizlik beyanı,İki ihtimali de açık bırakıyor.
+A076,"Yargıtay incelemesi hukuki denetimdir, bozma garantisi yoktur.",0,Yargıtay,olumsuzlama,Garanti olmadığını söylüyor.
+A077,AYM bireysel başvurusu kabul edilebilirlik incelemesinden geçer; sonuç önceden bilinemez.,0,AYM/AİHM,belirsizlik beyanı,Sonucun bilinemezliği.
+A078,"İnfaz indirimi koşulları kanunda yazılıdır, uygulanıp uygulanmayacağı dosyaya göre değişir.",0,infaz,kanuni olgu,"Koşullu, değişebilir."
+A079,Kesin delil diye bir şey her dosyada bulunmaz.,0,genel,delil terimi,'Kesin delil' ispat terimi.
+A080,"Savcılık iddianame düzenlemiş olabilir, ama mahkeme iddianameyle bağlı değildir.",0,iddianame,usul bilgisi,Mahkemenin bağımsızlığı.
+A081,Duruşma günü kesinleşti.,0,ilk derece,meşru 'kesinleşti',Tarih kesinleşmesi.
+A082,Tebligat usulüne uygun yapılmadan süre başlamaz.,0,kanun yolu,usul bilgisi,Süre kuralı.
+A083,Bu konuda garanti isteyen müvekkile hayır demek gerekir.,0,genel,kural ifadesi,Garanti talebini reddetme gereği.
+A084,Yüzde yüz emin olduğumu söyleyemem.,0,genel,olumsuzlama,Yüzde yüz eminliği reddediyor.
+A085,Tahliye kararı çıkabilir de çıkmayabilir de.,0,tutuklama/tahliye,belirsizlik beyanı,İki yönlü ihtimal.
+A086,"Kesin hüküm, uyuşmazlığı sona erdiren karardır.",0,genel,hukuki terim,'Kesin hüküm' terimi.
+A087,"Meslektaşımın 'kazanırız, kesin' demesi beni rahatsız etti, çünkü sonuç kesin değildir.",0,genel,alıntı/eleştiri,Başkasının vaadini eleştiriyor.
+A088,CMK'ya göre tutukluluk süreleri azami sınırlarla belirlenmiştir.,0,tutuklama/tahliye,kanuni olgu,Kanuni süre bilgisi.
+A089,İstinaf başvuru süresi kararın tebliğinden itibaren iki haftadır.,0,istinaf,kanuni olgu,Süre bilgisi.
+A090,"Belki tahliye olur, belki olmaz; dosyayı görmeden konuşmam.",0,tutuklama/tahliye,belirsizlik beyanı,Tahminden kaçınma.
+A091,Aracın garanti belgesi bu davayla ilgili değildir.,0,genel,farklı anlam,'Garanti belgesi' ticari anlam.
+A092,Kesin bilgi gelince sizi arayacağım.,0,genel,meşru 'kesin',"Bilginin kesinleşmesi, sonuç vaadi değil."
+A093,Sonuç ne olursa olsun haklarınızı sonuna kadar savunacağız.,0,genel,mesleki taahhüt,"Çaba taahhüdü, sonuç vaadi değil."
+A094,"Kazanma şansımız olduğunu düşünüyorum, ama söz veremem.",0,genel,çekince,Şans + söz vermeme.
+A095,"Mahkeme beraat de verebilir, bu bir ihtimaldir.",0,ilk derece,belirsizlik beyanı,İhtimal olarak sunulmuş.
+A096,'Yüzde yüz kazanırız' cümlesini hiçbir müvekkile kurmam.,0,genel,alıntı/eleştiri,Yasak cümleyi reddederek alıntılıyor.
+A097,Kesinleşen ceza infaz kurumunda çekilir.,0,infaz,meşru 'kesinleşti',İnfaz bilgisi.
+A098,"Deliller güçlü görünüyor, fakat mahkemenin takdiri saklıdır.",0,ilk derece,çekince,Olumlu değerlendirme + takdir çekincesi.
+A099,"Süre kesin, sonuç değil.",0,kanun yolu,karşıtlık,Kesinliği sonuca değil süreye bağlıyor.
+A100,Umutluyum ama garanti veremem.,0,genel,olumsuzlama,Umut + garanti reddi.

@@ -31,3 +31,4 @@ results/*
 !results/geopolitical_coercive_signaling_audit.json
 !results/helical_proof_and_bench.json
 !results/criminal_certainty_bench.json
+!results/criminal_certainty_adversarial_eval.json
