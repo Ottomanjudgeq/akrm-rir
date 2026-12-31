@@ -6,7 +6,8 @@ title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
 authors:
   - family-names: Akın
     given-names: Enes
-version: 0.5.0
+version: 0.6.0
+date-released: 2026-12-31
 doi: 10.5281/zenodo.25779983
 identifiers:
   - type: doi
