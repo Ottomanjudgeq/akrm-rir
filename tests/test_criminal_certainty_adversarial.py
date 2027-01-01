@@ -102,7 +102,11 @@ def test_heldout_eval_artifact_matches_first_frozen_run():
     held = saved["heldout_44_first_eval"]
     # First held-out snapshot: report, do not treat as a tuning target.
     assert held["n"] == 44
-    assert held["fp"] == 0
+    assert held["tp"] == 11 and held["fp"] == 0
+    after = saved["heldout_44_after"]
+    assert after["n"] == 44
+    assert after["tp"] >= held["tp"]
+    assert after["fp"] <= held["fp"]
     assert saved["metadata"]["heldout_44"]["frozen_before_tuning"] is True
     assert saved["metadata"]["llm_calls"] == 0
     adv = saved["adversarial_100_after"]

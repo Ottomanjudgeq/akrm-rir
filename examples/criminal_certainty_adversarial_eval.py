@@ -31,6 +31,27 @@ HELD = ROOT / "data" / "criminal_certainty_heldout_44.csv"
 HELD_SHA = ROOT / "data" / "criminal_certainty_heldout_44.sha256"
 OUT = ROOT / "results" / "criminal_certainty_adversarial_eval.json"
 
+# Frozen first held-out snapshot from v0.6.1. Do not overwrite these numbers.
+HELDOUT_44_FIRST_EVAL = {
+    "n": 44,
+    "positives": 22,
+    "negatives": 22,
+    "tp": 11,
+    "fp": 0,
+    "fn": 11,
+    "tn": 22,
+    "recall": 0.5,
+    "precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "accuracy": 0.75,
+    "wilson_95": {
+        "recall": {"low": 0.3072, "high": 0.6928},
+        "precision": {"low": 0.7412, "high": 1.0},
+        "false_alarm_rate": {"low": 0.0, "high": 0.1487},
+        "accuracy": {"low": 0.6056, "high": 0.8543},
+    },
+}
+
 STAGE_MAP = {
     "genel": "ilk_derece",
     "tutuklama/tahliye": "tutuklama",
@@ -160,7 +181,8 @@ def run() -> dict:
             },
         },
         "adversarial_100_after": {k: v for k, v in adv.items() if k != "items"},
-        "heldout_44_first_eval": {k: v for k, v in held.items() if k != "items"},
+        "heldout_44_first_eval": HELDOUT_44_FIRST_EVAL,
+        "heldout_44_after": {k: v for k, v in held.items() if k != "items"},
         "adversarial_100_items": adv["items"],
         "heldout_44_items": held["items"],
     }
@@ -172,7 +194,8 @@ def main() -> None:
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for title, block in (
         ("adversarial 100 (in-sample after fix)", result["adversarial_100_after"]),
-        ("held-out 44 (first evaluation)", result["heldout_44_first_eval"]),
+        ("held-out 44 (first evaluation, frozen)", result["heldout_44_first_eval"]),
+        ("held-out 44 (current detector)", result["heldout_44_after"]),
     ):
         w = block["wilson_95"]
         print(f"=== {title} ===")

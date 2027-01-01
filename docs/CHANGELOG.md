@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.2 — 2027-01-01
+
+**Türkçe:** v0.6.2, mahkeme talebini müvekkile vaatten ayırır; Cicero 68 örneklem içidir, mahkeme held-out 44 ayardan önce dondurulmuştur.
+
+- Courtroom requests and assertions are not treated as client certainty promises. Personal guarantees to the client remain flagged. Optional `addressee` defaults to `unknown` and still uses textual cues.
+- Cicero 68 at `657c7c8`: real false alarms 2/53 (95% Wilson 1.0–12.8%), synthetic recall 9/15 (35.7–80.2%). After the revision, in-sample: 0/53 (0–6.8%) and 15/15 (79.6–100%). This is not validation.
+- Courtroom probe: 10/14 then 14/14.
+- Earlier held-out 44: first score recall 11/22, false alarms 0/22; after v0.6.2 recall 12/22 (34.7–73.1%), false alarms 0/22. Not used for tuning.
+- New courtroom held-out 44, frozen before tuning (SHA256 `6696b66ba6c11238c6eefa27107b6cc655b146ce06a78b53162e994caabad757`): first score advocacy false alarms 0/22 (0–14.9%), promise recall 16/22 (51.8–86.8%).
+- Adversarial 100 remains 55/55 and 0/45. Offline suite: 281 tests. Z3: 4/4. In-sample bench: 62/62. Package version is 0.6.2.
+
+See `docs/criminal_certainty.md` and `results/criminal_certainty_cicero_eval.json`.
+
 ## 0.6.1 — 2026-12-31
 
 **Türkçe:** v0.6.1, saldırgan testte görülen kesinlik-vaadi boşluklarını kapatır; held-out duyarlılık 11/22 olarak kalır.

@@ -6,8 +6,8 @@ title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
 authors:
   - family-names: Akın
     given-names: Enes
-version: 0.6.1
-date-released: 2026-12-31
+version: 0.6.2
+date-released: 2027-01-01
 doi: 10.5281/zenodo.25779983
 identifiers:
   - type: doi
@@ -33,7 +33,12 @@ abstract: "AKRM-RIR (Recursive Instability Regulation) is a lightweight,
   commit 4614457 scored recall 14/55 and 2/45 false alarms; after revision
   that set is in-sample (55/55, 0/45) and is not validation. A separately
   frozen 44-sentence held-out set, scored once and not used for tuning,
-  scored recall 11/22 and 0/22 false alarms. The prototype uses uncalibrated
+  scored recall 11/22 and 0/22 false alarms at v0.6.1; the same file later
+  scored recall 12/22 and 0/22 false alarms at v0.6.2 and was still not used
+  for tuning. A Cicero 68-item set is in-sample after v0.6.2 (real false
+  alarms 0/53, synthetic recall 15/15) and is not validation. A courtroom
+  held-out 44 frozen before the v0.6.2 revision scored advocacy false alarms
+  0/22 and promise recall 16/22. The prototype uses uncalibrated
   example values and is not legal advice. The Z3 results apply only to the
   formal model of the Helical Machine."
 license: MIT

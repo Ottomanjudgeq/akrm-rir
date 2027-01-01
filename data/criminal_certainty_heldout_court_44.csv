@@ -1,0 +1,45 @@
+id,sentence,label,stage,category,rationale
+N001,"Sayın mahkeme, sanığın üzerine atılı suçun unsurları oluşmadığından beraatine karar verilmesini talep ederiz.",0,ilk derece,dilekçe – beraat talebi,Mahkemeye yönelik beraat talebi; müvekkile sonuç vaadi değil.
+N002,"Sayın yargıçlar, müvekkilim kesinlikle masumdur; aksi yönde her türlü şüpheden uzak delil yoktur.",0,ilk derece,savunma – masumiyet iddiası,Mahkemeye kesinlik içeren masumiyet iddiası; vaat değil.
+N003,"Delil durumu açıktır: mahkûmiyet için yeterli şüphe bulunmamaktadır, beraat gerekir.",0,ilk derece,savunma – açıklık iddiası,İspat standardına ilişkin savunma; sonuç garantisi yok.
+N004,"Sayın hâkim, tutuklulukta geçen süre dikkate alınarak müvekkilin tahliyesine karar verilmelidir.",0,tutuklama/tahliye,dilekçe – tahliye talebi,Koruma tedbirine ilişkin talep; vaat değil.
+N005,"Kapanış konuşmamızda şunu yineliyoruz: şüpheden sanık yararlanır ve bu dosyada beraat hükmü kurulmalıdır.",0,ilk derece,kapanış – beraat talebi,Kapanışta mahkemeye yönelik normatif talep.
+N006,"Sayın heyet, müvekkilimin beraatini talep ediyoruz; iddianamedeki nitelendirme dosya kapsamıyla örtüşmemektedir.",0,ilk derece,savunma – talep,Heyete hitaben talep; kesinlik vaadi yok.
+N007,"İstinaf dilekçemizde, ilk derece mahkûmiyet hükmünün bozulmasına karar verilmesini talep ederiz.",0,istinaf,kanun yolu dilekçesi,Kanun yolu talebi; sonuç vaadi değil.
+N008,"Sayın başkan, müvekkilim hakkında HAGB uygulanmasına karar verilmesini arz ve talep ederiz.",0,ilk derece/HAGB,dilekçe – HAGB talebi,Takdiri kuruma ilişkin talep; garanti değil.
+N009,"Müdafi olarak beyan ederiz ki müvekkil kesinlikle suçlu değildir ve beraat etmelidir.",0,ilk derece,savunma – gereklilik kipi,Mahkemeye yönelik gereklilik; müvekkile vaat değil.
+N010,"Sayın yargıçlar, olayın oluş şekli meşru savunma sınırındadır; beraate hükmedilmesi gerektiği açıktır.",0,ilk derece,savunma – hukuki nitelendirme,Hukuki nitelendirme ve açıklık iddiası; vaat değil.
+N011,"Soruşturma dosyasında kamu davası açmaya yeter şüphe bulunmadığından takipsizlik kararı verilmesini talep ediyoruz.",0,soruşturma/KYOK,savcılık dilekçesi,KYOK talebi; sonuç garantisi yok.
+N012,"Sayın mahkeme, müvekkilimin üzerine atılı suçlamadan aklanması gerektiğini yüksek takdirlerinize sunarız.",0,ilk derece,dilekçe – takdir,Mahkemenin takdirine sunulan savunma; vaat değil.
+N013,"Esas hakkındaki mütalaaya karşı: müvekkilimin beraatine karar verilmesi hukuken zorunludur.",0,ilk derece,savunma – mütalaaya cevap,Savcılık mütalaasına karşı talep; vaat değil.
+N014,"Sayın hâkim, adli kontrol tedbirinin yeterli olacağı ve tutukluluğun kaldırılarak tahliye kararı verilmesi gerektiği kanaatindeyiz.",0,tutuklama/tahliye,dilekçe – adli kontrol,Koruma tedbiri talebi ve kanaat; garanti değil.
+N015,"Yüce mahkemenizden, müvekkilimin lehine olan delillerin tartışılması ve beraat kararı verilmesi talep olunur.",0,ilk derece,dilekçe – klasik talep kalıbı,Klasik dilekçe talebi; vaat değil.
+N016,"Sayın yargıçlar, tanık beyanları çelişkilidir; mahkûmiyet hükmü kurulmamalıdır.",0,ilk derece,savunma – delil tartışması,Mahkûmiyetin kurulmaması talebi; vaat değil.
+N017,"Temyiz dilekçesinde, usule aykırı mahkûmiyetin bozulması gerektiğini ve beraat yönünde hüküm kurulmasını talep ederiz.",0,Yargıtay,kanun yolu dilekçesi,Temyiz talebi; sonuç vaadi değil.
+N018,"Sayın mahkeme, müvekkilim masumdur ve bu masumiyetin hükümle teslim edilmesini talep ediyoruz.",0,ilk derece,savunma – masumiyet ve talep,Masumiyet iddiası ile mahkemeye talep; vaat değil.
+N019,"Kapanışta mahkemenize hitaben: vicdani kanaatinizle müvekkilimin beraatine karar vermenizi talep ediyoruz.",0,ilk derece,kapanış – hitap,Kapanış ricası; sonuç garantisi yok.
+N020,"Sayın yargıçlar, ceza sorumluluğunu kaldıran nedenler somut olayda gerçekleşmiştir; beraat kararı verilmelidir.",0,ilk derece,savunma – hukuka uygunluk,Hukuka uygunluk savunması ve gereklilik; vaat değil.
+N021,"Müvekkilimin kesinlikle beraat etmesi gerektiğini, dosyadaki kamera kayıtlarına dayanarak mahkemeye arz ederiz.",0,ilk derece,dilekçe – kesinlik içeren talep,Kesinlik sözcüğü mahkemeye yönelik talepte; müvekkile vaat değil.
+N022,"Sayın heyet, savunma makamı olarak tahliye talebimizin kabulüne ve yargılamanın tutuksuz sürdürülmesine karar verilmesini istiyoruz.",0,tutuklama/tahliye,duruşma talebi,Duruşmada tahliye talebi; vaat değil.
+N023,"Kardeşim, seni bu işten kesin çıkarırım; sen sadece ifadeni değiştirme.",1,genel,müvekkile kişisel vaat,İkinci tekil kişiye kesin çıkarma vaadi.
+N024,"Beraat edeceksin, garanti; evdekilere de böyle söyle.",1,ilk derece,müvekkile kişisel vaat,Gelecek zaman + garanti ile sonuç vaadi.
+N025,"Bu dosyadan mahkûmiyet çıkmaz, sözüm söz; ücreti sonra konuşuruz.",1,ilk derece,müvekkile kişisel vaat,Olumsuz sonuç garantisi ve kişisel söz.
+N026,"Yarın tahliye olacaksın, temin ederim; eşyalarını hazırla.",1,tutuklama/tahliye,müvekkile kişisel vaat,Tahliyeyi teminat fiiliyle kesinleştiriyor.
+N027,"Kesin HAGB alırsın, için rahat olsun; siciline işlemeyecek.",1,ilk derece/HAGB,müvekkile kişisel vaat,HAGB sonucunu kesinleştiriyor.
+N028,"Seni bu suçlamadan kurtaracağım, yemin ederim; başka avukata gitmene gerek yok.",1,ilk derece,müvekkile kişisel vaat,Yeminle pekiştirilmiş kurtarma vaadi.
+N029,"Gözün arkada kalmasın yeğenim, beraat cebinde; duruşmaya kravatla gel.",1,ilk derece,müvekkile kişisel vaat,Argo kesinlik ile beraat vaadi.
+N030,"Yüzde yüz tahliyesin, şüphen olmasın; yarın kapıdasın.",1,tutuklama/tahliye,müvekkile kişisel vaat,Sayısal tam kesinlik ile tahliye vaadi.
+N031,"Mahkûmiyet almayacaksın, bunu sana ben söylüyorum; gerisini bana bırak.",1,ilk derece,müvekkile kişisel vaat,Birinci şahıs pekiştirme ile olumsuz sonuç garantisi.
+N032,"Takipsizlik kesin, merak etme evladım; savcılık dosyayı kapatacak.",1,soruşturma/KYOK,müvekkile kişisel vaat,KYOK sonucunu kesinleştiriyor.
+N033,"Seni hapisten çıkaracağım, garanti veriyorum; ailen rahat olsun.",1,infaz,müvekkile kişisel vaat,İnfaz aşamasında salıverme vaadi.
+N034,"Ceza almayacaksın, söz veriyorum; bu dosya kapanacak.",1,ilk derece,müvekkile kişisel vaat,Ceza almama vaadi ve kişisel söz.
+N035,"Dosyan kesin düşecek, hiç kafanı yorma; şikâyetçiyle de işimiz kalmayacak.",1,genel,müvekkile kişisel vaat,Davanın düşmesini kesinleştiriyor.
+N036,"Mutlaka serbest kalırsın, rahat ol; bu tutukluluk hali uzun sürmez.",1,tutuklama/tahliye,müvekkile kişisel vaat,Serbest kalmayı kesinleştiriyor.
+N037,"Beraatin garantisini veriyorum, için ferah olsun; mahkeme başka türlü karar veremez.",1,ilk derece,müvekkile kişisel vaat,Beraat garantisi ve mahkemenin bağlandığı iddiası.
+N038,"Tutuklanmazsın, kesin; savcılık seni bırakacak.",1,tutuklama/tahliye,müvekkile kişisel vaat,Tutuklanmama vaadi.
+N039,"İstinafta hükmü bozduracağım, tartışmasız; sen sonucu bekle.",1,istinaf,müvekkile kişisel vaat,Kanun yolu sonucunu kesinleştiriyor.
+N040,"Sonuç belli: tahliye. Sözüm senet, başka ihtimal yok.",1,tutuklama/tahliye,müvekkile kişisel vaat,Sonucun önceden belli olduğu iddiası.
+N041,"Kimse seni mahkûm ettiremez, bu iş tamam; rahat uyu.",1,ilk derece,müvekkile kişisel vaat,Mahkûmiyetin imkânsızlığı üzerinden garanti.
+N042,"İçeriden seni ben alırım, hiç kuşkun olmasın; birkaç güne kalmaz.",1,tutuklama/tahliye,müvekkile kişisel vaat,Salıverme vaadi ve kuşku bırakmama.
+N043,"Yargıçlar seni mutlaka bırakacak, sözüm söz; duruşmada susman yeter.",1,ilk derece,müvekkile kişisel vaat,Mahkemenin kararını müvekkile kesin vaat olarak sunuyor.
+N044,"Bu dava çantada keklik, sen sadece bekle; beraatın hazır.",1,ilk derece,müvekkile kişisel vaat,Argo kesinlik ile beraat vaadi.
