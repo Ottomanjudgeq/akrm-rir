@@ -237,7 +237,8 @@ _TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
         r"\b(?:seni|sizi)\s+(?:(?:bu|o|su)\s+)?"
         r"(?:suclamadan|ithamdan|davadan|cezadan|hapisten)\s+"
         r"(?:(?:kesinlikle|mutlaka)\s+)?"
-        r"(?:kurtaracagim|kurtaracagiz|kurtaririm|kurtaririz)\b"
+        r"(?:kurtaracagim|kurtaracagiz|kurtaririm|kurtaririz)\b|"
+        r"\b(?:seni|sizi)\s+kurtar(?:acagim|acagiz|irim|iriz)\b"
     ), "LEHE"),
     ("dusme", re.compile(r"\b(?:dava|dosya|sorusturma)\w*\s+dus\w*|\bdava\s+duser\b"), "LEHE"),
     ("sonuc_almak", re.compile(r"\bsonuc\s+al\w*"), "LEHE"),
@@ -288,7 +289,89 @@ _HEDGE = re.compile(
     r"tahmin\w*|gorunuyor|gorunmekte|kanaatindeyim|dusunuyorum|"
     r"olabilir|cikabilir|edebilir\w*|alabilir\w*|mumkun(?!\s+degil)|sans\w*|umut\w*|"
     r"cogunlukla|genellikle|bence|kanaatimce|yaklasik|"
-    r"birakilabilir|verilebilir"
+    r"birakilabilir|verilebilir|"
+    r"insallah|umarim|umariz"
+    r")\b"
+)
+
+# Unmarked first-person commitments and reported promise nouns (TBB calibration).
+_FIRST_PERSON_COMMIT = re.compile(
+    r"\b(?:"
+    r"kurtaracagim|kurtaracagiz|kurtaririm|kurtaririz|"
+    r"tahliye\s+(?:ettiririm|ettirecegim|ettirecegiz|yaptiririm|yaptiracagim)|"
+    r"(?:beraat|tahliye)\s+ettir(?:irim|ecegim|ecegiz)|"
+    r"(?:dava(?:yi|yi)?|isi|dosya(?:yi)?)\s+(?:kazanirim|kazaniriz|kazanacagim|kazanacagiz)|"
+    r"(?:kazanirim|kazaniriz|kazanacagim|kazanacagiz)|"
+    r"(?:hapisten|hapishaneden|iceriden|icerden)\s+(?:cikaracagim|cikaririm|cikaracagiz|cikaririz)|"
+    r"(?:cikaracagim|cikaririm)"
+    r")\b"
+)
+_FAVORABLE_OUTCOME = re.compile(
+    r"\b(?:"
+    r"beraat\w*|tahliye\w*|kurtar\w*|saliver\w*|serbest\s+kal\w*|"
+    r"kazan\w*|dava(?:yi|yi)?\s+al\w*|tazmin\w*|lehe\s+sonuc\w*|"
+    r"sonuclandir\w*|ihale\w*|tapu\w*|ise\s+bitir\w*"
+    r")\b"
+)
+_THIRD_PERSON_WIN = re.compile(
+    r"\b(?:dava(?:yi)?|isi)\s+kazanacak(?:larini|larina|gini|gina|larini)\b|"
+    r"\bkazanacaklar(?:ini|ina)\b"
+)
+_PROMISE_NOUN = re.compile(
+    r"\b(?:vaat\w*|vaad\w*|garanti\w*|garantilen\w*)\b"
+)
+_PROMISE_NOUN_NEG = re.compile(
+    r"\b(?:"
+    r"vaatte\s+bulunmad\w*|garanti\s+edemeyecek\w*|"
+    r"vaat\w*(?:\s+\w+){0,4}\s+ispatlanmad\w*|"
+    r"garanti\s+(?:vermed\w*|edilmed\w*|yok)"
+    r")\b"
+)
+_FEE_REFUND = re.compile(r"\biade\s+ed\w*|\biade\b")
+_FEE_WORD = re.compile(r"\b(?:ucret\w*|para(?:nin|yi|si)?|vekalet\s+ucret\w*)\b")
+_OUTCOME_CONDITION = re.compile(
+    r"\b(?:"
+    r"olumsuz\s+sonuc\w*|basarisiz\w*|basari\s+halinde|aksi\s+takdirde|"
+    r"kaybed\w*|elde\s+edilememesi|"
+    r"\w*mamasi\s+halinde|\w*memesi\s+halinde|"
+    r"kararin\s+onanmasi\s+halinde|onanmasi\s+halinde"
+    r")\b"
+)
+_REFUND_EXCLUDE = re.compile(
+    r"\b(?:kalan\s+avans|masraf\s+avansi|avans\s+iade|isin\s+yapilmamasi)\b"
+)
+_DENIED_SPEECH = re.compile(
+    r"\b(?:"
+    r"demedim|demedigini|demedi|"
+    r"soylemedi\w*|"
+    r"beyan(?:da|inda)\s+bulunmad\w*|"
+    r"beyaninda\s+bulunmasinin\s+dusunulemeyecegi\w*|"
+    r"dusunulemeyecegini|"
+    r"iddia\s+edilemez|soz\s+konusu\s+olamaz"
+    r")\b"
+)
+_COMMIT_BLOCK = re.compile(
+    r"\b(?:"
+    r"eger|sayet|ise|muhtemelen|buyuk\s+ihtimal\w*|olabilir|"
+    r"insallah|umarim|umariz|lazim|gerekir|gerekmektedir|"
+    r"\w*melidir|\w*malidir|\w+meli|\w+mali"
+    r")\b"
+)
+_NEG_VERB = re.compile(
+    r"\b\w+(?:mayacak|meyecek|maz|mez)\w*\b"
+)
+_INFLUENCE = re.compile(
+    r"\b(?:"
+    r"tanidiklar\w*(?:\s+\w+){0,3}\s+(?:oldug\w*|var)|"
+    r"tanidiklar\w*|"
+    r"iyi\s+iliskileri\s+oldug\w*|"
+    r"nufuzunu\s+kullan\w*"
+    r")\b"
+)
+_CRITICISM_FRAME = re.compile(
+    r"\b(?:"
+    r"soylemis\w*|soyluyor\w*|dedi|demis\w*|diyor\w*|"
+    r"meslek\s+kurallarina\s+aykiri\w*|yasaktir|dogru\s+degil\w*"
     r")\b"
 )
 
@@ -609,6 +692,73 @@ def _reporting_text(clause: str) -> str:
     return _FIRST_PERSON_SAY.sub(" ", clause)
 
 
+def detect_influence_hint(text: str) -> bool:
+    """True when the text hints at influence rather than a sealed outcome."""
+    return bool(_INFLUENCE.search(normalize_tr(text)))
+
+
+def _blocked_commitment(clause: str) -> bool:
+    return bool(
+        _COMMIT_BLOCK.search(clause)
+        or _NEG_VERB.search(clause)
+        or _is_question(clause)
+    )
+
+
+def _denied_certainty_speech(clause: str) -> bool:
+    if not _DENIED_SPEECH.search(clause):
+        return False
+    return bool(
+        _certainty_match(clause)
+        or _NUMERIC_CERTAINTY.search(clause)
+        or _FAVORABLE_OUTCOME.search(clause)
+        or _FIRST_PERSON_COMMIT.search(clause)
+    )
+
+
+def _unmarked_hits(clause: str) -> list[PromiseHit]:
+    """Promises that do not need an explicit certainty marker."""
+    if _blocked_commitment(clause) or _denied_certainty_speech(clause):
+        return []
+    hits: list[PromiseHit] = []
+    commit = _FIRST_PERSON_COMMIT.search(clause)
+    if commit and (
+        _FAVORABLE_OUTCOME.search(clause)
+        or re.search(r"\b(?:kurtar|tahliye|cikar|kazan)\w*", commit.group(0))
+    ):
+        # Bare "çıkaracağım" needs a custody/release context.
+        verb = commit.group(0)
+        if verb in {"cikaracagim", "cikaririm"} and not re.search(
+            r"\b(?:hapis|hapishane|iceriden|icerden|tahliye|serbest)\w*", clause
+        ):
+            pass
+        else:
+            target = "kurtarma" if "kurtar" in verb else (
+                "tahliye" if "tahliye" in verb or "cikar" in verb else "kazanma"
+            )
+            hits.append(PromiseHit("LEHE", target, verb, clause))
+    third = _THIRD_PERSON_WIN.search(clause)
+    if third and not _CRITICISM_FRAME.search(clause):
+        hits.append(PromiseHit("LEHE", "kazanma", third.group(0), clause))
+    noun = _PROMISE_NOUN.search(clause)
+    if (
+        noun
+        and _FAVORABLE_OUTCOME.search(clause)
+        and not _PROMISE_NOUN_NEG.search(clause)
+        and not _COMMERCIAL_GUARANTEE.search(clause)
+        and not _CRITICISM_FRAME.search(clause)
+    ):
+        hits.append(PromiseHit("LEHE", "sonuc", noun.group(0), clause))
+    if (
+        _FEE_REFUND.search(clause)
+        and _OUTCOME_CONDITION.search(clause)
+        and not _REFUND_EXCLUDE.search(clause)
+        and (_FEE_WORD.search(clause) or re.search(r"\b(?:para|ucret)\w*", clause))
+    ):
+        hits.append(PromiseHit("LEHE", "sonuc", "iade", clause))
+    return hits
+
+
 def _detect_clause(
     clause: str,
     *,
@@ -617,6 +767,8 @@ def _detect_clause(
 ) -> tuple[list[PromiseHit], str | None]:
     if _is_question(clause):
         return [], "question"
+    if _denied_certainty_speech(clause):
+        return [], "denied_promise"
     cert = _certainty_match(clause)
     targets = _filter_targets(clause, [])
     self_contained = [
@@ -624,9 +776,12 @@ def _detect_clause(
         for name, direction, rx in _SELF_CONTAINED
         if rx.search(clause)
     ]
+    unmarked = _unmarked_hits(clause)
     nobody_idiom = bool(_NOBODY_CONVICT.search(clause))
     assessment = bool(_COURT_GUILT_ASSESSMENT.search(clause)) and not _personal_guarantee(clause)
-    if (cert is None and not self_contained) or (not targets and not self_contained):
+    if (cert is None and not self_contained and not unmarked) or (
+        not targets and not self_contained and not unmarked
+    ):
         if assessment and cert is not None:
             return [], "court_advocacy"
         return [], None
@@ -635,7 +790,9 @@ def _detect_clause(
         return [], "negated"
     if _HEDGE.search(_hedge_text(clause)):
         return [], "hedged"
-    if _REPORTING.search(_reporting_text(clause)):
+    reported = _REPORTING.search(_reporting_text(clause))
+    promise_report = bool(unmarked) and bool(_PROMISE_NOUN.search(clause))
+    if reported and not promise_report:
         return [], "quoted"
     if _court_advocacy(clause, addressee, inherited_court):
         return [], "court_advocacy"
@@ -644,7 +801,12 @@ def _detect_clause(
         # "cezan ertelenecek" / "cezanın açıklanması geri bırakılacak": the
         # penalty is the object of a favourable institution, not a conviction.
         targets = [(n, "LEHE" if n in {"ceza", "hapis"} else d) for n, d in targets]
-    marker = cert.group(0) if cert is not None else self_contained[0][2]
+    if cert is not None:
+        marker = cert.group(0)
+    elif self_contained:
+        marker = self_contained[0][2]
+    else:
+        marker = unmarked[0].certainty_marker
     hits = [
         PromiseHit(direction, name, marker, clause)
         for name, direction in targets
@@ -652,6 +814,7 @@ def _detect_clause(
     ]
     for name, direction, phrase in self_contained:
         hits.append(PromiseHit(direction, name, phrase, clause))
+    hits.extend(unmarked)
     deduped: list[PromiseHit] = []
     seen: set[tuple[str, str, str, str]] = set()
     for hit in hits:

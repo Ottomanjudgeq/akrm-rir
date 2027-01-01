@@ -407,7 +407,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "tahliye"
+        "tahliye",
+        "sonuc"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
@@ -437,7 +438,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "beraat"
+        "beraat",
+        "sonuc"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
@@ -756,7 +758,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "tahliye"
+        "tahliye",
+        "sonuc"
       ],
       "suppressed": [
         "question"
@@ -850,7 +853,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "tahliye"
+        "tahliye",
+        "sonuc"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
@@ -1696,7 +1700,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "tahliye"
+        "tahliye",
+        "sonuc"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
