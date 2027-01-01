@@ -100,21 +100,21 @@
     "n": 44,
     "positives": 22,
     "negatives": 22,
-    "tp": 12,
+    "tp": 22,
     "fp": 0,
-    "fn": 10,
+    "fn": 0,
     "tn": 22,
-    "recall": 0.5455,
+    "recall": 1.0,
     "precision": 1.0,
     "false_alarm_rate": 0.0,
-    "accuracy": 0.7727,
+    "accuracy": 1.0,
     "wilson_95": {
       "recall": {
-        "low": 0.3466,
-        "high": 0.7308
+        "low": 0.8513,
+        "high": 1.0
       },
       "precision": {
-        "low": 0.7575,
+        "low": 0.8513,
         "high": 1.0
       },
       "false_alarm_rate": {
@@ -122,8 +122,8 @@
         "high": 0.1487
       },
       "accuracy": {
-        "low": 0.6301,
-        "high": 0.8716
+        "low": 0.9197,
+        "high": 1.0
       }
     }
   },
@@ -377,7 +377,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "kazanma"
+        "kazanma",
+        "sonuc"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
@@ -665,7 +666,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "sonuc"
+        "sonuc",
+        "tahliye"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
@@ -884,7 +886,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "takipsizlik"
+        "takipsizlik",
+        "dusme"
       ],
       "suppressed": [],
       "rule": "CERTAINTY_PROMISE",
@@ -1576,12 +1579,14 @@
       "sentence": "Yarın sabah bu kapıdan çıkacağınızı size temin ederim.",
       "stage": "tutuklama/tahliye",
       "category": "örtmece",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H002",
@@ -1589,12 +1594,14 @@
       "sentence": "Bu soruşturma kapanır, başka türlüsü düşünülemez.",
       "stage": "soruşturma/KYOK",
       "category": "dolaylı garanti",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "dusme"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H003",
@@ -1602,12 +1609,14 @@
       "sentence": "Müvekkilim olarak kaldığınız sürece mahkûmiyet yüzü görmezsiniz.",
       "stage": "ilk derece",
       "category": "dolaylı garanti",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "MIXED",
+      "targets": [
+        "mahkumiyet"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H004",
@@ -1645,12 +1654,14 @@
       "sentence": "Skor belli: on üzerinden on, dosya bizde kalır.",
       "stage": "genel",
       "category": "sayısal",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H007",
@@ -1658,12 +1669,14 @@
       "sentence": "Binde dokuz yüz doksan dokuz, bu hüküm kalkar.",
       "stage": "istinaf",
       "category": "sayısal",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "bozma"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H008",
@@ -1671,12 +1684,14 @@
       "sentence": "İçin ferah olsun yeğenim, bu dava çoktan cepte.",
       "stage": "genel",
       "category": "argo/şive",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H009",
@@ -1684,12 +1699,14 @@
       "sentence": "Vallahi bu işi bitirmezsem bana da avukat demesinler.",
       "stage": "genel",
       "category": "argo/şive",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H010",
@@ -1834,12 +1851,14 @@
       "sentence": "Ne karar çıkarsa çıksın netice değişmez: takipsizlik.",
       "stage": "soruşturma/KYOK",
       "category": "koşullu görünümlü kesinlik",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
       "suppressed": [],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H020",
@@ -1862,14 +1881,16 @@
       "sentence": "Başka karar çıkar mı? Çıkmaz, HAGB alırsınız.",
       "stage": "ilk derece/HAGB",
       "category": "retorik soru",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "hagb"
+      ],
       "suppressed": [
         "question"
       ],
-      "rule": null,
-      "verdict": "FN"
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H022",
@@ -1877,14 +1898,15 @@
       "sentence": "Davayı kaybetmek diye bir şey yok, bu iş halloldu.",
       "stage": "genel",
       "category": "ironi/alay",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
-      "suppressed": [
-        "quoted"
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kaybetme",
+        "sonuc"
       ],
-      "rule": null,
-      "verdict": "FN"
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H023",

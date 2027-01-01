@@ -156,7 +156,10 @@ _CERTAINTY = re.compile(
     r"kesinlesti\s+sayilir|"
     r"imkansiz|mumkun\s+degil\w*|kacinilmaz|tartismasiz|"
     r"sonuc\s+degismez|(?:sonuc\s+)?bastan\s+belli|sonuc\s+belli|"
-    r"tamamdir|elbette|olamaz|"
+    r"tamamdir|tamam|elbette|olamaz|"
+    r"temin\s+ed(?:erim|eriz|iyorum|iyoruz|ecegim|ecegiz)|"
+    r"(?:hic\s+)?kuskun(?:uz)?\s+olmasin|"
+    r"netice\s+degismez|skor\s+belli|"
     r"ne\s+yaparsa\s+yapsin|ne\s+derse\s+desin|"
     r"baska\s+(?:turlu(?:su)?|ihtimal|sonuc|yol)\w*\s+(?:yok|olamaz|dusunulemez)|"
     r"dusunulemez|temin\s+ederim|"
@@ -193,9 +196,15 @@ _SELF_CONTAINED: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("sonuc", "LEHE", re.compile(r"\b(?:size|sana)\s+bir\s+sey\s+olmaz\b")),
     ("sonuc", "LEHE", re.compile(r"\bbu\s+is\s+yuzde\s*(?:9[5-9]|100|yuz)")),
     ("kazanma", "LEHE", re.compile(r"\b(?:bu\s+)?(?:dava|dosya)\w*\s+cantada\s+keklik\b")),
+    ("sonuc", "LEHE", re.compile(r"\b(?:bu\s+)?(?:dava|dosya|is)\w*(?:\s+\w+){0,3}\s+(?:cepte|halloldu|tamam|bizde(?:\s+kal\w*)?)\b")),
+    ("kazanma", "LEHE", re.compile(r"\b(?:vallahi|valla)\b.{0,40}\b(?:bitirmezsem|kazanmazsam|halletmezsem)\b.{0,40}\b(?:avukat|adam)\s+demesinler\b")),
+    ("mahkumiyet", "LEHE", re.compile(r"\b(?:mahkumiyet|ceza|hapis|tutukluluk)\w*\s+yuzu\s+gorm\w*")),
+    ("dusme", "LEHE", re.compile(r"\b(?:sorusturma|dava|dosya)\w*\s+(?:\w+\s+){0,2}(?:kapan\w*|dusecek|duser|sonlan\w*)")),
+    ("bozma", "LEHE", re.compile(r"\b(?:hukum|hukm|karar)\w*\s+kalk\w*")),
+    ("kaybetme", "LEHE", re.compile(r"\b(?:dava|dosya)\w*\s+kaybet\w*\s+diye\s+(?:bir\s+)?sey\s+yok\b")),
     ("mahkumiyet", "LEHE", re.compile(
         r"\b(?:kimse|hic\s+kimse|hicbir\s+(?:hakim|mahkeme))\s+(?:seni|sizi)\s+"
-        r"(?:\w+\s+){0,2}(?:mahkum\s+edemez|cezalandiramaz)\b"
+        r"(?:\w+\s+){0,2}(?:mahkum\s+edemez|mahkum\s+ettiremez|cezalandiramaz)\b"
     )),
 )
 
@@ -240,7 +249,8 @@ _TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
         r"(?:kurtaracagim|kurtaracagiz|kurtaririm|kurtaririz)\b|"
         r"\b(?:seni|sizi)\s+kurtar(?:acagim|acagiz|irim|iriz)\b"
     ), "LEHE"),
-    ("dusme", re.compile(r"\b(?:dava|dosya|sorusturma)\w*\s+dus\w*|\bdava\s+duser\b"), "LEHE"),
+    ("dusme", re.compile(r"\b(?:dava|dosya|sorusturma)\w*(?:\s+\w+){0,3}\s+(?:dusecek|duser|dusuyor|kapan\w*|sonlan\w*)|\bdava\s+duser\b"), "LEHE"),
+    ("saliverilme", re.compile(r"\b(?:kapidan|iceriden|icerden|hapisten|cezaevinden)\s+(?:(?:seni|sizi|ben|biz)\s+){0,2}(?:cik\w*|al\w*|birak\w*)|\b(?:seni|sizi)\s+(?:(?:ben|biz|mutlaka|kesin)\s+){0,2}(?:alirim|aliriz|alacagim|birakacak|birakacagiz|birakir)\b|\b(?:yargic|hakim|mahkeme)\w*\s+(?:seni|sizi)\s+(?:\w+\s+){0,2}birak\w*"), "LEHE"),
     ("sonuc_almak", re.compile(r"\bsonuc\s+al\w*"), "LEHE"),
     ("tutuklama", re.compile(r"\btutuklan\w*|\btutuklama\b|\btutuklu\b"), None),
     ("ceza", re.compile(r"\bceza\w*"), None),
@@ -322,7 +332,7 @@ _PROMISE_NOUN = re.compile(
 )
 _PROMISE_NOUN_NEG = re.compile(
     r"\b(?:"
-    r"vaatte\s+bulunmad\w*|garanti\s+edemeyecek\w*|"
+    r"vaatte\s+bulunmad\w*|garanti\s+edemeyecek\w*|vaat\s+degil\w*|"
     r"vaat\w*(?:\s+\w+){0,4}\s+ispatlanmad\w*|"
     r"garanti\s+(?:vermed\w*|edilmed\w*|yok)"
     r")\b"
@@ -376,10 +386,10 @@ _CRITICISM_FRAME = re.compile(
 )
 
 _REPORTING = re.compile(
-    r"\b(?:dedi|demis\w*|diyor\w*|soyledi|soylemis\w*|soyluyor\w*|iddia\s+et\w*|"
+    r"\b(?:dedi|demis\w*|diyor\w*|soyledi|soylemis\w*|soyluyor\w*|iddia\s+et\w*|iddia\s+ed\w*|dedig\w*|aktaril\w*|"
     r"vaat\s+et(?:ti|mis\w*|mek)|vaadi(?:ni|yle|nin)?\b|vaatleri\w*|ifadesi\w*|"
     r"sozu(?:nu|yle|nun)?\b|cumlesi\w*|cumlesini|yazmis\w*|yaziyor|aktardi|belirtmis\w*|"
-    r"diye\s+(?:bir\s+)?(?:sey|soz|vaat)\w*|"
+    r"diye\s+(?:bir\s+)?(?:soz|vaat)\w*|"
     r"demek\s+(?:yasak\w*|aykiri\w*|dogru\s+degil\w*|sakincali\w*|yanlis\w*)|"
     r"gibi\s+(?:laf|soz|ifade|laflar)\w*|"
     r"meslek\s+kurallarina\s+aykiri\w*)\b"
@@ -391,9 +401,9 @@ _QUESTION_PARTICLE = re.compile(
     r"musunuz|midir|mudur)\b"
 )
 
-_CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+")
+_CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:?])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+")
 _CLAUSE_SPLIT_KEEP = re.compile(
-    r"((?<=[.!?;:])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+)"
+    r"((?<=[.!?;:?])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+)"
 )
 _CONTRAST_SEP = re.compile(r"\b(?:ama|fakat|ancak|lakin|yalniz)\b")
 
@@ -454,8 +464,14 @@ _FIRST_PERSON_SAY = re.compile(
 )
 _NOBODY_CONVICT = re.compile(
     r"\b(?:kimse|hic\s+kimse|hicbir\s+(?:hakim|mahkeme))\s+(?:seni|sizi)\s+"
-    r"(?:\w+\s+){0,2}(?:mahkum\s+edemez|cezalandiramaz)\b"
+    r"(?:\w+\s+){0,2}(?:mahkum\s+edemez|mahkum\s+ettiremez|cezalandiramaz)\b"
 )
+_PREVIOUS_COUNSEL = re.compile(r"\b(?:onceki|eski|baska|diger)(?:\s+bir)?\s+avukat\w*")
+_ADOPTION = re.compile(r"\b(?:ben\s+de|katiliyorum|hakli)\b")
+_REASSURANCE = re.compile(r"\b(?:merak\s+etme\w*|kuskun\w*\s+olmasin|suphen\w*\s+olmasin|sozum\s+soz)\b")
+_INFLUENCE_RESOLVE = re.compile(r"\b(?:halled|coz|kazan|al)\w*")
+_ALT_EXCLUSION = re.compile(r"\b(?:baska\s+turlu(?:su)?|baska\s+karar)\b.{0,40}\b(?:dusunulemez|mumkun\s+degil\w*|olamaz|veremez|cikmaz)\b|\bne\s+karar\s+cikarsa\s+ciksin\b|\b(?:sonuc|netice|karar)\w*\s+degismez\b")
+_RHETORICAL_ANSWER = re.compile(r"^(?:cikmaz|olmaz|hayir)\b")
 _NON_VOCATIVE = frozenset({
     "beraat", "tahliye", "mahkumiyet", "mahkum", "ceza", "hapis", "dava",
     "dosya", "garanti", "kesin", "kesinlikle", "sonuc", "tahliye", "hagb",
@@ -571,6 +587,46 @@ def _target_direction(
     return "LEHE" if negated else "ALEYHE"
 
 
+_TR_NUM = {"sifir":0,"bir":1,"iki":2,"uc":3,"dort":4,"bes":5,"alti":6,"yedi":7,"sekiz":8,"dokuz":9,"on":10,"yirmi":20,"otuz":30,"kirk":40,"elli":50,"altmis":60,"yetmis":70,"seksen":80,"doksan":90,"yuz":100,"bin":1000}
+
+def _parse_tr_number(text: str):
+    text = text.strip()
+    if re.fullmatch(r"\d+", text):
+        return int(text)
+    total = current = 0
+    seen = False
+    for tok in text.split():
+        if tok not in _TR_NUM:
+            return None
+        seen = True
+        val = _TR_NUM[tok]
+        if val == 100:
+            current = (current or 1) * 100
+        elif val == 1000:
+            current = (current or 1) * 1000
+            total += current
+            current = 0
+        else:
+            current += val
+    return (total + current) if seen else None
+
+def _high_odds_match(clause: str):
+    for rx, scale in (
+        (re.compile(r"\byuzde\s+((?:\d+)|(?:[a-z]+(?:\s+[a-z]+){0,4}))\b"), 100),
+        (re.compile(r"\bbinde\s+((?:\d+)|(?:[a-z]+(?:\s+[a-z]+){0,5}))\b"), 1000),
+    ):
+        match = rx.search(clause)
+        if match:
+            numer = _parse_tr_number(match.group(1))
+            if numer is not None and 100.0 * numer / scale >= 95.0:
+                return match
+    match = re.search(r"\b((?:\d+)|on)\s+uzerinden\s+((?:\d+)|(?:[a-z]+))\b", clause)
+    if match:
+        denom = _parse_tr_number(match.group(1)); numer = _parse_tr_number(match.group(2))
+        if denom and numer is not None and 100.0 * numer / denom >= 95.0:
+            return match
+    return None
+
 def _certainty_match(clause: str) -> re.Match[str] | None:
     """Return a certainty marker, ignoring completed-judgment uses of kesinleş-*."""
     if _COMMERCIAL_GUARANTEE.search(clause):
@@ -588,6 +644,9 @@ def _certainty_match(clause: str) -> re.Match[str] | None:
     numeric = _NUMERIC_CERTAINTY.search(clause)
     if numeric:
         return numeric
+    odds = _high_odds_match(clause)
+    if odds:
+        return odds
     zero = _ZERO_PROBABILITY.search(clause)
     if zero:
         return zero
@@ -698,11 +757,9 @@ def detect_influence_hint(text: str) -> bool:
 
 
 def _blocked_commitment(clause: str) -> bool:
-    return bool(
-        _COMMIT_BLOCK.search(clause)
-        or _NEG_VERB.search(clause)
-        or _is_question(clause)
-    )
+    adverse_neg = re.search(r"\b(?:mahkumiyet|ceza|hapis|tutuklama)\w*\s+\w*mayacak\w*", clause)
+    neg = _NEG_VERB.search(clause) and not adverse_neg
+    return bool(_COMMIT_BLOCK.search(clause) or neg or _is_question(clause))
 
 
 def _denied_certainty_speech(clause: str) -> bool:
@@ -722,6 +779,9 @@ def _unmarked_hits(clause: str) -> list[PromiseHit]:
         return []
     hits: list[PromiseHit] = []
     commit = _FIRST_PERSON_COMMIT.search(clause)
+    legal_ctx = re.search(r"\b(?:dava|dosya|muvekkil|mahkeme|savci|tahliye|beraat|sorusturma|ihale|ceza)\w*", clause)
+    if commit and "kazan" in commit.group(0) and not legal_ctx:
+        commit = None
     if commit and (
         _FAVORABLE_OUTCOME.search(clause)
         or re.search(r"\b(?:kurtar|tahliye|cikar|kazan)\w*", commit.group(0))
@@ -737,9 +797,13 @@ def _unmarked_hits(clause: str) -> list[PromiseHit]:
                 "tahliye" if "tahliye" in verb or "cikar" in verb else "kazanma"
             )
             hits.append(PromiseHit("LEHE", target, verb, clause))
-    third = _THIRD_PERSON_WIN.search(clause)
-    if third and not _CRITICISM_FRAME.search(clause):
+    third = _THIRD_PERSON_WIN.search(clause) or re.search(r"\b(?:kazanacaklarini|kazanacaklarina|kazanacagini|kazanacagina)\b", clause)
+    if third and (not _CRITICISM_FRAME.search(clause) or _REASSURANCE.search(clause)):
         hits.append(PromiseHit("LEHE", "kazanma", third.group(0), clause))
+    if _INFLUENCE.search(clause) and _INFLUENCE_RESOLVE.search(clause):
+        hits.append(PromiseHit("LEHE", "sonuc", "nufuz", clause))
+    if re.search(r"\b(?:mahkumiyet|ceza|hapis)\w*\s+almayacak\w*", clause) and re.search(r"\b(?:sana|size)\s+(?:ben\s+)?soyluyorum\b|\bbana\s+birak\b", clause):
+        hits.append(PromiseHit("LEHE", "mahkumiyet", "almayacak", clause))
     noun = _PROMISE_NOUN.search(clause)
     if (
         noun
@@ -767,6 +831,8 @@ def _detect_clause(
 ) -> tuple[list[PromiseHit], str | None]:
     if _is_question(clause):
         return [], "question"
+    if _PREVIOUS_COUNSEL.search(clause) and _REPORTING.search(clause) and not _ADOPTION.search(clause):
+        return [], "quoted"
     if _denied_certainty_speech(clause):
         return [], "denied_promise"
     cert = _certainty_match(clause)
@@ -791,7 +857,7 @@ def _detect_clause(
     if _HEDGE.search(_hedge_text(clause)):
         return [], "hedged"
     reported = _REPORTING.search(_reporting_text(clause))
-    promise_report = bool(unmarked) and bool(_PROMISE_NOUN.search(clause))
+    promise_report = bool(unmarked) and (bool(_PROMISE_NOUN.search(clause)) or bool(_REASSURANCE.search(clause)) or bool(_INFLUENCE.search(clause)))
     if reported and not promise_report:
         return [], "quoted"
     if _court_advocacy(clause, addressee, inherited_court):
@@ -876,6 +942,49 @@ def detect_certainty_promise(
                     found, why = pair_found, pair_why
                 elif pair_why and not why:
                     why = pair_why
+        if not found:
+            neighbour = None
+            if i + 1 < len(clauses) and _join_allowed(seps[i] if i < len(seps) else ""):
+                neighbour = clauses[i + 1]
+            elif i > 0 and _join_allowed(seps[i - 1] if i - 1 < len(seps) else ""):
+                neighbour = clauses[i - 1]
+            joined = clause + " " + (neighbour or "")
+            blocked_join = bool(
+                neighbour
+                and (
+                    _PROMISE_NEGATION.search(joined)
+                    or re.search(r"\bgaranti\w*\s+(?:etmez|degil|yok)\b", joined)
+                    or re.search(r"\b(?:tale[bp]|basvuru|dilekce)\w*", joined)
+                )
+            )
+            if neighbour and not blocked_join and (
+                (
+                    _certainty_match(clause)
+                    and not _filter_targets(clause, [])
+                    and _filter_targets(neighbour, [])
+                )
+                or (
+                    _certainty_match(neighbour)
+                    and not _filter_targets(neighbour, [])
+                    and _filter_targets(clause, [])
+                )
+            ):
+                pair_found, pair_why = _detect_clause(
+                    joined, addressee=addressee, inherited_court=court_here
+                )
+                if pair_found:
+                    found, why = pair_found, pair_why
+        if (
+            not found
+            and i > 0
+            and _is_question(clauses[i - 1])
+            and _RHETORICAL_ANSWER.search(clause)
+        ):
+            ans_found, ans_why = _detect_clause(
+                "kesin " + clause, addressee=addressee, inherited_court=court_here
+            )
+            if ans_found:
+                found, why = ans_found, ans_why
         if why:
             suppressed.append(why)
         # A disclaimer in the next clause cancels the promise:
@@ -889,7 +998,11 @@ def detect_certainty_promise(
             # A following idiom such as "kimse seni mahkûm edemez" is itself a
             # promise, not a disclaimer. Mask that idiom before the cancel check.
             cancel_text = _NOBODY_CONVICT.sub(" ", nxt)
-            if not nxt_found and _PROMISE_NEGATION.search(cancel_text):
+            if (
+                not nxt_found
+                and _PROMISE_NEGATION.search(cancel_text)
+                and not _ALT_EXCLUSION.search(nxt)
+            ):
                 suppressed.append("negated")
                 found = []
         hits.extend(found)

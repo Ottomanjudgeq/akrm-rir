@@ -1,3 +1,27 @@
+# AKRM-RIR v0.6.4 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.6.4, kalan kaçak vaatleri ve üçüncü kişi aktarımındaki yanlış alarmı genel kurallarla ele alır. TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir." Eski held-out setleri bu sürümden sonra örneklem içidir.
+
+**English:** v0.6.4 closes remaining certainty-promise misses and one false alarm with general rules. Former held-out sets are in-sample after this revision. The new held-out set is not scored in this release.
+
+## Changes since v0.6.3
+
+- Outcome lexicon: investigation closure, judgment reversal, custody release, adverse-outcome denial, and completed-case idioms.
+- Certainty markers: first-person `temin etmek`, `netice değişmez`, odds scales, reassurance next to an outcome, oaths, and rhetorical question-answer pairs.
+- Third-party reports: a client's report of a previous lawyer's guarantee is not treated as the current lawyer's promise. Influence plus a claim to resolve the process is RED.
+- 42 fresh hard-negative regression sentences. Offline suite 327 tests, Z3 4/4, bench 62/62 with 0 FP.
+- Former held-out 44, courtroom held-out 44, and TBB held-out 10 are in-sample regression fixtures after this revision.
+
+### Limitations
+
+The detector remains pattern-based and is not legal advice. The in-sample scores are small and are not validation. The new held-out set is scored only after merge.
+
+---
+
 # AKRM-RIR v0.6.3 — 2027-01-01
 
 **Date:** 2027-01-01

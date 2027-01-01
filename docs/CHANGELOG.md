@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.4 — 2027-01-01
+
+**Türkçe:** v0.6.4, temin etmek, netice değişmez, cepte/halloldu, tahliye fiilleri, oranlar, yemin, retorik cevap ve önceki avukat aktarımını genel kurallarla ele alır. Eski held-out setleri örneklem içidir. Yeni kör set bu sürümde skorlanmamıştır.
+
+**English:** v0.6.4 adds general rules for temin etmek, outcome invariance, completed-case idioms, release verbs, odds, oaths, rhetorical answers, and unadopted reports of a previous lawyer. Former held-out sets are in-sample. The new held-out set is not scored in this release.
+
+- Miss-list regression: 18 previously missed promises are RED; the previous-lawyer false alarm is PASS.
+- 42 fresh hard negatives stay PASS. Suite: 327 tests, Z3 4/4, bench 62/62 with 0 FP.
+- Package version is 0.6.4.
+
 ## 0.6.3 — 2027-01-01
 
 **Türkçe:** v0.6.3, TBB disiplin kararlarındaki işaretçisiz vaat, aktarım, ücret iadesi ve inkâr kapsamını genel kurallarla ele alır. TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."

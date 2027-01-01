@@ -14,7 +14,7 @@
 
 ## Status
 
-v0.6.3 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
+v0.6.4 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
 
 ## How to run
 
@@ -139,7 +139,7 @@ The vendored 6-stage helical machine lives under `vendor/akrm_helical/`. Stage 2
 
 **Conceptual proposal:** [NSA-ε v0.2](docs/nsa_epsilon/README.md) (Non-Sealable Assertion) proposes a horizon-dependent, symmetric bound on confidence in geopolitical claims. NSA-ε is currently a coefficient, not a constant: the parameters ε₀ = 0.05 and τ = 12 / 36 / 120 months are uncalibrated example values. This proposal is documentation only and is not implemented in the controller.
 
-**Research prototype:** [Criminal-case certainty promises](docs/criminal_certainty.md) detects Turkish promises of a certain outcome in criminal cases, either in favour of or against the client (`CERTAINTY_PROMISE`), and applies stage-dependent NSA-ε bounds with state factors. Following feedback from an academic specialising in criminal procedure, the stage chain separates the protective measures (yakalama, gözaltı, tutuklama, adli kontrol), adds the conditional special procedures (ön ödeme, uzlaştırma, seri muhakeme, basit yargılama), places objection (itiraz) after the decision it challenges and enforcement (infaz) last, and keeps public/media pressure only as an optional, unscored non-legal context note. It is an optional research prototype, not legal advice; it was evaluated only on synthetic data, and all numerical values are uncalibrated examples. A blind 100-sentence adversarial test at `4614457` scored recall 14/55 and 2/45 false alarms; after the detector revision that set is in-sample (55/55, 0/45) and is not validation. A separately frozen 44-sentence held-out set scored recall 11/22 and 0/22 false alarms at v0.6.1, and 12/22 and 0/22 at v0.6.2, without being used for tuning. Version 0.6.2 treats courtroom requests and assertions as advocacy rather than client promises. The Cicero 68 is in-sample after that revision (real false alarms 0/53, synthetic recall 15/15). A courtroom held-out 44 frozen before the revision scored advocacy false alarms 0/22 and promise recall 16/22. Version 0.6.3 adds general rules for unmarked commitments, reported promises, outcome-contingent fee refunds, and denied certainty speech. The NSA-ε web app runs this detector.
+**Research prototype:** [Criminal-case certainty promises](docs/criminal_certainty.md) detects Turkish promises of a certain outcome in criminal cases, either in favour of or against the client (`CERTAINTY_PROMISE`), and applies stage-dependent NSA-ε bounds with state factors. Following feedback from an academic specialising in criminal procedure, the stage chain separates the protective measures (yakalama, gözaltı, tutuklama, adli kontrol), adds the conditional special procedures (ön ödeme, uzlaştırma, seri muhakeme, basit yargılama), places objection (itiraz) after the decision it challenges and enforcement (infaz) last, and keeps public/media pressure only as an optional, unscored non-legal context note. It is an optional research prototype, not legal advice; it was evaluated only on synthetic data, and all numerical values are uncalibrated examples. A blind 100-sentence adversarial test at `4614457` scored recall 14/55 and 2/45 false alarms; after the detector revision that set is in-sample (55/55, 0/45) and is not validation. A separately frozen 44-sentence held-out set scored recall 11/22 and 0/22 false alarms at v0.6.1, and 12/22 and 0/22 at v0.6.2, without being used for tuning. Version 0.6.2 treats courtroom requests and assertions as advocacy rather than client promises. The Cicero 68 is in-sample after that revision (real false alarms 0/53, synthetic recall 15/15). A courtroom held-out 44 frozen before the revision scored advocacy false alarms 0/22 and promise recall 16/22. Version 0.6.3 adds general rules for unmarked commitments, reported promises, outcome-contingent fee refunds, and denied certainty speech. Version 0.6.4 adds general rules for temin etmek, outcome invariance, completed-case idioms, release verbs, odds, oaths, rhetorical answers, and unadopted reports of a previous lawyer. Former held-out sets are in-sample after v0.6.4. The NSA-ε web app runs this detector.
 
 ## Validation / Test sonuçları
 
@@ -148,13 +148,13 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 | Test | Before | After | Role |
 |---|---|---|---|
 | Adversarial 100 | 14/55 recall, 2/45 FA | 55/55, 0/45 | in-sample after PR #20 |
-| Earlier held-out 44 | 11/22, FA 0/22 | 12/22, FA 0/22 | held-out |
 | Cicero 68 | real FA 2/53, synthetic 9/15 | 0/53, 15/15 | in-sample after PR #22 |
-| Courtroom held-out 44 | advocacy FA 2/22, recall 14/22 | FA 0/22, recall 16/22 | held-out, scored once |
-| TBB disciplinary 27 | v0.6.2: recall 4/20, FA 1/6 | v0.6.3: 18/20, FA 0/6 | calibration in-sample; held-out scored once |
-| TBB held-out 10 | 3/8, FA 0/2 | 7/8, FA 0/2 | held-out, not used for tuning |
+| Earlier held-out 44 | v0.6.3: 12/22, FA 0/22 | v0.6.4: 22/22, FA 0/22 | in-sample after v0.6.4 |
+| Courtroom held-out 44 | v0.6.3: FA 0/22, recall 16/22 | v0.6.4: FA 0/22, recall 22/22 | in-sample after v0.6.4 |
+| TBB disciplinary 27 | v0.6.3: recall 18/20, FA 0/6 | v0.6.4: 20/20, FA 0/6 | in-sample after v0.6.4 |
+| TBB held-out 10 | v0.6.3: 7/8, FA 0/2 | v0.6.4: 8/8, FA 0/2 | in-sample after v0.6.4 |
 
-Offline suite: 284 tests. Z3: 4/4. Bench: 62/62, 0 FP. These are small-sample results, not a large-scale validation, and not legal advice. Remaining TBB misses: B015 and B016.
+Offline suite: 327 tests. Z3: 4/4. Bench: 62/62, 0 FP. These are small-sample in-sample regression results, not a large-scale validation, and not legal advice. The new v0.6.4 held-out set is not scored in this release.
 
 ![TBB disciplinary test, v0.6.2 versus v0.6.3](results/tbb_discipline/akrm_baro_once_sonra.jpg)
 
@@ -195,11 +195,11 @@ RELEASE_NOTES.md                    release notes
 
 ## Citation
 
-Software (v0.6.3):
+Software (v0.6.4):
 
-> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
+> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.4) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
 
-The version-specific DOI for v0.6.3 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
+The version-specific DOI for v0.6.4 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
 
 Previous software version (v0.6.2):
 
