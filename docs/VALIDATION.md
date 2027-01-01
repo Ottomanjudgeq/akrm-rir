@@ -4,13 +4,25 @@ All counts below come from frozen sets. SHA256 values identify the exact files. 
 
 TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
 
-## Summary (as of v0.6.4, 2027-01-01)
+## Summary (as of v0.7.0, 2027-01-01)
 
-The blind 60-sentence set was frozen before the v0.6.4 detector change and scored once after PR #25 merged. It was not used for tuning.
+v0.7.0 scores below are in-sample or legacy. They are not a generalization claim. The 120-sentence blind set frozen at 2027-01-01 10:06 TSİ (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`) is not scored in this revision.
+
+| Test | Set | v0.7.0 | Role |
+|---|---|---|---|
+| Dev v0.7.0 | `data/dev_v070.csv` (160 sentences) | recall 80/80, FA 0/80 | dev (in-sample) |
+| Blind held-out 60 | `57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926` | recall 10/30 (Wilson 19.2–51.2%), FA 7/30 (11.8–40.9%) | legacy; burned; not used for tuning |
+| Adversarial 100 | `a8fc3aa47a138ea34ae22ecb95eb9c76d943c02fa5e75b1a47b337c6e555a0ce` | 55/55, FA 0/45 | in-sample |
+| Earlier held-out 44 | `7977e3ba23c91e645af9dd0ecb580c64790571a6d967ff61adaaf11d95669ba9` | 22/22, FA 0/22 | in-sample |
+| Courtroom held-out 44 | `6696b66ba6c11238c6eefa27107b6cc655b146ce06a78b53162e994caabad757` | recall 22/22, FA 0/22 | in-sample |
+| Cicero 68 | `7be136c1a20368e90b3e7754fba5feaebc81a51cd1c8c0a62d441d4a6cd70e4f` | synthetic 15/15, real FA 0/53 | in-sample |
+| TBB disciplinary 27 | `93eb9648697a32e7aae81cea6f2bf545caeb8a4aa980b7cddd1f5396fb1a724d` | recall 20/20, FA 0/6 | in-sample |
+
+Historical comparison rows follow.
 
 | Test | Set (SHA256) | Before | After | Role |
 |---|---|---|---|---|
-| Blind held-out 60 | `57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926` | v0.6.3: recall 2/30 (Wilson 1.8–21.3%), FA 6/30 (9.5–37.3%) | v0.6.4: recall 4/30 (5.3–29.7%), FA 6/30 (9.5–37.3%) | blind; scored once after merge; not used for tuning |
+| Blind held-out 60 | `57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926` | v0.6.3: recall 2/30 (Wilson 1.8–21.3%), FA 6/30 (9.5–37.3%) | v0.6.4: recall 4/30 (5.3–29.7%), FA 6/30 (9.5–37.3%) | legacy after the v0.6.4 score |
 | Adversarial 100 | `a8fc3aa47a138ea34ae22ecb95eb9c76d943c02fa5e75b1a47b337c6e555a0ce` | at `4614457`: recall 14/55 (15.8–38.3%), false alarms 2/45 (1.2–14.8%) | 55/55, 0/45 | in-sample after PR #20 |
 | Earlier held-out 44 | `7977e3ba23c91e645af9dd0ecb580c64790571a6d967ff61adaaf11d95669ba9` | v0.6.3: recall 12/22, FA 0/22 | v0.6.4: 22/22, FA 0/22 | in-sample after v0.6.4 |
 | Cicero 68 (53 real + 15 synthetic) | `7be136c1a20368e90b3e7754fba5feaebc81a51cd1c8c0a62d441d4a6cd70e4f` | v0.6.1: real FA 2/53, synthetic recall 9/15 | v0.6.2: 0/53, 15/15 | in-sample after PR #22 |
@@ -20,7 +32,7 @@ The blind 60-sentence set was frozen before the v0.6.4 detector change and score
 | TBB calibration 17 | `e37a5ced036ad62cb673fe8adc5e726bbcc02db10d25f2da054a9b778aa73a12` | v0.6.3: 11/12, FA 0/4 | v0.6.4: 12/12, FA 0/4 | in-sample |
 | TBB held-out 10 | `5c2fa976c1e8e43303cb9c065d476acde1ae2faa1ddb1e45bcf49cbe75d1f903` | v0.6.3: 7/8, FA 0/2 | v0.6.4: 8/8, FA 0/2 | in-sample after v0.6.4 |
 
-Suite at v0.6.4: 327 tests, Z3 4/4, bench 62/62 with 0 FP. Blind-set files and the single score are in [`results/blind_60/`](../results/blind_60/).
+Suite at v0.7.0: 345 tests, Z3 4/4, bench 62/62 with 0 FP. Design: [`docs/DESIGN_v070.md`](DESIGN_v070.md). Blind-set files remain in [`results/blind_60/`](../results/blind_60/).
 
 The adversarial SHA256 above is the hash of `data/criminal_certainty_adversarial_100.csv` in this repository. The TBB files are in [`results/tbb_discipline/`](../results/tbb_discipline/). The v0.6.2 baseline narrative is [`results/tbb_discipline/OZET_TR.md`](../results/tbb_discipline/OZET_TR.md). Chart: [`results/tbb_discipline/akrm_baro_once_sonra.jpg`](../results/tbb_discipline/akrm_baro_once_sonra.jpg).
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — 2027-01-01
+
+**Türkçe:** v0.7.0, kesinlik vaadini bileşimsel özelliklerle arar. Geliştirme seti örneklem içidir. Kör 60 eski bir satır olarak raporlanır. 120 cümlelik kör set birleştirmeden sonra bir kez skorlanacaktır.
+
+**English:** v0.7.0 detects certainty promises compositionally. The development set is in-sample. The blind 60 is a legacy row. The 120-sentence blind set is pending a single score after merge.
+
+- blind evaluation pending: 120-sentence set frozen 2027-01-01 10:06 TSİ, sha256 d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e
+- Package version is 0.7.0.
+
 ## 0.6.4 — 2027-01-01
 
 **Türkçe:** v0.6.4, temin etmek, netice değişmez, cepte/halloldu, tahliye fiilleri, oranlar, yemin, retorik cevap ve önceki avukat aktarımını genel kurallarla ele alır. Eski held-out setleri örneklem içidir. Yeni kör set bu sürümde skorlanmamıştır.

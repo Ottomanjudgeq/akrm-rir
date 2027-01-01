@@ -1,3 +1,29 @@
+# AKRM-RIR v0.7.0 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.7.0, sonuç vaadini tek tek kalıp yerine dört özellik ailesinin birlikte bulunmasıyla arar: konuşmacı taahhüdü, hukuki sonuç, kesinlik ve engelleyici yokluğu. TBB Meslek Kuralları m.34 geçerlidir.
+
+**English:** v0.7.0 replaces phrase patches with a compositional detector: speaker commitment, legal outcome, certainty, and no blocker.
+
+blind evaluation pending: 120-sentence set frozen 2027-01-01 10:06 TSİ, sha256 d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e
+
+## Changes since v0.6.4
+
+- Compositional detector in `src/akrm_rir/outcome_certainty.py`, with an explanation of the features that fired.
+- v0.6.4 rules remain a secondary signal and are ignored when a compositional blocker is present.
+- New in-sample development set: `data/dev_v070.csv`, 160 sentences, recall 80/80, false alarms 0/80.
+- Legacy blind 60, not used for tuning: recall 10/30, false alarms 7/30. This is not a generalization result.
+- Existing in-sample sets stay at full recall and 0 false alarms on the scored controls reported in `docs/VALIDATION.md`. Bench 62/62, 0 FP. Z3 4/4.
+
+### Limitations
+
+The development score is in-sample. The legacy blind 60 still misses promises and still raises false alarms. The pending 120-sentence score is the generalization check. The detector is not legal advice.
+
+---
+
 # AKRM-RIR v0.6.4 — 2027-01-01
 
 **Date:** 2027-01-01

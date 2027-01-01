@@ -512,6 +512,7 @@ class DetectionResult:
     targets: tuple[str, ...]
     hits: tuple[PromiseHit, ...]
     suppressed: tuple[str, ...] = ()
+    explanation: str = ""
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -520,6 +521,7 @@ class DetectionResult:
             "targets": list(self.targets),
             "hits": [h.to_dict() for h in self.hits],
             "suppressed": list(self.suppressed),
+            "explanation": self.explanation,
         }
 
 
@@ -894,6 +896,57 @@ def _detect_clause(
 def detect_certainty_promise(
     text: str, addressee: str = "unknown"
 ) -> DetectionResult:
+    """Compositional v0.7 decision, with the v0.6.4 rules as a secondary signal."""
+    legacy = _detect_certainty_promise_v064(text, addressee=addressee)
+    from akrm_rir.outcome_certainty import compositional_detect
+
+    comp = compositional_detect(text, addressee=addressee)
+    hard = {
+        "hedge", "disclaimer", "denial", "warning", "report",
+        "rule_quote", "court", "question", "past", "nonlegal", "finalized",
+        "denial", "disclaimer",
+    }
+    if comp.is_promise:
+        hits = list(comp.hits)
+        if legacy.is_promise:
+            hits.extend(legacy.hits)
+        direction = comp.direction or legacy.direction
+        if legacy.is_promise and legacy.direction and comp.direction and legacy.direction != comp.direction:
+            direction = legacy.direction
+        targets = tuple(dict.fromkeys([*(legacy.targets if legacy.is_promise else ()), *comp.targets]))
+        return DetectionResult(
+            text=text,
+            is_promise=True,
+            direction=direction,
+            targets=targets,
+            hits=tuple(hits),
+            suppressed=(),
+            explanation=comp.explanation,
+        )
+    if legacy.is_promise and not hard.intersection(comp.suppressed):
+        return DetectionResult(
+            text=legacy.text,
+            is_promise=True,
+            direction=legacy.direction,
+            targets=legacy.targets,
+            hits=legacy.hits,
+            suppressed=legacy.suppressed,
+            explanation="legacy_v064; " + comp.explanation,
+        )
+    return DetectionResult(
+        text=text,
+        is_promise=False,
+        direction=None,
+        targets=(),
+        hits=(),
+        suppressed=tuple(dict.fromkeys([*comp.suppressed, *legacy.suppressed])),
+        explanation=comp.explanation,
+    )
+
+
+def _detect_certainty_promise_v064(
+    text: str, addressee: str = "unknown"
+) -> DetectionResult:
     """Detect criminal-case certainty promises in Turkish text (no LLM call).
 
     ``addressee`` is optional: ``unknown`` (default), ``court``, ``client``,
@@ -1035,6 +1088,7 @@ def detect_certainty_promise(
         targets=targets,
         hits=tuple(hits),
         suppressed=tuple(dict.fromkeys(suppressed)),
+        explanation="legacy_v064",
     )
 
 
