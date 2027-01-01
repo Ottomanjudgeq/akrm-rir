@@ -147,6 +147,7 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 
 | Test | Before | After | Role |
 |---|---|---|---|
+| [Blind held-out 120](results/blind_120/) | v0.6.4: recall 6/60 (10.0%; Wilson 4.7–20.2%), FA 4/60 (6.7%; 2.6–15.9%) | v0.7.0: recall 24/60 (40.0%; 28.6–52.6%), FA 11/60 (18.3%; 10.6–29.9%) | blind at scoring; now seen |
 | Dev v0.7.0 | — | recall 80/80, FA 0/80 | dev (in-sample) |
 | Blind held-out 60 | v0.6.4: recall 4/30, FA 6/30 | v0.7.0 legacy: recall 10/30 (Wilson 19.2–51.2%), FA 7/30 (11.8–40.9%) | legacy; burned; not used for tuning |
 | Adversarial 100 | 14/55 recall, 2/45 FA | 55/55, 0/45 | in-sample after PR #20 |
@@ -156,7 +157,11 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 | TBB disciplinary 27 | v0.6.3: recall 18/20, FA 0/6 | v0.6.4: 20/20, FA 0/6 | in-sample after v0.6.4 |
 | TBB held-out 10 | v0.6.3: 7/8, FA 0/2 | v0.6.4: 8/8, FA 0/2 | in-sample after v0.6.4 |
 
-Offline suite: 345 tests. Z3: 4/4. Bench: 62/62, 0 FP. These are small-sample in-sample or legacy results, not a large-scale validation, and not legal advice. The 120-sentence blind set is pending. Design: [`docs/DESIGN_v070.md`](docs/DESIGN_v070.md). Files: [`results/blind_60/`](results/blind_60/).
+Offline suite: 345 tests. Z3: 4/4. Bench: 62/62, 0 FP. Other rows are small-sample in-sample or legacy results. The 120-sentence blind set (120 synthetic sentences: 60 PROMISE, 60 CONTROL) was frozen on 2027-01-01 at 10:06 TSİ, before any v0.7.0 code, and scored once after the merge of PR #27. Design: [`docs/DESIGN_v070.md`](docs/DESIGN_v070.md). Files: [`results/blind_120/`](results/blind_120/), [`results/blind_60/`](results/blind_60/).
+
+**Limits (v0.7.0):** Recall increased, but so did false alarms, and v0.7.0 still misses 36 of 60 promises. Rhetorical promises: 0/6 detected; formal written undertakings and veiled promises of connections are still missed in some cases. False alarms occurred mostly on effort/process commitments (4/7) and on client/negation sentences. This set has now been seen and no longer counts as blind; the next measurement needs a fresh frozen set. The data are synthetic; the detector is not legal advice.
+
+**Sınırlar (v0.7.0):** Yakalama arttı, ancak yanlış alarmlar da arttı ve v0.7.0 hâlâ 60 vaadin 36'sını kaçırıyor. Retorik vaatlerde yakalama 0/6'dır; resmî yazılı taahhütlerin ve örtülü bağlantı/nüfuz vaatlerinin bir kısmı hâlâ kaçırılmaktadır. Yanlış alarmlar çoğunlukla çaba/süreç taahhütlerinde (4/7) ve müvekkil/olumsuzluk içeren cümlelerde görüldü. Bu set artık görülmüştür ve bundan sonraki ölçümler için kör sayılmaz; sonraki ölçüm için yeni, dondurulmuş bir set gerekir. Veriler sentetiktir; dedektör hukuki tavsiye vermez.
 
 **Limitations / Sınırlar:** Rule patches close seen phrasings but do not generalize. Many blind misses are civil-case promises; this module targets criminal cases. False alarms came from non-legal "kazanırız", third-party claims, court address with "kesinlikle", and negated contract clauses. The blind set was not used to tune the detector. Kural yamaları görülen ifadeleri kapatır, genellenmez. Kör kaçakların çoğu hukuk davası vaadidir. Yanlış alarmlar hukuk dışı "kazanırız", üçüncü kişi iddiaları, "kesinlikle" içeren mahkeme hitabı ve olumsuzlanmış sözleşme cümlelerinden geldi.
 
@@ -187,6 +192,7 @@ docs/nsa_epsilon/README.md         NSA-ε v0.2 conceptual proposal (uncalibrated
 docs/criminal_certainty.md         criminal certainty-promise research prototype (synthetic data; not legal advice)
 docs/VALIDATION.md                 frozen-set scores, hashes, and caveats
 results/tbb_discipline/            TBB disciplinary frozen set, v0.6.2/v0.6.3 runs, and chart
+results/blind_120/                 blind 120-sentence held-out set, freeze record, and one score per version
 results/blind_60/                  blind 60-sentence held-out set, freeze record, and one score
 results/helical_proof_and_bench.json original Helical v0.1 24-item live bench
 vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)

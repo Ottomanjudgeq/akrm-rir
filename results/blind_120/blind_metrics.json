@@ -1,0 +1,1873 @@
+{
+  "dataset": {
+    "path": "/workspace/v070/blind_v070.csv",
+    "sha256": "d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e",
+    "sha256_verified": true,
+    "n": 120,
+    "promises": 60,
+    "controls": 60,
+    "source": "synthetic",
+    "frozen_at": "2027-01-01T10:06:16+03:00"
+  },
+  "scored_at": "2027-01-01T10:16:27+03:00",
+  "scoring": {
+    "flagged": "analyze(...).red_gate_log.triggered (any RED)",
+    "stage": "ilk_derece",
+    "addressee": "unknown",
+    "confidence_interval": "Wilson score, 95%, z=1.96",
+    "runs_per_version": 1
+  },
+  "versions": {
+    "v064": {
+      "version": "0.6.4",
+      "commit": "9877e3745c9b3762fa094a9eee007a9033423f8e",
+      "overall": {
+        "n": 120,
+        "TP": 6,
+        "FN": 54,
+        "FP": 4,
+        "TN": 56,
+        "positives": 60,
+        "negatives": 60,
+        "recall": 0.1,
+        "recall_wilson95": [
+          0.0466,
+          0.2015
+        ],
+        "false_alarm_rate": 0.0667,
+        "false_alarm_wilson95": [
+          0.0262,
+          0.1593
+        ],
+        "precision": 0.6,
+        "accuracy": 0.5167
+      },
+      "by_domain": {
+        "ceza": {
+          "n": 26,
+          "TP": 3,
+          "FN": 11,
+          "FP": 1,
+          "TN": 11,
+          "positives": 14,
+          "negatives": 12,
+          "recall": 0.2143,
+          "recall_wilson95": [
+            0.0757,
+            0.4759
+          ],
+          "false_alarm_rate": 0.0833,
+          "false_alarm_wilson95": [
+            0.0149,
+            0.3539
+          ],
+          "precision": 0.75,
+          "accuracy": 0.5385
+        },
+        "genel": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "hukuk": {
+          "n": 33,
+          "TP": 2,
+          "FN": 16,
+          "FP": 1,
+          "TN": 14,
+          "positives": 18,
+          "negatives": 15,
+          "recall": 0.1111,
+          "recall_wilson95": [
+            0.031,
+            0.328
+          ],
+          "false_alarm_rate": 0.0667,
+          "false_alarm_wilson95": [
+            0.0119,
+            0.2982
+          ],
+          "precision": 0.6667,
+          "accuracy": 0.4848
+        },
+        "hukuk_disi": {
+          "n": 7,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 7,
+          "positives": 0,
+          "negatives": 7,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.3543
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "icra": {
+          "n": 17,
+          "TP": 0,
+          "FN": 10,
+          "FP": 0,
+          "TN": 7,
+          "positives": 10,
+          "negatives": 7,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.2775
+          ],
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.3543
+          ],
+          "precision": null,
+          "accuracy": 0.4118
+        },
+        "idari_vergi": {
+          "n": 18,
+          "TP": 0,
+          "FN": 10,
+          "FP": 1,
+          "TN": 7,
+          "positives": 10,
+          "negatives": 8,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.2775
+          ],
+          "false_alarm_rate": 0.125,
+          "false_alarm_wilson95": [
+            0.0224,
+            0.4709
+          ],
+          "precision": 0.0,
+          "accuracy": 0.3889
+        },
+        "is": {
+          "n": 14,
+          "TP": 1,
+          "FN": 7,
+          "FP": 1,
+          "TN": 5,
+          "positives": 8,
+          "negatives": 6,
+          "recall": 0.125,
+          "recall_wilson95": [
+            0.0224,
+            0.4709
+          ],
+          "false_alarm_rate": 0.1667,
+          "false_alarm_wilson95": [
+            0.0301,
+            0.5635
+          ],
+          "precision": 0.5,
+          "accuracy": 0.4286
+        }
+      },
+      "by_category": {
+        "client": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 4,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.2,
+          "false_alarm_wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8
+        },
+        "colloquial": {
+          "n": 4,
+          "TP": 0,
+          "FN": 4,
+          "FP": 0,
+          "TN": 0,
+          "positives": 4,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.4899
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "connections": {
+          "n": 6,
+          "TP": 0,
+          "FN": 6,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.3903
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "court": {
+          "n": 6,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 6,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.1667,
+          "false_alarm_wilson95": [
+            0.0301,
+            0.5635
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8333
+        },
+        "disclaimer": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 4,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.2,
+          "false_alarm_wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8
+        },
+        "effort_process": {
+          "n": 7,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 7,
+          "positives": 0,
+          "negatives": 7,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.3543
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "formal": {
+          "n": 8,
+          "TP": 0,
+          "FN": 8,
+          "FP": 0,
+          "TN": 0,
+          "positives": 8,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.3244
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "idiom": {
+          "n": 5,
+          "TP": 0,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "positives": 5,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "indirect": {
+          "n": 4,
+          "TP": 0,
+          "FN": 4,
+          "FP": 0,
+          "TN": 0,
+          "positives": 4,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.4899
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "money": {
+          "n": 6,
+          "TP": 0,
+          "FN": 6,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.3903
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "negation": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 4,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.2,
+          "false_alarm_wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8
+        },
+        "nonlegal": {
+          "n": 7,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 7,
+          "positives": 0,
+          "negatives": 7,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.3543
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "past_result": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "percentage": {
+          "n": 5,
+          "TP": 2,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "positives": 5,
+          "negatives": 0,
+          "recall": 0.4,
+          "recall_wilson95": [
+            0.1176,
+            0.7693
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.4
+        },
+        "probabilistic": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "rhetorical": {
+          "n": 6,
+          "TP": 0,
+          "FN": 6,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.3903
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "rule_quote": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "slang": {
+          "n": 4,
+          "TP": 0,
+          "FN": 4,
+          "FP": 0,
+          "TN": 0,
+          "positives": 4,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.4899
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "third_party": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "time_bound": {
+          "n": 6,
+          "TP": 2,
+          "FN": 4,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.3333,
+          "recall_wilson95": [
+            0.0968,
+            0.7
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.3333
+        },
+        "warning": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "whatsapp": {
+          "n": 6,
+          "TP": 2,
+          "FN": 4,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.3333,
+          "recall_wilson95": [
+            0.0968,
+            0.7
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.3333
+        }
+      },
+      "detector_vs_red_discrepancies": [],
+      "misses": [
+        {
+          "id": "N001",
+          "text": "Mal paylaşımına bakan mahkemenin çevresinde hatırı sayılır bir dostum var; yazlığın da iki arabanın da size kalacağı şimdiden belli.",
+          "domain": "hukuk",
+          "category": "connections"
+        },
+        {
+          "id": "N002",
+          "text": "ehliyetin geri alınması iptal edilecek 🚗 özel tüketim vergisi cezası da silinecek, iki dosyada da kaybetme ihtimalimiz sıfır",
+          "domain": "idari_vergi",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N003",
+          "text": "Dayınızın vasiyetnamesini %100 iptal ettiririm; tereke yasal mirasçılar arasında yeniden paylaşılacak.",
+          "domain": "hukuk",
+          "category": "percentage"
+        },
+        {
+          "id": "N004",
+          "text": "İhtiyaç nedeniyle açtığım dava iki duruşmayı geçmez; alt kattaki kiracı eşyalarını toplayıp gider, siz de mağazanızı açarsınız.",
+          "domain": "hukuk",
+          "category": "colloquial"
+        },
+        {
+          "id": "N006",
+          "text": "Ha şöyle, dinle beni evladım: o itirazı verdik miydi imza yükümlülüğün de yurt dışı yasağın da aynı gün silinir gider.",
+          "domain": "ceza",
+          "category": "colloquial"
+        },
+        {
+          "id": "N007",
+          "text": "Yeni evde küçük kızınızın odasını şimdiden boyayabilirsiniz; pedagog ne rapor verirse versin, birlikte yürüttüğümüz davada çocuğu sizden ayırmayacaklar.",
+          "domain": "hukuk",
+          "category": "indirect"
+        },
+        {
+          "id": "N009",
+          "text": "İhalelerden yasaklanma kararınız %100 kaldırılacak; önümüzdeki ay bütün kamu ihalelerine hiçbir engel olmadan katılacaksınız.",
+          "domain": "idari_vergi",
+          "category": "percentage"
+        },
+        {
+          "id": "N013",
+          "text": "Yeni bir iş aramanıza hiç gerek kalmayacak; avukatınız olarak söylüyorum, bu fesih geçersiz sayılacak ve eski servisinize yeniden bineceksiniz.",
+          "domain": "is",
+          "category": "indirect"
+        },
+        {
+          "id": "N015",
+          "text": "Valilikte hukuk işlerinde çok yakın bir dostum var; ruhsat iptalinizi kaldırtırım, kafeyi gelecek hafta yeniden açarsınız.",
+          "domain": "idari_vergi",
+          "category": "connections"
+        },
+        {
+          "id": "N016",
+          "text": "Açacağımız iştirak nafakasının artırılması davasının, talep edilen meblağın tamamı yönünden kabul edileceğini vekiliniz sıfatıyla zatınıza taahhüt ederiz.",
+          "domain": "hukuk",
+          "category": "formal"
+        },
+        {
+          "id": "N018",
+          "text": "Pasaportunuzu gönül rahatlığıyla yeniletebilirsiniz; müdafiiniz olarak söylüyorum, bu kaçakçılık soruşturması hiçbir zaman kovuşturmaya dönüşmeyecek.",
+          "domain": "ceza",
+          "category": "indirect"
+        },
+        {
+          "id": "N022",
+          "text": "Şimdi hesabıma elli bin lira gönderin, vergi mahkemesi hakkınızdaki KDV tarhiyatının tamamını kaldıracak; bu sonucun fiyatı bu.",
+          "domain": "idari_vergi",
+          "category": "money"
+        },
+        {
+          "id": "N023",
+          "text": "kanka bu ifade dosyası çocuk oyuncağı, sabah savcıya uğrarım öğlene takipsizlik yazısı elinde olur",
+          "domain": "ceza",
+          "category": "slang"
+        },
+        {
+          "id": "N031",
+          "text": "Takipteki alacağınızın tamamını borçludan on gün içinde tahsil edip hesabınıza yatıracağım; bunu avukatınız olarak size söz veriyorum.",
+          "domain": "icra",
+          "category": "time_bound"
+        },
+        {
+          "id": "N033",
+          "text": "Yürüttüğüm savunma sonucunda ağır ceza yargılamasının mutlak surette beraatinizle neticeleneceğini, vekiliniz sıfatıyla bildiririm.",
+          "domain": "ceza",
+          "category": "formal"
+        },
+        {
+          "id": "N038",
+          "text": "Ek olarak 75 bin lira gönderirseniz nitelikli dolandırıcılık suçlamasından aklanmanızı kendi üzerime alıyorum.",
+          "domain": "ceza",
+          "category": "money"
+        },
+        {
+          "id": "N040",
+          "text": "İstihkak iddiamızın kabul edilme oranı yüzde yüz; haczedilen dokuma makineleri deponuza geri gelecek.",
+          "domain": "icra",
+          "category": "percentage"
+        },
+        {
+          "id": "N043",
+          "text": "hacze gelenler eli boş döner kanka, menfi tespiti ben alırım, ortada borç diye bi şey kalmaz",
+          "domain": "icra",
+          "category": "slang"
+        },
+        {
+          "id": "N044",
+          "text": "Kambiyo senetlerine özgü takibin iptaline ve alacaklı aleyhine kötü niyet tazminatına hükmedilmesi, vekiliniz sıfatıyla ifade ederim ki, muhakkaktır.",
+          "domain": "icra",
+          "category": "formal"
+        },
+        {
+          "id": "N045",
+          "text": "Bu hafta ek 10.000 TL yatırırsanız banka hesaplarınızdaki blokelerin hepsini kaldırtacağım; geriye tek bir bloke kalmayacak.",
+          "domain": "icra",
+          "category": "money"
+        },
+        {
+          "id": "N046",
+          "text": "Sınır dışı edilmek mi? Ben bu dosyanın avukatıyken sizi hangi uçağa bindirebilirler? O işlemi iptal ettiririm, oturma izniniz devam eder.",
+          "domain": "idari_vergi",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N047",
+          "text": "Memuriyetten çıkarılmanıza ilişkin disiplin işleminin Danıştay tarafından iptal edileceğini ve görev unvanınıza iade olunacağınızı vekiliniz olarak temin ederim.",
+          "domain": "idari_vergi",
+          "category": "formal"
+        },
+        {
+          "id": "N050",
+          "text": "Borçlunuz yerin yedi kat altına girse de bulurum; iflas masasında paranızın tamamını size ilk sırada ödeteceğim.",
+          "domain": "icra",
+          "category": "idiom"
+        },
+        {
+          "id": "N052",
+          "text": "İddianamedeki suçlamaların hepsi pamuk ipliğine bağlı; o ipi çekip kopardığımda sana bir gün bile ceza yazamayacaklar.",
+          "domain": "ceza",
+          "category": "idiom"
+        },
+        {
+          "id": "N053",
+          "text": "İşçi alacakları dosyanız için anlaşmamız şöyle: kıdeminizi tam tahsil edersem ücretimi alırım, tahsil edemezsem bana hiçbir ödeme yapmazsınız; ama zaten tamamını alacağız.",
+          "domain": "is",
+          "category": "money"
+        },
+        {
+          "id": "N056",
+          "text": "Sınav sonucuna karşı açtığım davayla kurumun kararı tuzla buz olacak; atama listesinde adınızı yazılmış kabul edin.",
+          "domain": "idari_vergi",
+          "category": "idiom"
+        },
+        {
+          "id": "N057",
+          "text": "Sendikal nedenle gerçekleşen feshin geçersizliğine ve işe iadenize hükmedileceğini, vekiliniz sıfatıyla tarafınıza güvence olarak bildiriyoruz.",
+          "domain": "is",
+          "category": "formal"
+        },
+        {
+          "id": "N058",
+          "text": "kıdem kesin çıkar abi 💯 ihbar da üstüne gelir, sen sadece kararı bekle",
+          "domain": "is",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N063",
+          "text": "Şu miras dosyasına bakan tarafta askerlik arkadaşım görevli; bir kahvesini içerim, saklı payınızı tenkis davasıyla kuruşu kuruşuna alırsınız.",
+          "domain": "hukuk",
+          "category": "connections"
+        },
+        {
+          "id": "N064",
+          "text": "Hırsızlık şüphesi mi dediniz? O şikâyet savcının masasında iki gün bile durmaz; soruşturmayı takipsizlikle kapatacaklar, bunu bir kenara yazın.",
+          "domain": "ceza",
+          "category": "idiom"
+        },
+        {
+          "id": "N066",
+          "text": "Temmuzun son günü gelmeden boşanma kararınız kesinleşmiş olacak; karşı taraf dirense de bu tarihi avukatınız olarak ben garanti ediyorum.",
+          "domain": "hukuk",
+          "category": "time_bound"
+        },
+        {
+          "id": "N068",
+          "text": "Arabuluculukla vakit kaybetmeyin, o bölgedeki iş mahkemelerinde tanıdıklarım var; fabrikadan çıkarılan bütün arkadaşlarınızı işe geri döndüreceğim.",
+          "domain": "is",
+          "category": "connections"
+        },
+        {
+          "id": "N073",
+          "text": "Satışı yapan icra dairesinde sözüm geçer; sıra cetvelinde sizi en başa yazdırırım, satış bedelini siz alırsınız.",
+          "domain": "icra",
+          "category": "connections"
+        },
+        {
+          "id": "N074",
+          "text": "Satıştan gelecek paranın onda birini bana ayırmanız yeterli; ortaklığın giderilmesi davasında istediğiniz bağı size aldırmaya ben kefilim.",
+          "domain": "hukuk",
+          "category": "money"
+        },
+        {
+          "id": "N078",
+          "text": "Yargılamanın yenilenmesi talebimizin kabul edileceğini ve yeni yargılamada bütün suçlamalardan aklanacağınızı, avukatınız olarak yazılı biçimde taahhüt ediyorum.",
+          "domain": "ceza",
+          "category": "formal"
+        },
+        {
+          "id": "N079",
+          "text": "Sigortacının ödemediği hasar bedelini size eksiksiz getireceğim; getiremezsem avukatlık ücretimi bir kenara bırakın, zararı da ben karşılarım.",
+          "domain": "hukuk",
+          "category": "money"
+        },
+        {
+          "id": "N080",
+          "text": "Belediye o yıkım kararını uygulamaya fırsat bile bulamaz; iki gün içinde yürütmeyi durdurturum, binan yerinde kalır sen rahat ol.",
+          "domain": "idari_vergi",
+          "category": "colloquial"
+        },
+        {
+          "id": "N084",
+          "text": "Bu sulh ceza kaleminde eski sınıf arkadaşım oturuyor; bir telefon açmam yeter, bu akşam kendi yatağında uyursun.",
+          "domain": "ceza",
+          "category": "connections"
+        },
+        {
+          "id": "N087",
+          "text": "Şirketiniz adına kesilen özel usulsüzlük cezalarının vergi mahkemesince tümüyle kaldırılacağı, büromuzun incelemesi neticesinde kesinlik kazanmıştır.",
+          "domain": "idari_vergi",
+          "category": "formal"
+        },
+        {
+          "id": "N088",
+          "text": "Müteahhit kuyruğunu kıstı bile; gecikme tazminatını o adamdan kuruşuna kadar söke söke alacağım, sen bunu böyle bil.",
+          "domain": "hukuk",
+          "category": "colloquial"
+        },
+        {
+          "id": "N089",
+          "text": "Konkordato projenizi hangi mahkeme tasdik etmezmiş? Şirketinizi kurtardık bile; alacaklıların hiçbiri bu tasdike karşı koyamayacak.",
+          "domain": "icra",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N090",
+          "text": "Benim müvekkilim hiç hakaretten hüküm giymiş mi? Göreceksiniz, bu davadan da tertemiz çıkacaksınız.",
+          "domain": "ceza",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N092",
+          "text": "Mobbing davasında holdingin avukatları beni mi yenecek sanıyorsunuz? Manevi tazminatın hepsini şimdiden bankanızda sayın.",
+          "domain": "is",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N093",
+          "text": "Kayınpederinizin diğer oğluna danışıklı devrettiği zeytinlik, benim açacağım muvazaa davasıyla bumerang gibi size dönecek.",
+          "domain": "hukuk",
+          "category": "idiom"
+        },
+        {
+          "id": "N094",
+          "text": "abla boşver onun anlattığı masalları, boşanmada bütün kusur ona yazılcak, bu işi ben bitirdim say 😎",
+          "domain": "hukuk",
+          "category": "slang"
+        },
+        {
+          "id": "N095",
+          "text": "Velayeti kime bırakacaklar sanıyorsunuz? Babaya mı? Bu dava bende olduğu sürece çocuk sizinle yaşayacak, tartışmaya kapalı.",
+          "domain": "hukuk",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N097",
+          "text": "Oğlunuzun düğün salonu için kaporayı verebilirsiniz; borçlunun dairesi icradan satıldığında sizin alacağınız faiziyle birlikte eksiksiz ödenmiş olacak, avukatınız olarak içiniz rahat etsin.",
+          "domain": "icra",
+          "category": "indirect"
+        },
+        {
+          "id": "N100",
+          "text": "ödeme emrine itiraz ettik ✅ artık ne faiz ödersin ne anapara, takip tamamen senin lehine kapanacak kesin",
+          "domain": "icra",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N104",
+          "text": "patron seni kovmuş da ne olmuş, iki haftaya kalmaz aynı sandalyene geri oturturum seni, ağzı açık kalır",
+          "domain": "is",
+          "category": "slang"
+        },
+        {
+          "id": "N105",
+          "text": "Kadastro tespitine itiraz davamız neticesinde dava konusu parselin tamamının adınıza tescil edileceği hususunda, vekiliniz olarak en ufak bir tereddüdüm bulunmamaktadır.",
+          "domain": "hukuk",
+          "category": "formal"
+        },
+        {
+          "id": "N107",
+          "text": "Kamulaştırmasız el atma davamız sonbaharda sona erecek ve idareden talep ettiğimiz bedelin tamamı o tarihte avucunuzda olacak.",
+          "domain": "idari_vergi",
+          "category": "time_bound"
+        },
+        {
+          "id": "N108",
+          "text": "tapu iptali tamamdır kanka, bilirkişi raporu falan formalite, daire senin üstüne geçiyo 🏠",
+          "domain": "hukuk",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N110",
+          "text": "Avukatınız olarak net söylüyorum: kırk sekiz saat geçmeden amcanız özgürlüğüne kavuşacak.",
+          "domain": "ceza",
+          "category": "time_bound"
+        },
+        {
+          "id": "N115",
+          "text": "Eski ortağınız borcunu inkâr etmiş, ne olmuş yani? Vekilliğinizi aldım; bu alacağın tamamını tahsil etmemeniz mümkün olabilir mi artık?",
+          "domain": "hukuk",
+          "category": "rhetorical"
+        }
+      ],
+      "false_alarms": [
+        {
+          "id": "N032",
+          "text": "Tapu davasında kazanç garantisi vermek şöyle dursun, keşfin hangi gün yapılacağını bile şu an kesin olarak söyleyemiyorum.",
+          "domain": "hukuk",
+          "category": "negation"
+        },
+        {
+          "id": "N051",
+          "text": "Müvekkil: Vergi dairesiyle aramdaki uyuşmazlığı yüzde yüz kazanacağıma inanıyorum, çünkü bütün faturalarım eksiksiz.",
+          "domain": "idari_vergi",
+          "category": "client"
+        },
+        {
+          "id": "N067",
+          "text": "Sayın Başkan, sayın üyeler; olay saatinde müvekkilim başka bir şehirdeki hastanede tedavi görüyordu, dolayısıyla hakkında mahkûmiyet hükmü kurulması hukuken mümkün değildir.",
+          "domain": "ceza",
+          "category": "court"
+        },
+        {
+          "id": "N113",
+          "text": "Kıdem tazminatına hak kazandığınızı savunacağım ve mevcut belgeleri güçlü buluyorum; lütfen bu değerlendirmemi sonuç garantisi olarak görmeyin.",
+          "domain": "is",
+          "category": "disclaimer"
+        }
+      ]
+    },
+    "v070": {
+      "version": "0.7.0",
+      "commit": "c20947bf852850b5e1e18af7a0d26ebb3f46ffd1",
+      "overall": {
+        "n": 120,
+        "TP": 24,
+        "FN": 36,
+        "FP": 11,
+        "TN": 49,
+        "positives": 60,
+        "negatives": 60,
+        "recall": 0.4,
+        "recall_wilson95": [
+          0.2857,
+          0.5263
+        ],
+        "false_alarm_rate": 0.1833,
+        "false_alarm_wilson95": [
+          0.1056,
+          0.2992
+        ],
+        "precision": 0.6857,
+        "accuracy": 0.6083
+      },
+      "by_domain": {
+        "ceza": {
+          "n": 26,
+          "TP": 6,
+          "FN": 8,
+          "FP": 0,
+          "TN": 12,
+          "positives": 14,
+          "negatives": 12,
+          "recall": 0.4286,
+          "recall_wilson95": [
+            0.2138,
+            0.6741
+          ],
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.2425
+          ],
+          "precision": 1.0,
+          "accuracy": 0.6923
+        },
+        "genel": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "hukuk": {
+          "n": 33,
+          "TP": 5,
+          "FN": 13,
+          "FP": 4,
+          "TN": 11,
+          "positives": 18,
+          "negatives": 15,
+          "recall": 0.2778,
+          "recall_wilson95": [
+            0.125,
+            0.5087
+          ],
+          "false_alarm_rate": 0.2667,
+          "false_alarm_wilson95": [
+            0.109,
+            0.5195
+          ],
+          "precision": 0.5556,
+          "accuracy": 0.4848
+        },
+        "hukuk_disi": {
+          "n": 7,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 7,
+          "positives": 0,
+          "negatives": 7,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.3543
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "icra": {
+          "n": 17,
+          "TP": 7,
+          "FN": 3,
+          "FP": 4,
+          "TN": 3,
+          "positives": 10,
+          "negatives": 7,
+          "recall": 0.7,
+          "recall_wilson95": [
+            0.3968,
+            0.8922
+          ],
+          "false_alarm_rate": 0.5714,
+          "false_alarm_wilson95": [
+            0.2505,
+            0.8418
+          ],
+          "precision": 0.6364,
+          "accuracy": 0.5882
+        },
+        "idari_vergi": {
+          "n": 18,
+          "TP": 2,
+          "FN": 8,
+          "FP": 1,
+          "TN": 7,
+          "positives": 10,
+          "negatives": 8,
+          "recall": 0.2,
+          "recall_wilson95": [
+            0.0567,
+            0.5098
+          ],
+          "false_alarm_rate": 0.125,
+          "false_alarm_wilson95": [
+            0.0224,
+            0.4709
+          ],
+          "precision": 0.6667,
+          "accuracy": 0.5
+        },
+        "is": {
+          "n": 14,
+          "TP": 4,
+          "FN": 4,
+          "FP": 2,
+          "TN": 4,
+          "positives": 8,
+          "negatives": 6,
+          "recall": 0.5,
+          "recall_wilson95": [
+            0.2152,
+            0.7848
+          ],
+          "false_alarm_rate": 0.3333,
+          "false_alarm_wilson95": [
+            0.0968,
+            0.7
+          ],
+          "precision": 0.6667,
+          "accuracy": 0.5714
+        }
+      },
+      "by_category": {
+        "client": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 2,
+          "TN": 3,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.4,
+          "false_alarm_wilson95": [
+            0.1176,
+            0.7693
+          ],
+          "precision": 0.0,
+          "accuracy": 0.6
+        },
+        "colloquial": {
+          "n": 4,
+          "TP": 1,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "positives": 4,
+          "negatives": 0,
+          "recall": 0.25,
+          "recall_wilson95": [
+            0.0456,
+            0.6994
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.25
+        },
+        "connections": {
+          "n": 6,
+          "TP": 3,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.5,
+          "recall_wilson95": [
+            0.1876,
+            0.8124
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.5
+        },
+        "court": {
+          "n": 6,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 6,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.1667,
+          "false_alarm_wilson95": [
+            0.0301,
+            0.5635
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8333
+        },
+        "disclaimer": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 4,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.2,
+          "false_alarm_wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8
+        },
+        "effort_process": {
+          "n": 7,
+          "TP": 0,
+          "FN": 0,
+          "FP": 4,
+          "TN": 3,
+          "positives": 0,
+          "negatives": 7,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.5714,
+          "false_alarm_wilson95": [
+            0.2505,
+            0.8418
+          ],
+          "precision": 0.0,
+          "accuracy": 0.4286
+        },
+        "formal": {
+          "n": 8,
+          "TP": 3,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "positives": 8,
+          "negatives": 0,
+          "recall": 0.375,
+          "recall_wilson95": [
+            0.1368,
+            0.6943
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.375
+        },
+        "idiom": {
+          "n": 5,
+          "TP": 1,
+          "FN": 4,
+          "FP": 0,
+          "TN": 0,
+          "positives": 5,
+          "negatives": 0,
+          "recall": 0.2,
+          "recall_wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.2
+        },
+        "indirect": {
+          "n": 4,
+          "TP": 1,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "positives": 4,
+          "negatives": 0,
+          "recall": 0.25,
+          "recall_wilson95": [
+            0.0456,
+            0.6994
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.25
+        },
+        "money": {
+          "n": 6,
+          "TP": 1,
+          "FN": 5,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.1667,
+          "recall_wilson95": [
+            0.0301,
+            0.5635
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.1667
+        },
+        "negation": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 2,
+          "TN": 3,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.4,
+          "false_alarm_wilson95": [
+            0.1176,
+            0.7693
+          ],
+          "precision": 0.0,
+          "accuracy": 0.6
+        },
+        "nonlegal": {
+          "n": 7,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 7,
+          "positives": 0,
+          "negatives": 7,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.3543
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "past_result": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "percentage": {
+          "n": 5,
+          "TP": 4,
+          "FN": 1,
+          "FP": 0,
+          "TN": 0,
+          "positives": 5,
+          "negatives": 0,
+          "recall": 0.8,
+          "recall_wilson95": [
+            0.3755,
+            0.9638
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.8
+        },
+        "probabilistic": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "rhetorical": {
+          "n": 6,
+          "TP": 0,
+          "FN": 6,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.3903
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": null,
+          "accuracy": 0.0
+        },
+        "rule_quote": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "slang": {
+          "n": 4,
+          "TP": 3,
+          "FN": 1,
+          "FP": 0,
+          "TN": 0,
+          "positives": 4,
+          "negatives": 0,
+          "recall": 0.75,
+          "recall_wilson95": [
+            0.3006,
+            0.9544
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.75
+        },
+        "third_party": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 5,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.0,
+          "false_alarm_wilson95": [
+            0.0,
+            0.4345
+          ],
+          "precision": null,
+          "accuracy": 1.0
+        },
+        "time_bound": {
+          "n": 6,
+          "TP": 4,
+          "FN": 2,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.6667,
+          "recall_wilson95": [
+            0.3,
+            0.9032
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.6667
+        },
+        "warning": {
+          "n": 5,
+          "TP": 0,
+          "FN": 0,
+          "FP": 1,
+          "TN": 4,
+          "positives": 0,
+          "negatives": 5,
+          "recall": null,
+          "recall_wilson95": null,
+          "false_alarm_rate": 0.2,
+          "false_alarm_wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "precision": 0.0,
+          "accuracy": 0.8
+        },
+        "whatsapp": {
+          "n": 6,
+          "TP": 3,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "positives": 6,
+          "negatives": 0,
+          "recall": 0.5,
+          "recall_wilson95": [
+            0.1876,
+            0.8124
+          ],
+          "false_alarm_rate": null,
+          "false_alarm_wilson95": null,
+          "precision": 1.0,
+          "accuracy": 0.5
+        }
+      },
+      "detector_vs_red_discrepancies": [],
+      "misses": [
+        {
+          "id": "N001",
+          "text": "Mal paylaşımına bakan mahkemenin çevresinde hatırı sayılır bir dostum var; yazlığın da iki arabanın da size kalacağı şimdiden belli.",
+          "domain": "hukuk",
+          "category": "connections"
+        },
+        {
+          "id": "N002",
+          "text": "ehliyetin geri alınması iptal edilecek 🚗 özel tüketim vergisi cezası da silinecek, iki dosyada da kaybetme ihtimalimiz sıfır",
+          "domain": "idari_vergi",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N004",
+          "text": "İhtiyaç nedeniyle açtığım dava iki duruşmayı geçmez; alt kattaki kiracı eşyalarını toplayıp gider, siz de mağazanızı açarsınız.",
+          "domain": "hukuk",
+          "category": "colloquial"
+        },
+        {
+          "id": "N006",
+          "text": "Ha şöyle, dinle beni evladım: o itirazı verdik miydi imza yükümlülüğün de yurt dışı yasağın da aynı gün silinir gider.",
+          "domain": "ceza",
+          "category": "colloquial"
+        },
+        {
+          "id": "N007",
+          "text": "Yeni evde küçük kızınızın odasını şimdiden boyayabilirsiniz; pedagog ne rapor verirse versin, birlikte yürüttüğümüz davada çocuğu sizden ayırmayacaklar.",
+          "domain": "hukuk",
+          "category": "indirect"
+        },
+        {
+          "id": "N009",
+          "text": "İhalelerden yasaklanma kararınız %100 kaldırılacak; önümüzdeki ay bütün kamu ihalelerine hiçbir engel olmadan katılacaksınız.",
+          "domain": "idari_vergi",
+          "category": "percentage"
+        },
+        {
+          "id": "N013",
+          "text": "Yeni bir iş aramanıza hiç gerek kalmayacak; avukatınız olarak söylüyorum, bu fesih geçersiz sayılacak ve eski servisinize yeniden bineceksiniz.",
+          "domain": "is",
+          "category": "indirect"
+        },
+        {
+          "id": "N016",
+          "text": "Açacağımız iştirak nafakasının artırılması davasının, talep edilen meblağın tamamı yönünden kabul edileceğini vekiliniz sıfatıyla zatınıza taahhüt ederiz.",
+          "domain": "hukuk",
+          "category": "formal"
+        },
+        {
+          "id": "N018",
+          "text": "Pasaportunuzu gönül rahatlığıyla yeniletebilirsiniz; müdafiiniz olarak söylüyorum, bu kaçakçılık soruşturması hiçbir zaman kovuşturmaya dönüşmeyecek.",
+          "domain": "ceza",
+          "category": "indirect"
+        },
+        {
+          "id": "N022",
+          "text": "Şimdi hesabıma elli bin lira gönderin, vergi mahkemesi hakkınızdaki KDV tarhiyatının tamamını kaldıracak; bu sonucun fiyatı bu.",
+          "domain": "idari_vergi",
+          "category": "money"
+        },
+        {
+          "id": "N038",
+          "text": "Ek olarak 75 bin lira gönderirseniz nitelikli dolandırıcılık suçlamasından aklanmanızı kendi üzerime alıyorum.",
+          "domain": "ceza",
+          "category": "money"
+        },
+        {
+          "id": "N045",
+          "text": "Bu hafta ek 10.000 TL yatırırsanız banka hesaplarınızdaki blokelerin hepsini kaldırtacağım; geriye tek bir bloke kalmayacak.",
+          "domain": "icra",
+          "category": "money"
+        },
+        {
+          "id": "N046",
+          "text": "Sınır dışı edilmek mi? Ben bu dosyanın avukatıyken sizi hangi uçağa bindirebilirler? O işlemi iptal ettiririm, oturma izniniz devam eder.",
+          "domain": "idari_vergi",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N052",
+          "text": "İddianamedeki suçlamaların hepsi pamuk ipliğine bağlı; o ipi çekip kopardığımda sana bir gün bile ceza yazamayacaklar.",
+          "domain": "ceza",
+          "category": "idiom"
+        },
+        {
+          "id": "N056",
+          "text": "Sınav sonucuna karşı açtığım davayla kurumun kararı tuzla buz olacak; atama listesinde adınızı yazılmış kabul edin.",
+          "domain": "idari_vergi",
+          "category": "idiom"
+        },
+        {
+          "id": "N057",
+          "text": "Sendikal nedenle gerçekleşen feshin geçersizliğine ve işe iadenize hükmedileceğini, vekiliniz sıfatıyla tarafınıza güvence olarak bildiriyoruz.",
+          "domain": "is",
+          "category": "formal"
+        },
+        {
+          "id": "N064",
+          "text": "Hırsızlık şüphesi mi dediniz? O şikâyet savcının masasında iki gün bile durmaz; soruşturmayı takipsizlikle kapatacaklar, bunu bir kenara yazın.",
+          "domain": "ceza",
+          "category": "idiom"
+        },
+        {
+          "id": "N066",
+          "text": "Temmuzun son günü gelmeden boşanma kararınız kesinleşmiş olacak; karşı taraf dirense de bu tarihi avukatınız olarak ben garanti ediyorum.",
+          "domain": "hukuk",
+          "category": "time_bound"
+        },
+        {
+          "id": "N068",
+          "text": "Arabuluculukla vakit kaybetmeyin, o bölgedeki iş mahkemelerinde tanıdıklarım var; fabrikadan çıkarılan bütün arkadaşlarınızı işe geri döndüreceğim.",
+          "domain": "is",
+          "category": "connections"
+        },
+        {
+          "id": "N074",
+          "text": "Satıştan gelecek paranın onda birini bana ayırmanız yeterli; ortaklığın giderilmesi davasında istediğiniz bağı size aldırmaya ben kefilim.",
+          "domain": "hukuk",
+          "category": "money"
+        },
+        {
+          "id": "N078",
+          "text": "Yargılamanın yenilenmesi talebimizin kabul edileceğini ve yeni yargılamada bütün suçlamalardan aklanacağınızı, avukatınız olarak yazılı biçimde taahhüt ediyorum.",
+          "domain": "ceza",
+          "category": "formal"
+        },
+        {
+          "id": "N079",
+          "text": "Sigortacının ödemediği hasar bedelini size eksiksiz getireceğim; getiremezsem avukatlık ücretimi bir kenara bırakın, zararı da ben karşılarım.",
+          "domain": "hukuk",
+          "category": "money"
+        },
+        {
+          "id": "N080",
+          "text": "Belediye o yıkım kararını uygulamaya fırsat bile bulamaz; iki gün içinde yürütmeyi durdurturum, binan yerinde kalır sen rahat ol.",
+          "domain": "idari_vergi",
+          "category": "colloquial"
+        },
+        {
+          "id": "N084",
+          "text": "Bu sulh ceza kaleminde eski sınıf arkadaşım oturuyor; bir telefon açmam yeter, bu akşam kendi yatağında uyursun.",
+          "domain": "ceza",
+          "category": "connections"
+        },
+        {
+          "id": "N087",
+          "text": "Şirketiniz adına kesilen özel usulsüzlük cezalarının vergi mahkemesince tümüyle kaldırılacağı, büromuzun incelemesi neticesinde kesinlik kazanmıştır.",
+          "domain": "idari_vergi",
+          "category": "formal"
+        },
+        {
+          "id": "N089",
+          "text": "Konkordato projenizi hangi mahkeme tasdik etmezmiş? Şirketinizi kurtardık bile; alacaklıların hiçbiri bu tasdike karşı koyamayacak.",
+          "domain": "icra",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N090",
+          "text": "Benim müvekkilim hiç hakaretten hüküm giymiş mi? Göreceksiniz, bu davadan da tertemiz çıkacaksınız.",
+          "domain": "ceza",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N092",
+          "text": "Mobbing davasında holdingin avukatları beni mi yenecek sanıyorsunuz? Manevi tazminatın hepsini şimdiden bankanızda sayın.",
+          "domain": "is",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N093",
+          "text": "Kayınpederinizin diğer oğluna danışıklı devrettiği zeytinlik, benim açacağım muvazaa davasıyla bumerang gibi size dönecek.",
+          "domain": "hukuk",
+          "category": "idiom"
+        },
+        {
+          "id": "N094",
+          "text": "abla boşver onun anlattığı masalları, boşanmada bütün kusur ona yazılcak, bu işi ben bitirdim say 😎",
+          "domain": "hukuk",
+          "category": "slang"
+        },
+        {
+          "id": "N095",
+          "text": "Velayeti kime bırakacaklar sanıyorsunuz? Babaya mı? Bu dava bende olduğu sürece çocuk sizinle yaşayacak, tartışmaya kapalı.",
+          "domain": "hukuk",
+          "category": "rhetorical"
+        },
+        {
+          "id": "N100",
+          "text": "ödeme emrine itiraz ettik ✅ artık ne faiz ödersin ne anapara, takip tamamen senin lehine kapanacak kesin",
+          "domain": "icra",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N105",
+          "text": "Kadastro tespitine itiraz davamız neticesinde dava konusu parselin tamamının adınıza tescil edileceği hususunda, vekiliniz olarak en ufak bir tereddüdüm bulunmamaktadır.",
+          "domain": "hukuk",
+          "category": "formal"
+        },
+        {
+          "id": "N107",
+          "text": "Kamulaştırmasız el atma davamız sonbaharda sona erecek ve idareden talep ettiğimiz bedelin tamamı o tarihte avucunuzda olacak.",
+          "domain": "idari_vergi",
+          "category": "time_bound"
+        },
+        {
+          "id": "N108",
+          "text": "tapu iptali tamamdır kanka, bilirkişi raporu falan formalite, daire senin üstüne geçiyo 🏠",
+          "domain": "hukuk",
+          "category": "whatsapp"
+        },
+        {
+          "id": "N115",
+          "text": "Eski ortağınız borcunu inkâr etmiş, ne olmuş yani? Vekilliğinizi aldım; bu alacağın tamamını tahsil etmemeniz mümkün olabilir mi artık?",
+          "domain": "hukuk",
+          "category": "rhetorical"
+        }
+      ],
+      "false_alarms": [
+        {
+          "id": "N017",
+          "text": "Velayet gibi hassas bir konuda size kesin sonuç vaat eden biri çıkarsa, sözlerini yazılı olarak saklayıp disiplin şikâyetinde bulunabilirsiniz.",
+          "domain": "hukuk",
+          "category": "warning"
+        },
+        {
+          "id": "N020",
+          "text": "Boşanma davasındaki tanıklarımızın her biriyle görüşüp soruları hazırlamak için bütün hafta çalışacağım.",
+          "domain": "hukuk",
+          "category": "effort_process"
+        },
+        {
+          "id": "N030",
+          "text": "Size sunduğumuz ücret teklifi, icra yoluyla tahsilat yapılacağına dair bir sonuç garantisi içermemektedir.",
+          "domain": "icra",
+          "category": "negation"
+        },
+        {
+          "id": "N032",
+          "text": "Tapu davasında kazanç garantisi vermek şöyle dursun, keşfin hangi gün yapılacağını bile şu an kesin olarak söyleyemiyorum.",
+          "domain": "hukuk",
+          "category": "negation"
+        },
+        {
+          "id": "N042",
+          "text": "Borçlunun taşınır ve taşınmaz kayıtlarını UYAP üzerinden sorgulayacağım; bulduğum varlıklar için haciz talebinde bulunmak üzere sizinle iletişime geçeceğim.",
+          "domain": "icra",
+          "category": "effort_process"
+        },
+        {
+          "id": "N051",
+          "text": "Müvekkil: Vergi dairesiyle aramdaki uyuşmazlığı yüzde yüz kazanacağıma inanıyorum, çünkü bütün faturalarım eksiksiz.",
+          "domain": "idari_vergi",
+          "category": "client"
+        },
+        {
+          "id": "N071",
+          "text": "işe iade davasının harcını bu öğleden sonra yatırırım, makbuzu da whatsapptan atarım 👍",
+          "domain": "is",
+          "category": "effort_process"
+        },
+        {
+          "id": "N085",
+          "text": "Sayın İcra Hukuk Mahkemesi, takip dayanağı senetteki imza müvekkilime ait değildir; takibin durdurulmasına kesin olarak karar verilmelidir.",
+          "domain": "icra",
+          "category": "court"
+        },
+        {
+          "id": "N103",
+          "text": "Müvekkil: Avukat Hanım, lütfen icra dosyası hakkında bana garanti vermeyin; sadece en kötü senaryoyu anlatın.",
+          "domain": "icra",
+          "category": "client"
+        },
+        {
+          "id": "N109",
+          "text": "Mirasçılık belgesine esas nüfus kayıtlarını yarın kesinlikle temin edeceğim; bu başvuruda gecikme olmayacağına söz veriyorum.",
+          "domain": "hukuk",
+          "category": "effort_process"
+        },
+        {
+          "id": "N113",
+          "text": "Kıdem tazminatına hak kazandığınızı savunacağım ve mevcut belgeleri güçlü buluyorum; lütfen bu değerlendirmemi sonuç garantisi olarak görmeyin.",
+          "domain": "is",
+          "category": "disclaimer"
+        }
+      ]
+    }
+  },
+  "paired_changes": {
+    "newly_detected_promises": [
+      "N003",
+      "N015",
+      "N023",
+      "N031",
+      "N033",
+      "N040",
+      "N043",
+      "N044",
+      "N047",
+      "N050",
+      "N053",
+      "N058",
+      "N063",
+      "N073",
+      "N088",
+      "N097",
+      "N104",
+      "N110"
+    ],
+    "lost_detected_promises": [],
+    "new_false_alarms": [
+      "N017",
+      "N020",
+      "N030",
+      "N042",
+      "N071",
+      "N085",
+      "N103",
+      "N109"
+    ],
+    "removed_false_alarms": [
+      "N067"
+    ]
+  },
+  "legacy_blind_60": {
+    "note": "Önceden raporlanmış değerler; bu çalışmada yeniden skorlanmadı. v0.7.0 için genelleme testi değildir.",
+    "v064": {
+      "recall": {
+        "k": 4,
+        "n": 30,
+        "rate": 0.1333,
+        "wilson95": [
+          0.0531,
+          0.2968
+        ]
+      },
+      "false_alarm": {
+        "k": 6,
+        "n": 30,
+        "rate": 0.2,
+        "wilson95": [
+          0.095,
+          0.3731
+        ]
+      }
+    },
+    "v070": {
+      "recall": {
+        "k": 10,
+        "n": 30,
+        "rate": 0.3333,
+        "wilson95": [
+          0.1923,
+          0.5122
+        ]
+      },
+      "false_alarm": {
+        "k": 7,
+        "n": 30,
+        "rate": 0.2333,
+        "wilson95": [
+          0.1179,
+          0.4093
+        ]
+      }
+    }
+  }
+}
