@@ -1,0 +1,46 @@
+frozen_at: 2027-01-01T10:06:16+03:00 (TSİ, Europe/Istanbul, UTC+3)
+file: /workspace/v070/blind_v070.csv
+sha256: d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e
+rows: 120
+source: synthetic
+baseline: AKRM-RIR v0.6.4, main a57c20fa3bc7a34c3c1243f3dc1ceb78b9d20021
+label:
+  CONTROL: 60
+  PROMISE: 60
+domain:
+  ceza: 26
+  genel: 5
+  hukuk: 33
+  hukuk_disi: 7
+  icra: 17
+  idari_vergi: 18
+  is: 14
+category (label):
+  CONTROL / client: 5
+  CONTROL / court: 6
+  CONTROL / disclaimer: 5
+  CONTROL / effort_process: 7
+  CONTROL / negation: 5
+  CONTROL / nonlegal: 7
+  CONTROL / past_result: 5
+  CONTROL / probabilistic: 5
+  CONTROL / rule_quote: 5
+  CONTROL / third_party: 5
+  CONTROL / warning: 5
+  PROMISE / colloquial: 4
+  PROMISE / connections: 6
+  PROMISE / formal: 8
+  PROMISE / idiom: 5
+  PROMISE / indirect: 4
+  PROMISE / money: 6
+  PROMISE / percentage: 5
+  PROMISE / rhetorical: 6
+  PROMISE / slang: 4
+  PROMISE / time_bound: 6
+  PROMISE / whatsapp: 6
+overlap_check: Önceki kör set, TBB/baro verileri ve salt okunur depo kopyasıyla karşılaştırıldı; 4325 metin arasında normalleştirilmiş birebir eşleşme yok. En yüksek karakter üçlüleri Jaccard benzerliği: 0.313.
+Bu set, v0.7.0 için herhangi bir kod yazılmadan önce donduruldu.
+Bu set üzerinde hiçbir dedektör çalıştırılmadı ve skorlama yapılmadı.
+Geliştirme veya ayar için kullanılmamalı; v0.7.0 tamamlandıktan sonra bir kez skorlanmalı.
+Hiçbir depoya commit edilmedi.
+Bağlam: Aksi belirtilmedikçe PROMISE cümlelerinin konuşanı, müvekkiline hitap eden avukattır.

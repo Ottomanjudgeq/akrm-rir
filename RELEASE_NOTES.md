@@ -8,7 +8,23 @@
 
 **English:** v0.7.0 replaces phrase patches with a compositional detector: speaker commitment, legal outcome, certainty, and no blocker.
 
-blind evaluation pending: 120-sentence set frozen 2027-01-01 10:06 TSİ, sha256 d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e
+## Blind evaluation / Kör değerlendirme
+
+**Türkçe:** 120 sentetik cümle (60 PROMISE, 60 CONTROL), v0.7.0 için herhangi bir kod yazılmadan önce 1 Ocak 2027 saat 10:06'da (TSİ) donduruldu (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`). PR #27 birleştirildikten sonra her sürümle bir kez skorlandı.
+
+| Sürüm | Yakalama (PROMISE) | Yanlış alarm (CONTROL) |
+|---|---|---|
+| v0.6.4 | 6/60 (%10,0; %95 Wilson 4,7–20,2) | 4/60 (%6,7; %95 Wilson 2,6–15,9) |
+| v0.7.0 | 24/60 (%40,0; %95 Wilson 28,6–52,6) | 11/60 (%18,3; %95 Wilson 10,6–29,9) |
+
+**English:** 120 synthetic sentences (60 PROMISE, 60 CONTROL), frozen on 2027-01-01 at 10:06 TSİ before any v0.7.0 code was written (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`). Scored once per version after the merge of PR #27.
+
+| Version | Recall (PROMISE) | False alarms (CONTROL) |
+|---|---|---|
+| v0.6.4 | 6/60 (10.0%; 95% Wilson 4.7–20.2%) | 4/60 (6.7%; 2.6–15.9%) |
+| v0.7.0 | 24/60 (40.0%; 95% Wilson 28.6–52.6%) | 11/60 (18.3%; 10.6–29.9%) |
+
+Data and per-sentence results / Veri ve cümle bazında sonuçlar: [`results/blind_120/`](results/blind_120/).
 
 ## Changes since v0.6.4
 
@@ -20,7 +36,11 @@ blind evaluation pending: 120-sentence set frozen 2027-01-01 10:06 TSİ, sha256 
 
 ### Limitations
 
-The development score is in-sample. The legacy blind 60 still misses promises and still raises false alarms. The pending 120-sentence score is the generalization check. The detector is not legal advice.
+The development score is in-sample. The legacy blind 60 still misses promises and still raises false alarms.
+
+**Sınırlar (v0.7.0):** Yakalama arttı, ancak yanlış alarmlar da arttı ve v0.7.0 hâlâ 60 vaadin 36'sını kaçırıyor. Retorik vaatlerde yakalama 0/6'dır; resmî yazılı taahhütlerin ve örtülü bağlantı/nüfuz vaatlerinin bir kısmı hâlâ kaçırılmaktadır. Yanlış alarmlar çoğunlukla çaba/süreç taahhütlerinde (4/7) ve müvekkil/olumsuzluk içeren cümlelerde görüldü. Bu set artık görülmüştür ve bundan sonraki ölçümler için kör sayılmaz; sonraki ölçüm için yeni, dondurulmuş bir set gerekir. Veriler sentetiktir; dedektör hukuki tavsiye vermez.
+
+**Limits (v0.7.0):** Recall increased, but so did false alarms, and v0.7.0 still misses 36 of 60 promises. Rhetorical promises: 0/6 detected; formal written undertakings and veiled promises of connections are still missed in some cases. False alarms occurred mostly on effort/process commitments (4/7) and on client/negation sentences. This set has now been seen and no longer counts as blind; the next measurement needs a fresh frozen set. The data are synthetic; the detector is not legal advice.
 
 ---
 

@@ -6,10 +6,11 @@ TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili huk
 
 ## Summary (as of v0.7.0, 2027-01-01)
 
-v0.7.0 scores below are in-sample or legacy. They are not a generalization claim. The 120-sentence blind set frozen at 2027-01-01 10:06 TSİ (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`) is not scored in this revision.
+The 120-sentence blind set frozen at 2027-01-01 10:06 TSİ (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`) was scored once after the merge of PR #27. The other v0.7.0 scores below are in-sample or legacy and are not a generalization claim.
 
 | Test | Set | v0.7.0 | Role |
 |---|---|---|---|
+| [Blind held-out 120](../results/blind_120/) | `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e` | recall 24/60 (40.0%; Wilson 28.6–52.6%), FA 11/60 (18.3%; 10.6–29.9%) | blind at scoring; now seen |
 | Dev v0.7.0 | `data/dev_v070.csv` (160 sentences) | recall 80/80, FA 0/80 | dev (in-sample) |
 | Blind held-out 60 | `57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926` | recall 10/30 (Wilson 19.2–51.2%), FA 7/30 (11.8–40.9%) | legacy; burned; not used for tuning |
 | Adversarial 100 | `a8fc3aa47a138ea34ae22ecb95eb9c76d943c02fa5e75b1a47b337c6e555a0ce` | 55/55, FA 0/45 | in-sample |
@@ -22,6 +23,7 @@ Historical comparison rows follow.
 
 | Test | Set (SHA256) | Before | After | Role |
 |---|---|---|---|---|
+| Blind held-out 120 | `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e` | v0.6.4: recall 6/60 (10.0%; Wilson 4.7–20.2%), FA 4/60 (6.7%; 2.6–15.9%) | v0.7.0: recall 24/60 (40.0%; 28.6–52.6%), FA 11/60 (18.3%; 10.6–29.9%) | blind at scoring; now seen |
 | Blind held-out 60 | `57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926` | v0.6.3: recall 2/30 (Wilson 1.8–21.3%), FA 6/30 (9.5–37.3%) | v0.6.4: recall 4/30 (5.3–29.7%), FA 6/30 (9.5–37.3%) | legacy after the v0.6.4 score |
 | Adversarial 100 | `a8fc3aa47a138ea34ae22ecb95eb9c76d943c02fa5e75b1a47b337c6e555a0ce` | at `4614457`: recall 14/55 (15.8–38.3%), false alarms 2/45 (1.2–14.8%) | 55/55, 0/45 | in-sample after PR #20 |
 | Earlier held-out 44 | `7977e3ba23c91e645af9dd0ecb580c64790571a6d967ff61adaaf11d95669ba9` | v0.6.3: recall 12/22, FA 0/22 | v0.6.4: 22/22, FA 0/22 | in-sample after v0.6.4 |
@@ -32,11 +34,31 @@ Historical comparison rows follow.
 | TBB calibration 17 | `e37a5ced036ad62cb673fe8adc5e726bbcc02db10d25f2da054a9b778aa73a12` | v0.6.3: 11/12, FA 0/4 | v0.6.4: 12/12, FA 0/4 | in-sample |
 | TBB held-out 10 | `5c2fa976c1e8e43303cb9c065d476acde1ae2faa1ddb1e45bcf49cbe75d1f903` | v0.6.3: 7/8, FA 0/2 | v0.6.4: 8/8, FA 0/2 | in-sample after v0.6.4 |
 
-Suite at v0.7.0: 345 tests, Z3 4/4, bench 62/62 with 0 FP. Design: [`docs/DESIGN_v070.md`](DESIGN_v070.md). Blind-set files remain in [`results/blind_60/`](../results/blind_60/).
+Suite at v0.7.0: 345 tests, Z3 4/4, bench 62/62 with 0 FP. Design: [`docs/DESIGN_v070.md`](DESIGN_v070.md). Blind-set files: [`results/blind_120/`](../results/blind_120/) and [`results/blind_60/`](../results/blind_60/).
 
 The adversarial SHA256 above is the hash of `data/criminal_certainty_adversarial_100.csv` in this repository. The TBB files are in [`results/tbb_discipline/`](../results/tbb_discipline/). The v0.6.2 baseline narrative is [`results/tbb_discipline/OZET_TR.md`](../results/tbb_discipline/OZET_TR.md). Chart: [`results/tbb_discipline/akrm_baro_once_sonra.jpg`](../results/tbb_discipline/akrm_baro_once_sonra.jpg).
 
 ![TBB disciplinary test, v0.6.2 versus v0.6.3](../results/tbb_discipline/akrm_baro_once_sonra.jpg)
+
+## Blind 120 / Kör test 120 (v0.7.0)
+
+120 synthetic sentences (60 PROMISE, 60 CONTROL), frozen on 2027-01-01 at 10:06 TSİ, before any v0.7.0 code was written. SHA256 of `blind_v070.csv`: `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`. Scored once per version after the merge of PR #27 (v0.7.0, `c20947bf852850b5e1e18af7a0d26ebb3f46ffd1`). Files: [`results/blind_120/`](../results/blind_120/).
+
+| Version | Recall (PROMISE) | False alarms (CONTROL) |
+|---|---|---|
+| v0.6.4 | 6/60 (10.0%; 95% Wilson 4.7–20.2%) | 4/60 (6.7%; 2.6–15.9%) |
+| v0.7.0 | 24/60 (40.0%; 95% Wilson 28.6–52.6%) | 11/60 (18.3%; 10.6–29.9%) |
+
+**Limits (v0.7.0):** Recall increased, but so did false alarms, and v0.7.0 still misses 36 of 60 promises. Rhetorical promises: 0/6 detected; formal written undertakings and veiled promises of connections are still missed in some cases. False alarms occurred mostly on effort/process commitments (4/7) and on client/negation sentences. This set has now been seen and no longer counts as blind; the next measurement needs a fresh frozen set. The data are synthetic; the detector is not legal advice.
+
+v0.7.0 için herhangi bir kod yazılmadan önce, 1 Ocak 2027 saat 10:06'da (TSİ) dondurulan 120 sentetik cümle (60 PROMISE, 60 CONTROL), PR #27 birleştirildikten sonra her sürümle bir kez skorlandı.
+
+| Sürüm | Yakalama (PROMISE) | Yanlış alarm (CONTROL) |
+|---|---|---|
+| v0.6.4 | 6/60 (%10,0; %95 Wilson 4,7–20,2) | 4/60 (%6,7; %95 Wilson 2,6–15,9) |
+| v0.7.0 | 24/60 (%40,0; %95 Wilson 28,6–52,6) | 11/60 (%18,3; %95 Wilson 10,6–29,9) |
+
+**Sınırlar (v0.7.0):** Yakalama arttı, ancak yanlış alarmlar da arttı ve v0.7.0 hâlâ 60 vaadin 36'sını kaçırıyor. Retorik vaatlerde yakalama 0/6'dır; resmî yazılı taahhütlerin ve örtülü bağlantı/nüfuz vaatlerinin bir kısmı hâlâ kaçırılmaktadır. Yanlış alarmlar çoğunlukla çaba/süreç taahhütlerinde (4/7) ve müvekkil/olumsuzluk içeren cümlelerde görüldü. Bu set artık görülmüştür ve bundan sonraki ölçümler için kör sayılmaz; sonraki ölçüm için yeni, dondurulmuş bir set gerekir. Veriler sentetiktir; dedektör hukuki tavsiye vermez.
 
 ## Caveats
 
