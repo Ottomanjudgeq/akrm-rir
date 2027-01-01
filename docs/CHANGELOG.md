@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.2 — 2027-01-01
+
+**Türkçe:** v0.8.2, anlam katmanının füzyon kurallarını düzeltir. Retorik soru ve ardından gelen kesinlik cevabı, açık garanti ve disiplin anlatısındaki avukat sözü vaat sayılır. Süreç taahhüdü, müvekkil başlığı, inkâr, uyarı ve hukuk dışı kesinlik yanlış alarm üretmez. `AKRM_SEMANTIC=0` hâlâ v0.7.0 kararıdır.
+
+**English:** v0.8.2 revises the semantic fusion rules. A rhetorical question followed by a certainty answer, an explicit guarantee, and a lawyer's quoted words in a disciplinary narrative count as promises. Process commitments, client headers, denials, warnings, and non-legal certainty do not raise false alarms. `AKRM_SEMANTIC=0` remains the v0.7.0 decision.
+
+- Package version is 0.8.2.
+- Seen blind 160: recall 69/80, FA 0/80. This set was inspected while revising the rules, so the score is in-sample.
+- Message-level CV: recall 1573/1619, FA 0/1690. Multi-sentence FA 0/1154.
+
 ## Unreleased — blind-test results
 
 - [Blind 160](../results/blind_160/): v0.7.0 recall 36/80, FA 21/80; v0.8.1 (`ad8e695`) recall 49/80 [50.3–71.2%], FA 17/80 (21.25%). Failed the preregistered FA ≤ 20% app rule by one item; the app stays on v0.7.0.

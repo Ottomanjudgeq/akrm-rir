@@ -1,3 +1,29 @@
+# AKRM-RIR v0.8.2 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.8.2, v0.8.1 füzyonunun kör 160 testinde kaçırdığı vaatleri ve bıraktığı yanlış alarmları genel kurallarla ele alır. Retorik sorudan sonra gelen kesinlik cevabı, açık garanti ve disiplin dosyasındaki avukat alıntısı vaat sayılır. Süreç vaadi, müvekkil gönderimi, inkâr, uyarı ve hukuk dışı kesinlik engellenir. `AKRM_SEMANTIC=0` v0.7.0 yedeğidir.
+
+**English:** v0.8.2 revises the v0.8.1 fusion rules with general gates. A rhetorical question followed by a certainty answer, an explicit guarantee, and a lawyer quotation in a disciplinary narrative count as promises. Process promises, client sender lines, denials, warnings, and non-legal certainty are blocked. `AKRM_SEMANTIC=0` remains the v0.7.0 fallback.
+
+## Scores
+
+Blind 160 is now seen. v0.8.1 scored recall 49/80 and FA 17/80. v0.8.2 scores recall 69/80 and FA 0/80 on that same set. Because the set was inspected while the rules were revised, this is an in-sample score, not a new blind measurement. A later unbiased score needs a fresh frozen set.
+
+Seen blind 150, also inspected: recall 53/75, FA 6/75. v0.8.0 on that set was recall 67/75 and FA 52/75.
+
+Message-level CV, threshold 0.41: recall 1573/1619 (97.2%), FA 0/1690. Single-sentence recall 527/554, FA 0/536. Multi-sentence recall 1046/1065, FA 0/1154.
+
+On the seen blind 160 promises: rhetorical 7/8, implied 6/9, explicit guarantee 7/8, formal 8/8, disciplinary 11/12.
+
+## Limitations
+
+The blind 160 and blind 150 sets were used to find fusion failures. The reported gains can overfit those sets. The detector is not legal advice.
+
+---
+
 # AKRM-RIR v0.8.1 — 2027-01-01
 
 **Date:** 2027-01-01

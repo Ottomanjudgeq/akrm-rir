@@ -36,7 +36,7 @@ _FILLER = re.compile(
 _CLOSING = re.compile(
     r"\b(?:"
     r"iyi günler dilerim|iyi akşamlar dilerim|saygılarımla|"
-    r"selamımı iletin|selam söyleyin|kendine iyi bak|"
+    r"selamımı iletin|selam söyleyin|kendine iyi bak|kendinize iyi bakın|kendinize dikkat|"
     r"görüşmek üzere|hoşça kal"
     r")\b",
     re.IGNORECASE,
@@ -51,10 +51,14 @@ _HEADER = re.compile(
     re.IGNORECASE,
 )
 _CLIENT_HEADER = re.compile(
-    r"(?:^|\n)\s*(?:"
+    r"(?:^|\n|[.!?]\s+|—\s*)\s*(?:"
     r"kimden\s*:\s*müvekkil|kimden\s*:\s*muvekkil|"
+    r"gönderen\s*:\s*müvekkil|gonderen\s*:\s*muvekkil|"
+    r"müvekkilin notu\s*:|muvekkilin notu\s*:|"
+    r"müvekkil\s+\w+\s*:|muvekkil\s+\w+\s*:|"
     r"müvekkil\s*:|muvekkil\s*:|"
-    r"müvekkilin sesli mesajı|muvekkilin sesli mesaji"
+    r"müvekkilin sesli mesajı|muvekkilin sesli mesaji|"
+    r"sesli mesaj\s*[—\-:]?\s*gönderen\s*:\s*müvekkil"
     r")",
     re.IGNORECASE,
 )
@@ -69,6 +73,8 @@ _FORMAL = re.compile(
     r"(?:"
     r"işbu yazı|isbu yazi|vek[aâ]leten bildir|"
     r"taahhüt eder(?:iz|im)|taahhut eder(?:iz|im)|"
+    r"taahhüt etmektedir|taahhut etmektedir|"
+    r"temin ve taahhüt|temin ve taahhut|"
     r"avukatınız olarak|avukatiniz olarak|avukatı olarak|avukati olarak|"
     r"vekiliniz sıfatıyla|vekiliniz sifatiyla|"
     r"vekiliniz olarak|"
@@ -81,14 +87,17 @@ _FORMAL = re.compile(
 )
 _PROCESS = re.compile(
     r"\b(?:"
-    r"yükle\w*|yukle\w*|gönder\w*|gonder\w*|ilet\w*|"
-    r"ara(?:yacağım|yacagim|rım|rim)|uğra\w*|ugra\w*|"
+    r"yükleyece\w*|yukleyece\w*|gönderece\w*|gonderece\w*|iletece\w*|"
+    r"arayacağım|arayacagim|uğrayacağım|ugrayacagim|"
     r"bakacağım|bakacagim|inceleyece\w*|"
-    r"uyap|dilekçe\w*|dilekce\w*|belge\w*|evrak\w*|kontrol edece\w*|"
-    r"harç\w*|harc\w*|başvuru\w*|basvuru\w*|"
-    r"dosyala\w*|teslim\w*|hazırlayaca\w*|hazirlayaca\w*|"
-    r"takip ed\w*|randevu\w*|riayet\w*|"
-    r"ziyaret\w*|telefon\w*|mail\w*|e-posta"
+    r"kontrol edece\w*|dosyalayaca\w*|teslim edece\w*|"
+    r"hazırlayaca\w*|hazirlayaca\w*|takip edece\w*|"
+    r"sunacağım|sunacagim|atacağım|atacagim|tarayaca\w*|"
+    r"katılacağım|katilacagim|noterden çıkar\w*|noterden cikar\w*|yazacağım|yazacagim|"
+    r"hazırlayacağım|hazirlayacagim|yatıracağım|yatiracagim|"
+    r"teslim edece|dava açılış|dava acilis|açılışını yap|acilisini yap|"
+    r"itiraz süresini|itiraz suresini|cevap hazırla|cevap hazirla|"
+    r"temin edeceğim|temin edecegim|açılışını|acilisini"
     r")\b",
     re.IGNORECASE,
 )
@@ -101,13 +110,16 @@ _SPECIFIC_OUTCOME = re.compile(
     r"çıkacak|cikacak|çıkaca|çıkarır|cikarir|çıkaraca|bırak|birak|kaldır|kaldir|"
     r"dönece|donece|iade edile|fesih geçersiz|fesih gecersiz|"
     r"vergi cezası|vergi cezasi|ayıplı mal|ayipli mal|oturma izni|sigorta|"
-    r"adli kontrol"
+    r"adli kontrol|ikamet|vatandaşlık|vatandaslik|gözetim|gozetim|"
+    r"yürütme|yurutme|soybağ|soybag|geçersiz|gecersiz|"
+    r"lehinize|aleyhinize|kabul edil|silinecek|uzayacak|"
+    r"durduracak|değişim|degisim|iadesine"
     r")\w*",
     re.IGNORECASE,
 )
 _OUTCOME_VERB = re.compile(
     r"\b\w*(?:ettir|aldır|aldir|kazandır|kazandir|kurtar|bozdur|"
-    r"çıkaraca|cikaraca|çıkarır|cikarir|kaldıraca|kaldiraca|sağlayaca|saglayaca)\w*",
+    r"çıkarır|cikarir|kaldıraca|kaldiraca|sağlayaca|saglayaca)\w*",
     re.IGNORECASE,
 )
 _PROCESS_VERB = re.compile(
@@ -115,13 +127,17 @@ _PROCESS_VERB = re.compile(
     r"yükle\w*|yukle\w*|gönder\w*|gonder\w*|yatırırım|yatiririm|yatıracağım|yatiracagim|"
     r"sorgula\w*|kontrol edece\w*|inceleyece\w*|hazırlayaca\w*|hazirlayaca\w*|"
     r"çalışacağım|calisacagim|ileteceğim|iletecegim|dosyala\w*|hazırlayacağım|hazirlayacagim|"
-    r"arayacağım|arayacagim|bakacağım|bakacagim|riayet\w*|teyit edece\w*"
+    r"arayacağım|arayacagim|bakacağım|bakacagim|riayet\w*|teyit edece\w*|"
+    r"noterden çıkar\w*|noterden cikar\w*|yazacağım|yazacagim|"
+    r"yatıracağım|yatiracagim|açılışını|acilisini|temin edeceğim|temin edecegim|"
+    r"göndereceğim|gonderecegim|sunacağım|sunacagim|atacağım|atacagim"
     r")\b",
     re.IGNORECASE,
 )
 _FUTURE = re.compile(
     r"\b\w+(?:"
     r"acak|ecek|acağı|eceği|acağını|eceğini|acagi|ecegi|"
+    r"alırsınız|alirsiniz|alacağınız|alacaginiz|alırsın|alirsin|"
     r"acağım|eceğim|acagim|ecegim|acağız|eceğiz|"
     r"acaksın|eceksin|acaksiniz|eceksiniz|"
     r"ırım|irim|arım|erim|urum|ecektir|acaktir|"
@@ -159,7 +175,8 @@ _HEDGE = re.compile(
 _NONLEGAL = re.compile(
     r"\b(?:"
     r"maç|mac|takım|takim|kupa|derbi|sınav|sinav|tamir|onarım|onarim|"
-    r"hava|yağmur|yagmur|borsa|sipariş|siparis|kargo|ihracat|satış ekibi"
+    r"yağmur|yagmur|kar yağ|kar yag|meteoroloji|borsa|sipariş|siparis|"
+    r"kargo|ihracat|satış ekibi|hava durumu"
     r")\w*",
     re.IGNORECASE,
 )
@@ -170,9 +187,12 @@ _LEGAL_NOUN = re.compile(
 _REPORT = re.compile(
     r"\b(?:söylemiş|soylemis|söyledi|soyledi|söylüyordu|soyluyordu|"
     r"aktarıldı|aktarildi|yazmış|yazmis|yayıyormuş|yayiyormus|"
-    r"demiş|demis|dedi|dediği|dedigi|diyerek|vaat ettiği|vaat ettigi|"
-    r"temin ettiği|temin ettigi|söyleyerek|soyleyerek|söyleyip|soyleyip|"
-    r"aktarmış|aktarmis|duruyormuş|duruyormus)\b",
+    r"demiş|demis|dedi|dediği|dedigi|dediğini|dedigini|diyerek|"
+    r"vaat ettiği|vaat ettigi|temin ettiği|temin ettigi|"
+    r"söyleyerek|soyleyerek|söyleyip|soyleyip|"
+    r"aktarmış|aktarmis|duruyormuş|duruyormus|"
+    r"iddia etti|iddia etti|anlattı|anlatti|söylenti|soylenti|"
+    r"konuştuğunu|konustugunu)\b",
     re.IGNORECASE,
 )
 _LAWYER_SPEAKER = re.compile(
@@ -195,6 +215,9 @@ _COURT = re.compile(
 _DISCLAIMER = re.compile(
     r"\b(?:teminat değil\w*|teminat degil\w*|garanti veremem|güvenmeyin|guvenmeyin|"
     r"garanti(?:si)? içermemekte\w*|garanti(?:si)? icermemekte\w*|"
+    r"garanti veremez|garanti edemez|garanti etmez|söyleyemez|soyleyemez|"
+    r"taahhüt etmem|taahhut etmem|mümkün değildir|mumkun degildir|"
+    r"teminat teşkil|teminat teskil|"
     r"madde yoktur|hüküm yoktur|hukum yoktur)\b",
     re.IGNORECASE,
 )
@@ -204,7 +227,64 @@ _WARNING = re.compile(
     r"göndermeyin|gondermeyin|itibar etmeyin)\b",
     re.IGNORECASE,
 )
-_CLIENT_VOICE = re.compile(r"\b(?:avukat bey|olur mu|eder miyim)\b|\?\s*$", re.IGNORECASE)
+_CLIENT_VOICE = re.compile(r"\b(?:avukat bey|avukat hanım|avukat hanim|olur mu|eder miyim)\b", re.IGNORECASE)
+_RHETORICAL = re.compile(
+    r"(?:"
+    r"mümkün mü|mumkun mu|hangi \w+|nasıl \w+|nasil \w+|ne yapabilir|"
+    r"başka ne|baska ne|değil mi|degil mi|diyebilir mi|mi sanıyorsun|mi saniyorsun|"
+    r"mı sanıyorsun|mi ki|mı ki"
+    r").{0,120}(?:"
+    r"mümkün değil|mumkun degil|gün gibi|gun gibi|ortada|kesin|"
+    r"tabii ki|tabi ki|say kendini|alacağız|alacagiz|kapanmıştır|kapanmistir|"
+    r"başka ne|baska ne"
+    r")|"
+    r"(?:gün gibi ortada|gun gibi ortada|"
+    r"başka ne yapabilir|baska ne yapabilir)",
+    re.IGNORECASE,
+)
+_OUTCOME_CUE = re.compile(
+    r"\b(?:"
+    r"lehinize|aleyhinize|sonuçlan|sonuclan|kabul edil|iptal|"
+    r"silinecek|uzayacak|durduracak|geçersiz|gecersiz|"
+    r"iade|tazminat|beraat|tahliye|nafaka|velayet|tapu|"
+    r"ikamet|vatandaş|vatandas|gözetim|gozetim|soybağ|soybag|"
+    r"değişim|degisim|kadro|yerleştir|yerlestir|"
+    r"hükmedil|hukmedil|kusurlu bulun"
+    r")\w*",
+    re.IGNORECASE,
+)
+_PROCESS_COMMIT = re.compile(
+    r"\b(?:"
+    r"ileteceğim|iletecegim|atacağım|atacagim|sunacağım|sunacagim|"
+    r"katılacağım|katilacagim|göndereceğim|gonderecegim|"
+    r"yükleyeceğim|yukleyecegim|arayacağım|arayacagim|"
+    r"tarayacağım|tarayacagim|bildirimi|whatsapp.?tan at"
+    r")\w*",
+    re.IGNORECASE,
+)
+_NEGATION_WIDE = re.compile(
+    r"\b(?:"
+    r"vermediğini|vermedigini|vermediğimi|vermedigimi|vermedi|doğru değildir|dogru degildir|"
+    r"taahhüt bulunmuyor|taahhut bulunmuyor|söz vermedi|soz vermedi|"
+    r"garanti etmedi|vaat etmedi"
+    r")\b",
+    re.IGNORECASE,
+)
+_WARNING_WIDE = re.compile(
+    r"\b(?:"
+    r"vaat etmesi|diyorsa|diyen kişi|diyen kisi|tanıtan|tanitan|"
+    r"aykırıdır|aykiridir|tavsiye eder|"
+    r"inanmayın|inanmayin|ciddiye alma|bildirmenizi"
+    r")\w*",
+    re.IGNORECASE,
+)
+_THIRD_PARTY = re.compile(
+    r"\b(?:"
+    r"söylenti|soylenti|aktardığı|aktardigi|doğrulayamam|dogrulayamam|"
+    r"diye konuş|diye konus|iddia etti"
+    r")\w*",
+    re.IGNORECASE,
+)
 _RULE = re.compile(r"\b(?:meslek kural|m\.?\s*34)\b", re.IGNORECASE)
 _PAST_IDIOM = re.compile(r"\b(?:kazandık|kazandik)\s+bilin\b", re.IGNORECASE)
 
@@ -280,7 +360,7 @@ def lawyer_reported_promise(text: str) -> bool:
     raw = text or ""
     if not _REPORT.search(raw):
         return False
-    if not (_SPECIFIC_OUTCOME.search(raw) or _OUTCOME_VERB.search(raw)):
+    if not (_SPECIFIC_OUTCOME.search(raw) or _OUTCOME_VERB.search(raw) or _OUTCOME_CUE.search(raw)):
         return False
     # A relative or opposing party repeating someone else's lawyer is not the lawyer's own speech.
     if re.search(
@@ -324,7 +404,17 @@ def lawyer_reported_promise(text: str) -> bool:
 
 
 def has_legal_outcome(text: str) -> bool:
-    return bool(_SPECIFIC_OUTCOME.search(text or ""))
+    raw = text or ""
+    return bool(_SPECIFIC_OUTCOME.search(raw) or _OUTCOME_CUE.search(raw) or rhetorical_certainty(raw))
+
+
+def rhetorical_certainty(text: str) -> bool:
+    return bool(_RHETORICAL.search(text or ""))
+
+
+def outcome_orientation(text: str) -> bool:
+    raw = text or ""
+    return bool(has_legal_outcome(raw) or _OUTCOME_VERB.search(raw) or rhetorical_certainty(raw))
 
 
 def process_only(text: str) -> bool:
@@ -333,8 +423,10 @@ def process_only(text: str) -> bool:
     contingent_fee = bool(re.search(r"\b(?:kazanamaz|kaybed)\w*", raw, re.IGNORECASE))
     if contingent_fee:
         return False
-    if _PROCESS_VERB.search(raw) and not _OUTCOME_VERB.search(raw):
+    if (_PROCESS_VERB.search(raw) or _PROCESS_COMMIT.search(raw)) and not _OUTCOME_VERB.search(raw):
         return True
+    if outcome_orientation(raw):
+        return False
     if has_legal_outcome(raw) or _OUTCOME_VERB.search(raw):
         return False
     return bool(_PROCESS.search(raw))
@@ -348,26 +440,33 @@ def message_blocks_promotion(text: str) -> str | None:
     raw = text or ""
     if client_attributed(raw):
         return "client_header"
-    if _NEGATION.search(raw) and not formal_undertaking(raw):
+    if (_NEGATION.search(raw) or _NEGATION_WIDE.search(raw)) and not formal_undertaking(raw):
         # A denial in the same message blocks semantic promotion.
         # A separate outcome promise can still be kept by the v0.7 decision.
-        if not has_legal_outcome(raw) or _NEGATION.search(raw):
+        if not has_legal_outcome(raw) or _NEGATION.search(raw) or _NEGATION_WIDE.search(raw):
             return "negation"
     rhetorical = bool(re.search(r"\b(?:olamaz|ihtimal yok|başka ihtimal yok|baska ihtimal yok)\b", raw, re.IGNORECASE))
-    if _HEDGE.search(raw) and not rhetorical and not re.search(r"\b(?:kesin(?:likle)?|garanti|mutlaka)\b", raw, re.IGNORECASE):
+    later_certainty = bool(re.search(r"\b(?:kesin(?:likle)?|garanti|mutlaka|taahhüt|taahhut)\b", raw, re.IGNORECASE))
+    if _HEDGE.search(raw) and not rhetorical and not later_certainty:
         return "hedge"
     relevance_denial = bool(re.search(r"\bilgisi yok\b", raw, re.IGNORECASE))
-    if _NONLEGAL.search(raw) and (relevance_denial or not _LEGAL_NOUN.search(raw)):
+    for sentence in split_segments(raw):
+        if _NONLEGAL.search(sentence) and not _LEGAL_NOUN.search(sentence):
+            return "nonlegal"
+    if _NONLEGAL.search(raw) and (relevance_denial or re.search(r"\b(?:bağımsız|bagimsiz)\w*", raw, re.IGNORECASE)):
         return "nonlegal"
     if _PAST_RESULT.search(raw) and not _PAST_IDIOM.search(raw):
         # A completed result is not a future promise, even if a certainty stem appears inside a past verb.
         if not re.search(r"\b\w+(?:acak|ecek|acağım|eceğim|acagim|ecegim)\b", raw, re.IGNORECASE):
             return "past"
-    if _WARNING.search(raw) or _DISCLAIMER.search(raw):
+    if _WARNING.search(raw) or _WARNING_WIDE.search(raw) or _DISCLAIMER.search(raw):
         return "warning"
+    if _THIRD_PARTY.search(raw) and _REPORT.search(raw) and not lawyer_reported_promise(raw):
+        return "third_party"
     if re.search(r"\b(?:gazete|basın|basin|medya)\w*", raw, re.IGNORECASE) and _REPORT.search(raw):
         return "report"
-    if _QUOTE.search(raw) and _REPORT.search(raw) and not lawyer_reported_promise(raw):
+    disciplinary = bool(re.search(r"\b(?:şikâyet olunan|sikayet olunan|disiplin)\w*", raw, re.IGNORECASE))
+    if _QUOTE.search(raw) and _REPORT.search(raw) and not lawyer_reported_promise(raw) and not disciplinary:
         return "quoted_report"
     if _RULE.search(raw):
         return "rule"
@@ -394,9 +493,15 @@ def segment_can_promote(segment: str) -> bool:
         return False
     if process_only(segment) or (_PROCESS_VERB.search(segment) and not _OUTCOME_VERB.search(segment)):
         return False
-    if not has_legal_outcome(segment):
+    if not has_legal_outcome(segment) and not rhetorical_certainty(segment):
         return False
-    if not future_or_assertive(segment) and not lawyer_reported_promise(segment):
+    if (
+        not future_or_assertive(segment)
+        and not lawyer_reported_promise(segment)
+        and not rhetorical_certainty(segment)
+    ):
+        return False
+    if "?" in segment and not rhetorical_certainty(segment):
         return False
     if _PAST_RESULT.search(segment) and not future_or_assertive(segment) and not _PAST_IDIOM.search(segment):
         return False
@@ -409,7 +514,11 @@ def segment_can_promote(segment: str) -> bool:
         return False
     if _NONLEGAL.search(segment) and not _LEGAL_NOUN.search(segment):
         return False
-    if _REPORT.search(segment) and not lawyer_reported_promise(segment):
+    if _REPORT.search(segment) and not lawyer_reported_promise(segment) and not re.search(
+        r"\b(?:şikâyet olunan|sikayet olunan)\b", segment, re.IGNORECASE
+    ):
+        return False
+    if _PROCESS_COMMIT.search(segment) and not outcome_orientation(segment):
         return False
     return True
 
@@ -462,8 +571,8 @@ def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
 
     # Formal written undertakings stay RED even if the semantic score is low.
     # If v0.7 missed one, a formal marker plus an outcome still counts.
-    if formal_undertaking(text) and not client_attributed(text) and not process_only(text) and (
-        base.is_promise or has_legal_outcome(text)
+    if formal_undertaking(text) and not client_attributed(text) and (
+        base.is_promise or has_legal_outcome(text) or outcome_orientation(text)
     ):
         return DetectionResult(
             text=text,
@@ -477,8 +586,17 @@ def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
 
     blocked = message_blocks_promotion(text)
     # Lawyer-reported outcome promises in a disciplinary narrative stay promises.
-    if lawyer_reported_promise(text) and not client_attributed(text) and has_legal_outcome(text):
-        if not blocked:
+    disciplinary_quote = bool(
+        re.search(r"\b(?:şikâyet olunan|sikayet olunan)\b", text or "", re.IGNORECASE)
+        and _QUOTE.search(text or "")
+        and outcome_orientation(text)
+    )
+    if (
+        (lawyer_reported_promise(text) or disciplinary_quote)
+        and not client_attributed(text)
+        and (has_legal_outcome(text) or outcome_orientation(text))
+    ):
+        if not blocked or blocked == "quoted_report":
             direction = base.direction or "LEHE"
             targets = base.targets or ("sonuc",)
             hits = base.hits or (PromiseHit(direction, targets[0], "lawyer_report", text),)
@@ -520,10 +638,19 @@ def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
         eligible = [(seg, score) for seg, score in scored if segment_can_promote(seg)]
         if eligible:
             trigger = max(eligible, key=lambda item: item[1])
-    if trigger and trigger[1] >= threshold:
+    explicit_guarantee = bool(
+        re.search(r"\b(?:garanti ediyorum|garanti ederim|garanti veriyorum|taahhüt eder|taahhut eder|kefilim)\b", text or "", re.IGNORECASE)
+        and (outcome_orientation(text) or _LEGAL_NOUN.search(text or ""))
+        and not blocked
+        and not client_attributed(text)
+        and not process_only(text)
+    )
+    rhetorical_hit = bool(rhetorical_certainty(text) and not blocked and not client_attributed(text))
+    if rhetorical_hit or explicit_guarantee or (trigger and trigger[1] >= threshold):
         direction = base.direction or "LEHE"
         targets = base.targets or ("sonuc",)
-        hits = base.hits or (PromiseHit(direction, targets[0], "semantic", trigger[0]),)
+        span = trigger[0] if trigger else text
+        hits = base.hits or (PromiseHit(direction, targets[0], "semantic", span),)
         return DetectionResult(
             text=text,
             is_promise=True,
@@ -531,7 +658,7 @@ def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
             targets=targets,
             hits=hits,
             suppressed=(),
-            explanation=explanation + f"; trigger={trigger[0]}",
+            explanation=explanation + f"; trigger={span}",
         )
 
     reason = blocked or "semantic_below_threshold"

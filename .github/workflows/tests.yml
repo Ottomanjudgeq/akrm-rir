@@ -48,4 +48,4 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,semantic]"
       - name: Semantic tests
-        run: pytest tests/test_semantic_v080.py tests/test_semantic_v081.py
+        run: pytest tests/test_semantic_v080.py tests/test_semantic_v081.py tests/test_semantic_v082.py

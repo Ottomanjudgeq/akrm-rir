@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "akrm-rir"
-version = "0.8.1"
+version = "0.8.2"
 description = "AKRM-RIR: Recursive Instability Regulation for hallucination-aware LM inference"
 authors = [{name = "Enes Akin"}]
 readme = "README.md"
