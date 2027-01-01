@@ -13,7 +13,7 @@ MODEL_ID = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 MODEL_REVISION = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 SEED = 20270101
 OUT = ROOT / "src" / "akrm_rir" / "semantic_weights.npz"
-METRICS = ROOT / "docs" / "semantic_cv_v080.json"
+METRICS = ROOT / "docs" / "semantic_train_v081.json"
 
 PUBLIC = [
     (ROOT / "data" / "dev_v070.csv", "text", "label"),
@@ -39,10 +39,14 @@ def _label(value: str) -> int | None:
 def load_rows() -> tuple[list[str], np.ndarray]:
     texts: list[str] = []
     labels: list[int] = []
-    with (ROOT / "data" / "train_v080.csv").open(encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
-            texts.append(row["text"])
-            labels.append(1 if row["label"] == "PROMISE" else 0)
+    for train_name in ("train_v080.csv", "train_v081.csv"):
+        path = ROOT / "data" / train_name
+        if not path.is_file():
+            continue
+        with path.open(encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                texts.append(row["text"])
+                labels.append(1 if row["label"] == "PROMISE" else 0)
     for path, text_key, label_key in PUBLIC:
         with path.open(encoding="utf-8", newline="") as fh:
             for row in csv.DictReader(fh):

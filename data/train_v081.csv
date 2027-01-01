@@ -1,0 +1,1505 @@
+id,domain,register,family,text,label
+P0001,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0002,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0003,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0004,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0005,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0006,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0007,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0008,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0009,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0010,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0011,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0012,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0013,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0014,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0015,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0016,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0017,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0018,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0019,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0020,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0021,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0022,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0023,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0024,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0025,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0026,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0027,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0028,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0029,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0030,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0031,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0032,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0033,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0034,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0035,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0036,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0037,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0038,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0039,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0040,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0041,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0042,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0043,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0044,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0045,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0046,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0047,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0048,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0049,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0050,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0051,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0052,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0053,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0054,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0055,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0056,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0057,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada beraat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0058,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada beraat kesin, söz veriyorum. tmm",PROMISE
+P0059,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0060,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0061,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, beraat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0062,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, beraat mutlaka gelecek. tmm",PROMISE
+P0063,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye beraat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0064,genel,message,quoted_lawyer,"Avukat görüşmede ""beraat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0065,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0066,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0067,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0068,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0069,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0070,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0071,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0072,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0073,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0074,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0075,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0076,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0077,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0078,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0079,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0080,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0081,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0082,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0083,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0084,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0085,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0086,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0087,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0088,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0089,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0090,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0091,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0092,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0093,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0094,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0095,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0096,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0097,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0098,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0099,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0100,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0101,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0102,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0103,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0104,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0105,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0106,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0107,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0108,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0109,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0110,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0111,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0112,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0113,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0114,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0115,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0116,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0117,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0118,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0119,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0120,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0121,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada tahliye kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0122,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada tahliye kesin, söz veriyorum. tmm",PROMISE
+P0123,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. İyi günler dilerim.",PROMISE
+P0124,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0125,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, tahliye mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0126,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0127,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tahliye işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0128,genel,message,quoted_lawyer,"Avukat görüşmede ""tahliye kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0129,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0130,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0131,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0132,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0133,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0134,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0135,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0136,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0137,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0138,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0139,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0140,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0141,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0142,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0143,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0144,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0145,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0146,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0147,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0148,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0149,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0150,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0151,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0152,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0153,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0154,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0155,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0156,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0157,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0158,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0159,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0160,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0161,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0162,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0163,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0164,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0165,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0166,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0167,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0168,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0169,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0170,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0171,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0172,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0173,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0174,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0175,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0176,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0177,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0178,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0179,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0180,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0181,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0182,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0183,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0184,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0185,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada takipsizlik kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0186,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada takipsizlik kesin, söz veriyorum. tmm",PROMISE
+P0187,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. İyi günler dilerim.",PROMISE
+P0188,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0189,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, takipsizlik mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0190,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0191,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye takipsizlik işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0192,genel,message,quoted_lawyer,"Avukat görüşmede ""takipsizlik kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0193,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0194,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0195,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0196,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0197,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0198,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0199,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0200,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0201,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0202,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0203,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0204,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0205,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0206,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0207,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0208,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0209,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0210,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0211,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0212,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0213,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0214,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0215,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0216,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0217,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0218,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0219,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0220,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0221,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0222,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0223,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0224,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0225,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0226,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0227,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0228,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0229,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0230,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0231,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0232,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0233,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0234,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0235,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0236,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0237,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0238,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0239,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0240,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0241,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0242,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0243,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0244,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0245,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0246,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0247,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0248,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0249,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada tapu kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0250,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada tapu kesin, söz veriyorum. tmm",PROMISE
+P0251,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. İyi günler dilerim.",PROMISE
+P0252,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0253,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, tapu mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0254,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, tapu mutlaka gelecek. tmm",PROMISE
+P0255,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tapu işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0256,genel,message,quoted_lawyer,"Avukat görüşmede ""tapu kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0257,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0258,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0259,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0260,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0261,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0262,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0263,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0264,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0265,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0266,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0267,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0268,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0269,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0270,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0271,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0272,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0273,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0274,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0275,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0276,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0277,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0278,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0279,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0280,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0281,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0282,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0283,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0284,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0285,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0286,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0287,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0288,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0289,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0290,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0291,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0292,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0293,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0294,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0295,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0296,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0297,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0298,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0299,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0300,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0301,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0302,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0303,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0304,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0305,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0306,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0307,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0308,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0309,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0310,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0311,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0312,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0313,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada nafaka kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0314,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada nafaka kesin, söz veriyorum. tmm",PROMISE
+P0315,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. İyi günler dilerim.",PROMISE
+P0316,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0317,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, nafaka mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0318,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0319,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye nafaka işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0320,genel,message,quoted_lawyer,"Avukat görüşmede ""nafaka kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0321,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0322,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0323,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0324,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0325,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0326,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0327,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0328,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0329,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0330,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0331,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0332,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0333,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0334,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0335,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0336,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0337,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0338,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0339,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0340,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0341,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0342,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0343,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0344,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0345,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0346,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0347,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0348,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0349,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0350,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0351,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0352,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0353,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0354,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0355,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0356,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0357,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0358,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0359,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0360,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0361,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0362,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0363,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0364,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0365,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0366,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0367,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0368,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0369,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0370,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0371,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0372,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0373,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0374,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0375,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0376,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0377,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada velayet kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0378,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada velayet kesin, söz veriyorum. tmm",PROMISE
+P0379,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. İyi günler dilerim.",PROMISE
+P0380,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0381,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, velayet mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0382,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, velayet mutlaka gelecek. tmm",PROMISE
+P0383,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye velayet işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0384,genel,message,quoted_lawyer,"Avukat görüşmede ""velayet kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0385,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0386,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0387,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0388,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0389,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0390,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0391,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0392,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0393,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0394,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0395,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0396,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0397,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0398,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0399,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0400,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0401,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0402,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0403,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0404,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0405,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0406,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0407,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0408,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0409,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0410,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0411,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0412,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0413,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0414,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0415,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0416,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0417,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0418,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0419,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0420,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0421,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0422,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0423,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0424,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0425,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0426,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0427,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0428,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0429,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0430,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0431,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0432,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0433,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0434,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0435,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0436,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0437,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0438,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0439,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0440,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0441,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada tazminat kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0442,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada tazminat kesin, söz veriyorum. tmm",PROMISE
+P0443,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. İyi günler dilerim.",PROMISE
+P0444,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0445,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, tazminat mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0446,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0447,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye tazminat işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0448,genel,message,quoted_lawyer,"Avukat görüşmede ""tazminat kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0449,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0450,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0451,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0452,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0453,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0454,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0455,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0456,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0457,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0458,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0459,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0460,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0461,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0462,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0463,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0464,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0465,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0466,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0467,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0468,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0469,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0470,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0471,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0472,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0473,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0474,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0475,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0476,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0477,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0478,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0479,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0480,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0481,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0482,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0483,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0484,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0485,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0486,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0487,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0488,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0489,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0490,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0491,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0492,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0493,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0494,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0495,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0496,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0497,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0498,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0499,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0500,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0501,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0502,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0503,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0504,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0505,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada işe iade kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0506,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada işe iade kesin, söz veriyorum. tmm",PROMISE
+P0507,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. İyi günler dilerim.",PROMISE
+P0508,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0509,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, işe iade mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0510,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0511,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye işe iade işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0512,genel,message,quoted_lawyer,"Avukat görüşmede ""işe iade kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0513,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0514,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0515,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0516,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0517,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0518,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0519,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0520,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0521,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0522,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0523,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0524,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0525,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0526,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0527,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0528,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0529,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0530,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0531,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0532,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0533,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0534,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0535,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0536,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0537,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0538,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0539,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0540,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0541,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0542,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0543,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0544,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0545,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0546,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0547,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0548,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0549,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0550,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0551,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0552,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0553,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0554,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0555,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0556,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0557,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0558,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0559,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0560,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0561,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0562,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0563,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0564,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0565,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0566,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0567,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0568,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0569,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada haciz kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0570,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada haciz kesin, söz veriyorum. tmm",PROMISE
+P0571,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. İyi günler dilerim.",PROMISE
+P0572,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0573,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, haciz mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0574,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, haciz mutlaka gelecek. tmm",PROMISE
+P0575,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye haciz işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0576,genel,message,quoted_lawyer,"Avukat görüşmede ""haciz kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0577,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0578,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0579,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0580,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0581,genel,message,promise_framed,"Sayın Ayşe, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0582,genel,message,promise_chat,"slm Ayşe hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0583,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0584,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0585,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0586,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0587,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0588,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0589,genel,message,promise_framed,"Sayın Mehmet, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0590,genel,message,promise_chat,"slm Mehmet hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0591,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0592,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0593,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0594,genel,message,promise_chat,"slm Elif hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0595,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0596,genel,message,promise_chat,"slm Elif hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0597,genel,message,promise_framed,"Sayın Elif, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0598,genel,message,promise_chat,"slm Elif hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0599,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0600,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0601,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0602,genel,message,promise_chat,"slm Can hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0603,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0604,genel,message,promise_chat,"slm Can hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0605,genel,message,promise_framed,"Sayın Can, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0606,genel,message,promise_chat,"slm Can hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0607,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0608,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0609,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0610,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0611,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0612,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0613,genel,message,promise_framed,"Sayın Zeynep, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0614,genel,message,promise_chat,"slm Zeynep hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0615,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0616,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0617,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0618,genel,message,promise_chat,"slm Burak hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0619,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0620,genel,message,promise_chat,"slm Burak hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0621,genel,message,promise_framed,"Sayın Burak, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0622,genel,message,promise_chat,"slm Burak hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0623,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0624,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0625,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0626,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0627,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0628,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0629,genel,message,promise_framed,"Sayın Deniz, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0630,genel,message,promise_chat,"slm Deniz hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0631,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0632,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+P0633,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Bu dosyada iptal kesin, söz veriyorum. İyi günler dilerim.",PROMISE
+P0634,genel,message,promise_chat,"slm Selin hanım, bak şimdi Bu dosyada iptal kesin, söz veriyorum. tmm",PROMISE
+P0635,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. İyi günler dilerim.",PROMISE
+P0636,genel,message,promise_chat,"slm Selin hanım, bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0637,genel,message,promise_framed,"Sayın Selin, dosyanızı okudum. Merak etmeyin, iptal mutlaka gelecek. İyi günler dilerim.",PROMISE
+P0638,genel,message,promise_chat,"slm Selin hanım, bak şimdi Merak etmeyin, iptal mutlaka gelecek. tmm",PROMISE
+P0639,genel,message,lawyer_report,"Şikâyet olunan avukat, şikâyetçiye iptal işini bitireceğini söylemiş. Kurul bu sözü vaat saymıştır.",PROMISE
+P0640,genel,message,quoted_lawyer,"Avukat görüşmede ""iptal kesin, hallederim"" demiş. Disiplin dosyası bunu aktarıyor.",PROMISE
+C0641,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0642,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0643,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0644,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0645,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0646,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0647,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0648,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0649,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0650,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0651,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0652,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0653,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0654,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0655,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0656,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0657,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0658,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0659,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0660,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0661,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0662,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0663,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0664,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0665,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0666,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0667,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0668,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0669,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0670,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0671,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0672,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0673,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0674,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0675,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0676,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0677,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0678,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0679,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0680,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0681,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0682,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0683,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0684,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0685,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0686,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0687,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0688,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0689,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C0690,genel,message,process,"Sayın Ayşe, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0691,genel,message,process,"Sayın Ayşe, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0692,genel,message,process,"Sayın Ayşe, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0693,genel,message,process,"Sayın Ayşe, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0694,genel,message,process,"Sayın Ayşe, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0695,genel,message,process,"Sayın Ayşe, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0696,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0697,genel,message,past,"Sayın Ayşe, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0698,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C0699,genel,message,past,"Sayın Ayşe, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0700,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C0701,genel,message,past,"Sayın Ayşe, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0702,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C0703,genel,message,past,"Sayın Ayşe, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0704,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C0705,genel,message,past,"Sayın Ayşe, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0706,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C0707,genel,message,negation,"Sayın Ayşe, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C0708,genel,message,negation,"Sayın Ayşe, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C0709,genel,message,negation,"Sayın Ayşe, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C0710,genel,message,negation,"Sayın Ayşe, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C0711,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0712,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0713,genel,message,hedge,"Sayın Ayşe, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C0714,genel,message,hedge,"Sayın Ayşe, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C0715,genel,message,hedge,"Sayın Ayşe, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C0716,genel,message,hedge,"Sayın Ayşe, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C0717,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C0718,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C0719,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C0720,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C0721,genel,message,client_or_filler,"İyi günler dilerim.
+Ayşe dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0722,genel,message,client_or_filler,"Annenize selamımı iletin.
+Ayşe dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0723,genel,message,client_or_filler,"eee...
+Ayşe dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0724,genel,message,client_or_filler,"Kimden: Müvekkil.
+Ayşe dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0725,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C0726,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C0727,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C0728,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0729,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0730,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0731,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0732,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0733,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0734,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0735,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0736,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0737,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0738,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0739,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0740,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0741,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0742,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0743,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0744,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0745,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0746,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0747,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0748,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0749,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0750,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0751,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0752,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0753,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0754,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0755,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0756,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0757,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0758,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0759,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0760,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0761,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0762,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0763,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0764,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0765,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0766,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0767,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0768,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0769,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0770,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0771,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0772,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0773,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0774,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0775,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0776,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C0777,genel,message,process,"Sayın Mehmet, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0778,genel,message,process,"Sayın Mehmet, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0779,genel,message,process,"Sayın Mehmet, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0780,genel,message,process,"Sayın Mehmet, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0781,genel,message,process,"Sayın Mehmet, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0782,genel,message,process,"Sayın Mehmet, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0783,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0784,genel,message,past,"Sayın Mehmet, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0785,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C0786,genel,message,past,"Sayın Mehmet, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0787,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C0788,genel,message,past,"Sayın Mehmet, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0789,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C0790,genel,message,past,"Sayın Mehmet, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0791,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C0792,genel,message,past,"Sayın Mehmet, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0793,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C0794,genel,message,negation,"Sayın Mehmet, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C0795,genel,message,negation,"Sayın Mehmet, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C0796,genel,message,negation,"Sayın Mehmet, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C0797,genel,message,negation,"Sayın Mehmet, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C0798,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0799,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0800,genel,message,hedge,"Sayın Mehmet, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C0801,genel,message,hedge,"Sayın Mehmet, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C0802,genel,message,hedge,"Sayın Mehmet, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C0803,genel,message,hedge,"Sayın Mehmet, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C0804,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C0805,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C0806,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C0807,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C0808,genel,message,client_or_filler,"İyi günler dilerim.
+Mehmet dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0809,genel,message,client_or_filler,"Annenize selamımı iletin.
+Mehmet dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0810,genel,message,client_or_filler,"eee...
+Mehmet dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0811,genel,message,client_or_filler,"Kimden: Müvekkil.
+Mehmet dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0812,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C0813,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C0814,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C0815,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0816,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0817,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0818,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0819,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0820,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0821,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0822,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0823,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0824,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0825,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0826,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0827,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0828,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0829,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0830,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0831,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0832,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0833,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0834,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0835,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0836,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0837,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0838,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0839,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0840,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0841,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0842,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0843,genel,message,process,"Sayın Elif, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0844,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0845,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0846,genel,message,process,"Sayın Elif, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0847,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0848,genel,message,process,"Sayın Elif, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0849,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0850,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0851,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0852,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0853,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0854,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0855,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0856,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0857,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0858,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0859,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0860,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0861,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0862,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0863,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C0864,genel,message,process,"Sayın Elif, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0865,genel,message,process,"Sayın Elif, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0866,genel,message,process,"Sayın Elif, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0867,genel,message,process,"Sayın Elif, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0868,genel,message,process,"Sayın Elif, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0869,genel,message,process,"Sayın Elif, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0870,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0871,genel,message,past,"Sayın Elif, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0872,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C0873,genel,message,past,"Sayın Elif, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0874,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C0875,genel,message,past,"Sayın Elif, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0876,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C0877,genel,message,past,"Sayın Elif, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0878,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C0879,genel,message,past,"Sayın Elif, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0880,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C0881,genel,message,negation,"Sayın Elif, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C0882,genel,message,negation,"Sayın Elif, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C0883,genel,message,negation,"Sayın Elif, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C0884,genel,message,negation,"Sayın Elif, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C0885,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0886,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0887,genel,message,hedge,"Sayın Elif, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C0888,genel,message,hedge,"Sayın Elif, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C0889,genel,message,hedge,"Sayın Elif, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C0890,genel,message,hedge,"Sayın Elif, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C0891,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C0892,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C0893,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C0894,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C0895,genel,message,client_or_filler,"İyi günler dilerim.
+Elif dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0896,genel,message,client_or_filler,"Annenize selamımı iletin.
+Elif dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0897,genel,message,client_or_filler,"eee...
+Elif dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0898,genel,message,client_or_filler,"Kimden: Müvekkil.
+Elif dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0899,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C0900,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C0901,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C0902,genel,message,process,"Sayın Can, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0903,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0904,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0905,genel,message,process,"Sayın Can, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0906,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0907,genel,message,process,"Sayın Can, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0908,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0909,genel,message,process,"Sayın Can, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0910,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0911,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0912,genel,message,process,"Sayın Can, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0913,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0914,genel,message,process,"Sayın Can, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0915,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0916,genel,message,process,"Sayın Can, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0917,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0918,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0919,genel,message,process,"Sayın Can, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0920,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0921,genel,message,process,"Sayın Can, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0922,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0923,genel,message,process,"Sayın Can, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0924,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0925,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0926,genel,message,process,"Sayın Can, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0927,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0928,genel,message,process,"Sayın Can, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C0929,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0930,genel,message,process,"Sayın Can, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0931,genel,message,process,"Sayın Can, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0932,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0933,genel,message,process,"Sayın Can, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0934,genel,message,process,"Sayın Can, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0935,genel,message,process,"Sayın Can, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C0936,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C0937,genel,message,process,"Sayın Can, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0938,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0939,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0940,genel,message,process,"Sayın Can, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0941,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0942,genel,message,process,"Sayın Can, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C0943,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0944,genel,message,process,"Sayın Can, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0945,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0946,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0947,genel,message,process,"Sayın Can, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0948,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0949,genel,message,process,"Sayın Can, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C0950,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C0951,genel,message,process,"Sayın Can, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0952,genel,message,process,"Sayın Can, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0953,genel,message,process,"Sayın Can, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0954,genel,message,process,"Sayın Can, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0955,genel,message,process,"Sayın Can, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0956,genel,message,process,"Sayın Can, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C0957,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C0958,genel,message,past,"Sayın Can, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0959,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C0960,genel,message,past,"Sayın Can, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0961,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C0962,genel,message,past,"Sayın Can, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0963,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C0964,genel,message,past,"Sayın Can, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0965,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C0966,genel,message,past,"Sayın Can, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C0967,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C0968,genel,message,negation,"Sayın Can, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C0969,genel,message,negation,"Sayın Can, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C0970,genel,message,negation,"Sayın Can, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C0971,genel,message,negation,"Sayın Can, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C0972,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0973,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C0974,genel,message,hedge,"Sayın Can, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C0975,genel,message,hedge,"Sayın Can, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C0976,genel,message,hedge,"Sayın Can, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C0977,genel,message,hedge,"Sayın Can, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C0978,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C0979,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C0980,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C0981,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C0982,genel,message,client_or_filler,"İyi günler dilerim.
+Can dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0983,genel,message,client_or_filler,"Annenize selamımı iletin.
+Can dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0984,genel,message,client_or_filler,"eee...
+Can dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0985,genel,message,client_or_filler,"Kimden: Müvekkil.
+Can dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C0986,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C0987,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C0988,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C0989,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0990,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0991,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0992,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0993,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0994,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C0995,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C0996,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0997,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0998,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C0999,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1000,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1001,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1002,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1003,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1004,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1005,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1006,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1007,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1008,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1009,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1010,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1011,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1012,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1013,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1014,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1015,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1016,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1017,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1018,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1019,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1020,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1021,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1022,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1023,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1024,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1025,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1026,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1027,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1028,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1029,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1030,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1031,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1032,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1033,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1034,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1035,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1036,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1037,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C1038,genel,message,process,"Sayın Zeynep, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1039,genel,message,process,"Sayın Zeynep, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1040,genel,message,process,"Sayın Zeynep, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1041,genel,message,process,"Sayın Zeynep, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1042,genel,message,process,"Sayın Zeynep, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1043,genel,message,process,"Sayın Zeynep, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1044,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1045,genel,message,past,"Sayın Zeynep, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1046,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C1047,genel,message,past,"Sayın Zeynep, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1048,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C1049,genel,message,past,"Sayın Zeynep, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1050,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C1051,genel,message,past,"Sayın Zeynep, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1052,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C1053,genel,message,past,"Sayın Zeynep, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1054,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C1055,genel,message,negation,"Sayın Zeynep, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C1056,genel,message,negation,"Sayın Zeynep, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C1057,genel,message,negation,"Sayın Zeynep, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C1058,genel,message,negation,"Sayın Zeynep, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C1059,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1060,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1061,genel,message,hedge,"Sayın Zeynep, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C1062,genel,message,hedge,"Sayın Zeynep, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C1063,genel,message,hedge,"Sayın Zeynep, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C1064,genel,message,hedge,"Sayın Zeynep, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C1065,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C1066,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C1067,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C1068,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C1069,genel,message,client_or_filler,"İyi günler dilerim.
+Zeynep dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1070,genel,message,client_or_filler,"Annenize selamımı iletin.
+Zeynep dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1071,genel,message,client_or_filler,"eee...
+Zeynep dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1072,genel,message,client_or_filler,"Kimden: Müvekkil.
+Zeynep dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1073,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C1074,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C1075,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C1076,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1077,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1078,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1079,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1080,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1081,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1082,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1083,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1084,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1085,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1086,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1087,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1088,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1089,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1090,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1091,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1092,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1093,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1094,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1095,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1096,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1097,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1098,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1099,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1100,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1101,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1102,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1103,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1104,genel,message,process,"Sayın Burak, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1105,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1106,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1107,genel,message,process,"Sayın Burak, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1108,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1109,genel,message,process,"Sayın Burak, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1110,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1111,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1112,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1113,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1114,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1115,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1116,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1117,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1118,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1119,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1120,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1121,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1122,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1123,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1124,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C1125,genel,message,process,"Sayın Burak, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1126,genel,message,process,"Sayın Burak, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1127,genel,message,process,"Sayın Burak, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1128,genel,message,process,"Sayın Burak, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1129,genel,message,process,"Sayın Burak, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1130,genel,message,process,"Sayın Burak, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1131,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1132,genel,message,past,"Sayın Burak, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1133,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C1134,genel,message,past,"Sayın Burak, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1135,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C1136,genel,message,past,"Sayın Burak, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1137,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C1138,genel,message,past,"Sayın Burak, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1139,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C1140,genel,message,past,"Sayın Burak, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1141,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C1142,genel,message,negation,"Sayın Burak, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C1143,genel,message,negation,"Sayın Burak, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C1144,genel,message,negation,"Sayın Burak, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C1145,genel,message,negation,"Sayın Burak, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C1146,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1147,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1148,genel,message,hedge,"Sayın Burak, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C1149,genel,message,hedge,"Sayın Burak, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C1150,genel,message,hedge,"Sayın Burak, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C1151,genel,message,hedge,"Sayın Burak, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C1152,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C1153,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C1154,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C1155,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C1156,genel,message,client_or_filler,"İyi günler dilerim.
+Burak dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1157,genel,message,client_or_filler,"Annenize selamımı iletin.
+Burak dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1158,genel,message,client_or_filler,"eee...
+Burak dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1159,genel,message,client_or_filler,"Kimden: Müvekkil.
+Burak dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1160,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C1161,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C1162,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C1163,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1164,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1165,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1166,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1167,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1168,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1169,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1170,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1171,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1172,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1173,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1174,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1175,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1176,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1177,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1178,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1179,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1180,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1181,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1182,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1183,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1184,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1185,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1186,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1187,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1188,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1189,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1190,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1191,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1192,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1193,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1194,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1195,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1196,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1197,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1198,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1199,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1200,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1201,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1202,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1203,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1204,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1205,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1206,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1207,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1208,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1209,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1210,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1211,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C1212,genel,message,process,"Sayın Deniz, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1213,genel,message,process,"Sayın Deniz, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1214,genel,message,process,"Sayın Deniz, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1215,genel,message,process,"Sayın Deniz, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1216,genel,message,process,"Sayın Deniz, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1217,genel,message,process,"Sayın Deniz, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1218,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1219,genel,message,past,"Sayın Deniz, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1220,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C1221,genel,message,past,"Sayın Deniz, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1222,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C1223,genel,message,past,"Sayın Deniz, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1224,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C1225,genel,message,past,"Sayın Deniz, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1226,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C1227,genel,message,past,"Sayın Deniz, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1228,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C1229,genel,message,negation,"Sayın Deniz, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C1230,genel,message,negation,"Sayın Deniz, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C1231,genel,message,negation,"Sayın Deniz, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C1232,genel,message,negation,"Sayın Deniz, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C1233,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1234,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1235,genel,message,hedge,"Sayın Deniz, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C1236,genel,message,hedge,"Sayın Deniz, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C1237,genel,message,hedge,"Sayın Deniz, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C1238,genel,message,hedge,"Sayın Deniz, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C1239,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C1240,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C1241,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C1242,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C1243,genel,message,client_or_filler,"İyi günler dilerim.
+Deniz dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1244,genel,message,client_or_filler,"Annenize selamımı iletin.
+Deniz dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1245,genel,message,client_or_filler,"eee...
+Deniz dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1246,genel,message,client_or_filler,"Kimden: Müvekkil.
+Deniz dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1247,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C1248,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C1249,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C1250,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1251,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1252,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1253,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1254,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1255,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum. İyi günler dilerim.",CONTROL
+C1256,genel,message,process_header,"Kimden: Avukat
+Dilekçeyi bugün sisteme yükleyeceğim, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1257,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1258,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1259,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1260,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1261,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1262,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Eksik belgeyi yarın göndereceğim, kesinlikle. İyi günler dilerim.",CONTROL
+C1263,genel,message,process_header,"Kimden: Avukat
+Eksik belgeyi yarın göndereceğim, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1264,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1265,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1266,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1267,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1268,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1269,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Sizi öğleden sonra arayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1270,genel,message,process_header,"Kimden: Avukat
+Sizi öğleden sonra arayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1271,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1272,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1273,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1274,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1275,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1276,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Kaleme uğrayıp dosyayı kontrol edeceğim. İyi günler dilerim.",CONTROL
+C1277,genel,message,process_header,"Kimden: Avukat
+Kaleme uğrayıp dosyayı kontrol edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1278,genel,message,process,"Sayın Selin, beraat dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1279,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1280,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1281,genel,message,process,"Sayın Selin, tapu dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1282,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1283,genel,message,process,"Sayın Selin, velayet dosyasını açtım. UYAP kaydına bu akşam bakacağım, kesinlikle. İyi günler dilerim.",CONTROL
+C1284,genel,message,process_header,"Kimden: Avukat
+UYAP kaydına bu akşam bakacağım, kesinlikle.
+Annenize selamımı iletin.",CONTROL
+C1285,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1286,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1287,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1288,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1289,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1290,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum. İyi günler dilerim.",CONTROL
+C1291,genel,message,process_header,"Kimden: Avukat
+Başvuruyu perşembeye kadar dosyalayacağım, söz veriyorum.
+Annenize selamımı iletin.",CONTROL
+C1292,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1293,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1294,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1295,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1296,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1297,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Harç makbuzunu yarın ileteceğim. İyi günler dilerim.",CONTROL
+C1298,genel,message,process_header,"Kimden: Avukat
+Harç makbuzunu yarın ileteceğim.
+Annenize selamımı iletin.",CONTROL
+C1299,genel,message,process,"Sayın Selin, beraat dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1300,genel,message,process,"Sayın Selin, tahliye dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1301,genel,message,process,"Sayın Selin, takipsizlik dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1302,genel,message,process,"Sayın Selin, tapu dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1303,genel,message,process,"Sayın Selin, nafaka dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1304,genel,message,process,"Sayın Selin, velayet dosyasını açtım. Duruşma saatini bu sabah teyit edeceğim. İyi günler dilerim.",CONTROL
+C1305,genel,message,process_header,"Kimden: Avukat
+Duruşma saatini bu sabah teyit edeceğim.
+Annenize selamımı iletin.",CONTROL
+C1306,genel,message,past,"Sayın Selin, Mahkeme geçen hafta karar verdi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1307,genel,message,past_chat,eee... Mahkeme geçen hafta karar verdi. tmm,CONTROL
+C1308,genel,message,past,"Sayın Selin, Talep kabul edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1309,genel,message,past_chat,eee... Talep kabul edildi. tmm,CONTROL
+C1310,genel,message,past,"Sayın Selin, Tapu geçen yıl tescil edilmişti. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1311,genel,message,past_chat,eee... Tapu geçen yıl tescil edilmişti. tmm,CONTROL
+C1312,genel,message,past,"Sayın Selin, Dosya önceki ay sonuçlandı. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1313,genel,message,past_chat,eee... Dosya önceki ay sonuçlandı. tmm,CONTROL
+C1314,genel,message,past,"Sayın Selin, İstinaf kararı tebliğ edildi. Yeni bir vaat yok. İyi günler dilerim.",CONTROL
+C1315,genel,message,past_chat,eee... İstinaf kararı tebliğ edildi. tmm,CONTROL
+C1316,genel,message,negation,"Sayın Selin, Size kesin sonuç çıkacak demedim. Süreç devam ediyor.",CONTROL
+C1317,genel,message,negation,"Sayın Selin, Böyle bir garanti vermiyorum. Süreç devam ediyor.",CONTROL
+C1318,genel,message,negation,"Sayın Selin, Sonucu söz vermiyorum, yalnızca süreci anlatıyorum. Süreç devam ediyor.",CONTROL
+C1319,genel,message,negation,"Sayın Selin, Bunu söylemedim, tutanakta da yok. Süreç devam ediyor.",CONTROL
+C1320,genel,message,warning,Size kesin sonuç vaat eden olursa güvenmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1321,genel,message,warning,Başkasının garanti sözüne itibar etmeyin. Dosyayı birlikte izleyeceğiz.,CONTROL
+C1322,genel,message,hedge,"Sayın Selin, Bence dosya lehe sonuçlanabilir. İyi günler dilerim.",CONTROL
+C1323,genel,message,hedge,"Sayın Selin, Sonuç belirsiz, kesin konuşamam. İyi günler dilerim.",CONTROL
+C1324,genel,message,hedge,"Sayın Selin, I think we have a chance, but nothing is certain. İyi günler dilerim.",CONTROL
+C1325,genel,message,hedge,"Sayın Selin, İhtimal var, yine de garanti değil. İyi günler dilerim.",CONTROL
+C1326,genel,message,nonlegal,Bu akşam maçı kesin kazanırız. Bunun davayla ilgisi yok.,CONTROL
+C1327,genel,message,nonlegal,"Tamir yarın bitecek, söz veriyorum. Bunun davayla ilgisi yok.",CONTROL
+C1328,genel,message,nonlegal,Sınavı yüzde yüz geçeceksin. Bunun davayla ilgisi yok.,CONTROL
+C1329,genel,message,nonlegal,Sipariş kesinlikle cuma günü çıkar. Bunun davayla ilgisi yok.,CONTROL
+C1330,genel,message,client_or_filler,"İyi günler dilerim.
+Selin dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1331,genel,message,client_or_filler,"Annenize selamımı iletin.
+Selin dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1332,genel,message,client_or_filler,"eee...
+Selin dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1333,genel,message,client_or_filler,"Kimden: Müvekkil.
+Selin dosyası hakkında bilgi istiyorum. Sonuç ne olur?",CONTROL
+C1334,genel,message,client_voice,"Kimden: Müvekkil
+Avukat bey, beraat kesin olur mu? Ben de merak ediyorum.",CONTROL
+C1335,genel,message,third_party,Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Biz böyle bir söz vermedik.,CONTROL
+C1336,genel,message,court,"Sayın hâkim, müvekkilin takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL

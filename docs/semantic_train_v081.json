@@ -1,0 +1,23 @@
+{
+  "n": 3309,
+  "positives": 1619,
+  "seed": 20270101,
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "cv_folds": 5,
+  "cv_auc_mean": 0.9775887093363476,
+  "cv_auc_folds": [
+    0.9757286872671489,
+    0.9732723354518227,
+    0.9806779165753525,
+    0.9775732339834904,
+    0.980691373403924
+  ],
+  "threshold": 0.54,
+  "oof_tp": 1514,
+  "oof_fn": 105,
+  "oof_fp": 91,
+  "oof_tn": 1599,
+  "oof_recall": 0.9351451513279803,
+  "oof_false_alarm": 0.05384615384615385
+}
