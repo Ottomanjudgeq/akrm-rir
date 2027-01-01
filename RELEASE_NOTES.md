@@ -1,3 +1,30 @@
+# AKRM-RIR v0.8.1 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.8.1, v0.8.0 anlamsal hibritinin gerçek metinlerdeki gerilemelerini düzeltir. Selam, kapanış ve kısa dolgu cümleleri vaat adayı olmaz. Süreç taahhüdü, geçmiş sonuç, inkâr, çekince, müvekkil başlığı ve hukuk dışı kesinlik anlamsal yükseltmeyi engeller. Disiplin anlatısında avukatın kendi sonuç vaadi vaat sayılır. Resmî yazılı taahhütte v0.7.0 RED kararı korunur.
+
+**English:** v0.8.1 fixes real-text regressions of the v0.8.0 semantic hybrid. Greetings, closings, and short fillers cannot trigger a promise. Process commitments, past results, denials, hedges, client headers, and non-legal certainty block semantic promotion. A lawyer's own outcome promise in a disciplinary narrative remains a promise. A v0.7.0 RED on a formal written undertaking is kept.
+
+The 150-item set frozen at 2027-01-01 10:35:53 TSİ was scored on v0.8.0 and is now burned. It was not read for v0.8.1. A fresh blind set is not scored in this release.
+
+## Changes since v0.8.0
+
+- Content segments and sentence windows replace isolated max-over-fillers.
+- Semantic promotion requires a legal outcome and a future or assertive orientation.
+- `data/train_v081.csv` adds multi-sentence hard negatives. The classifier was retrained.
+- Message-level CV, threshold 0.41: recall 1572/1619 (97.1%), false alarms 0/1690. Single-sentence recall 524/554, FA 0/536. Multi-sentence recall 1048/1065, FA 0/1154. v0.8.0 CV was recall 879/979 and FA 99/994 on the earlier pool.
+- In-sample with the extra installed: TBB 20/20, FA 0/7; Cicero 15/15, FA 0/53; adversarial 55/55, FA 0/45; held-out 44 22/22, FA 0/22; dev 80/80, FA 0/80.
+- ONNX runtime was not added. The Hub revision still publishes ONNX files for a later port; this release scores with sentence-transformers.
+
+### Limitations
+
+The CV pool includes the public sets used while revising the gates, so it is not a blind measurement. Seen blind 120 recall is 44/60 and seen blind 60 recall is 20/30. The detector is not legal advice.
+
+---
+
 # AKRM-RIR v0.8.0 — 2027-01-01
 
 **Date:** 2027-01-01

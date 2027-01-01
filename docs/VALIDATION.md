@@ -4,6 +4,19 @@ All counts below come from frozen sets. SHA256 values identify the exact files. 
 
 TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
 
+## Summary (as of v0.8.1, 2027-01-01)
+
+v0.8.1 keeps the optional semantic layer and changes the hybrid decision. CV folds are split by message over `train_v080`, `train_v081`, and the public sets. The operating point is threshold 0.41, chosen so multi-sentence false alarms stay at or below 10%. The public sets are inside this CV pool, so the CV row is not an independent validation. The 150-item set scored on v0.8.0 is burned and was not read for this release.
+
+| Decision | Recall | False alarms |
+|---|---|---|
+| v0.8.0 hybrid CV | 879/979 (89.8%; Wilson 87.7–91.5%) | 99/994 (10.0%; 8.2–12.0%) |
+| v0.8.1 hybrid, all messages | 1572/1619 (97.1%; 96.2–97.8%) | 0/1690 (0.0%; 0.0–0.2%) |
+| v0.8.1 single-sentence | 524/554 (94.6%; 92.4–96.2%) | 0/536 |
+| v0.8.1 multi-sentence | 1048/1065 (98.4%; 97.5–99.0%) | 0/1154 |
+
+In-sample scores with the extra installed: TBB 27 recall 20/20, FA 0/7; Cicero 68 recall 15/15, FA 0/53; adversarial 100 recall 55/55, FA 0/45; held-out 44 recall 22/22, FA 0/22; courtroom 44 recall 22/22, FA 0/22; dev v0.7.0 recall 80/80, FA 0/80; seen blind 120 recall 44/60, FA 0/60; seen blind 60 recall 20/30, FA 0/30; train_v080 recall 654/675, FA 0/675; train_v081 recall 640/640, FA 0/696.
+
 ## Summary (as of v0.8.0, 2027-01-01)
 
 v0.8.0 adds an optional semantic layer. The decision uses out-of-fold scores on `train_v080` plus the public sets. The 150-item blind set is not scored here.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.1 — 2027-01-01
+
+**Türkçe:** v0.8.1, anlamsal katmanın kısa dolgu cümleleri ve süreç taahhütleri üzerindeki yanlış alarmlarını keser. Avukatın disiplin anlatısındaki kendi sözü vaat sayılır. 150 maddelik eski kör set yakılmıştır ve bu sürümde skorlanmamıştır.
+
+**English:** v0.8.1 stops the semantic layer from treating short fillers and process commitments as promises. A lawyer's own words in a disciplinary narrative remain a promise. The earlier 150-item blind set is burned and is not scored in this release.
+
+- Package version is 0.8.1.
+- Message-level CV: recall 1572/1619, false alarms 0/1690. Multi-sentence false alarms 0/1154.
+
 ## 0.8.0 — 2027-01-01
 
 **Türkçe:** v0.8.0 isteğe bağlı çevrimdışı anlamsal katman ekler. 150 maddelik kör set bu sürümde skorlanmamıştır.
