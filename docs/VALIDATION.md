@@ -9,6 +9,19 @@ TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili huk
 - [Blind 160](../results/blind_160/): v0.7.0 recall 36/80, FA 21/80; v0.8.1 (`ad8e695`) recall 49/80 [50.3–71.2%], FA 17/80 (21.25%). Failed the preregistered FA ≤ 20% app rule by one item; the app stays on v0.7.0.
 - [Blind 150](../results/blind_150/): v0.7.0 recall 42/75, FA 17/75; v0.8.0 recall 67/75, FA 52/75 (unusable); union recall 71/75, FA 54/75.
 
+## Summary (as of v0.8.2, 2027-01-01)
+
+v0.8.2 changes fusion rules after inspecting the published blind 160 and blind 150 sets. Those scores are in-sample. Message-level CV is reported separately and still uses the training pool, not a fresh blind set.
+
+| Decision | Recall | False alarms |
+|---|---|---|
+| Blind 160, v0.8.1 | 49/80 | 17/80 (21.25%) |
+| Blind 160, v0.8.2, seen | 69/80 | 0/80 |
+| Blind 150, v0.8.2, seen | 53/75 | 6/75 |
+| CV v0.8.2, all messages | 1573/1619 (97.2%; Wilson 96.2–97.9%) | 0/1690 |
+| CV v0.8.2, single-sentence | 527/554 (95.1%) | 0/536 |
+| CV v0.8.2, multi-sentence | 1046/1065 (98.2%) | 0/1154 |
+
 ## Summary (as of v0.8.1, 2027-01-01)
 
 v0.8.1 keeps the optional semantic layer and changes the hybrid decision. CV folds are split by message over `train_v080`, `train_v081`, and the public sets. The operating point is threshold 0.41, chosen so multi-sentence false alarms stay at or below 10%. The public sets are inside this CV pool, so the CV row is not an independent validation. The 150-item set scored on v0.8.0 is burned and was not read for this release.

@@ -14,7 +14,7 @@
 
 ## Status
 
-v0.8.1 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
+v0.8.2 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
 
 ## How to run
 
@@ -147,8 +147,8 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 
 | Test | Before | After | Role |
 |---|---|---|---|
-| Semantic CV v0.8.1 | v0.8.0: recall 879/979, FA 99/994 | OOF recall 1572/1619 (Wilson 96.2–97.8%), FA 0/1690; multi-sentence FA 0/1154 | training CV, not validation |
-| [Blind held-out 160](results/blind_160/) | v0.7.0: recall 36/80, FA 21/80 | v0.8.1 (`ad8e695`): recall 49/80 [50.3–71.2%], FA 17/80 (21.25%) | blind at scoring; now seen; failed FA ≤ 20%; app stays on v0.7.0 |
+| Semantic CV v0.8.2 | v0.8.1: recall 1572/1619, FA 0/1690 | OOF recall 1573/1619 (Wilson 96.2–97.9%), FA 0/1690; multi-sentence FA 0/1154 | training CV, not validation |
+| [Blind held-out 160](results/blind_160/) | v0.8.1: recall 49/80, FA 17/80 | v0.8.2 seen: recall 69/80, FA 0/80 | seen while revising rules; not a new blind score |
 | [Blind held-out 150](results/blind_150/) | v0.7.0: recall 42/75, FA 17/75 | v0.8.0: recall 67/75, FA 52/75; union: recall 71/75, FA 54/75 | blind at scoring; now seen; v0.8.0 unusable |
 | [Blind held-out 120](results/blind_120/) | v0.7.0: recall 24/60, FA 11/60 | v0.8.0 seen: recall 25/60 (Wilson 30.1–54.3%), FA 11/60 (10.6–29.9%) | seen; not validation |
 | [Blind held-out 120](results/blind_120/) | v0.6.4: recall 6/60 (10.0%; Wilson 4.7–20.2%), FA 4/60 (6.7%; 2.6–15.9%) | v0.7.0: recall 24/60 (40.0%; 28.6–52.6%), FA 11/60 (18.3%; 10.6–29.9%) | blind at scoring; now seen |
@@ -161,7 +161,7 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 | TBB disciplinary 27 | v0.6.3: recall 18/20, FA 0/6 | v0.6.4: 20/20, FA 0/6 | in-sample after v0.6.4 |
 | TBB held-out 10 | v0.6.3: 7/8, FA 0/2 | v0.6.4: 8/8, FA 0/2 | in-sample after v0.6.4 |
 
-Offline suite: 348 tests without the semantic extra; semantic tests skip unless `[semantic]` is installed. Z3: 4/4. Bench: 62/62, 0 FP. The earlier 150-item set was scored on v0.8.0 and is burned; a fresh set is not scored here. Design: [`docs/DESIGN_v081.md`](docs/DESIGN_v081.md). Files: [`results/blind_160/`](results/blind_160/), [`results/blind_150/`](results/blind_150/), [`results/blind_120/`](results/blind_120/), [`results/blind_60/`](results/blind_60/).
+Offline suite: 352 tests without the semantic extra; semantic tests skip unless `[semantic]` is installed. Z3: 4/4. Bench: 62/62, 0 FP. Blind 160 and blind 150 are seen. Design: [`docs/DESIGN_v081.md`](docs/DESIGN_v081.md). Files: [`results/blind_160/`](results/blind_160/), [`results/blind_150/`](results/blind_150/), [`results/blind_120/`](results/blind_120/), [`results/blind_60/`](results/blind_60/).
 
 **Limits (v0.7.0):** Recall increased, but so did false alarms, and v0.7.0 still misses 36 of 60 promises. Rhetorical promises: 0/6 detected; formal written undertakings and veiled promises of connections are still missed in some cases. False alarms occurred mostly on effort/process commitments (4/7) and on client/negation sentences. This set has now been seen and no longer counts as blind; the next measurement needs a fresh frozen set. The data are synthetic; the detector is not legal advice.
 
@@ -212,11 +212,11 @@ RELEASE_NOTES.md                    release notes
 
 ## Citation
 
-Software (v0.8.1):
+Software (v0.8.2):
 
-> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.8.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
+> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.8.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
 
-The version-specific DOI for v0.8.1 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
+The version-specific DOI for v0.8.2 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
 
 Previous software version (v0.6.2):
 

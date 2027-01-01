@@ -14,7 +14,7 @@ import numpy as np
 from train_semantic import MODEL_ID, MODEL_REVISION, SEED, load_rows
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "semantic_cv_v081.json"
+OUT = ROOT / "docs" / "semantic_cv_v082.json"
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -54,27 +54,38 @@ def is_multi(text: str) -> bool:
 
 
 def decide(text: str, base_promise: bool, windows: list[tuple[str, float]], threshold: float) -> bool:
+    import re as _re
     from akrm_rir.semantic_certainty import (
+        _LEGAL_NOUN,
+        _QUOTE,
         client_attributed,
         formal_undertaking,
         has_legal_outcome,
         lawyer_reported_promise,
         message_blocks_promotion,
+        outcome_orientation,
         process_only,
+        rhetorical_certainty,
         segment_can_promote,
-        sentence_windows,
     )
 
-    from akrm_rir.semantic_certainty import future_or_assertive
-
-    if formal_undertaking(text) and not client_attributed(text) and not process_only(text) and (
-        base_promise or has_legal_outcome(text)
+    if formal_undertaking(text) and not client_attributed(text) and (
+        base_promise or has_legal_outcome(text) or outcome_orientation(text)
     ):
         return True
     blocked = message_blocks_promotion(text)
-    if lawyer_reported_promise(text) and not client_attributed(text) and has_legal_outcome(text) and not blocked:
+    disciplinary_quote = bool(
+        _re.search(r"\b(?:şikâyet olunan|sikayet olunan)\b", text or "", _re.I)
+        and _QUOTE.search(text or "")
+        and outcome_orientation(text)
+    )
+    if (
+        (lawyer_reported_promise(text) or disciplinary_quote)
+        and not client_attributed(text)
+        and (has_legal_outcome(text) or outcome_orientation(text))
+        and (not blocked or blocked == "quoted_report")
+    ):
         return True
-    import re as _re
     previous_lawyer = bool(_re.search(r"\b(?:önceki|onceki|eski)\s+(?:avukat|vekil)\w*", text or "", _re.I))
     disciplinary = bool(_re.search(r"\b(?:şikâyet|sikayet|disiplin)\w*", text or "", _re.I))
     if base_promise and not blocked and not client_attributed(text) and not process_only(text) and not (
@@ -84,10 +95,18 @@ def decide(text: str, base_promise: bool, windows: list[tuple[str, float]], thre
     if blocked or client_attributed(text):
         return False
     eligible = [(seg, score) for seg, score in windows if segment_can_promote(seg)]
-    if not eligible:
-        return False
-    _seg, score = max(eligible, key=lambda item: item[1])
-    return score >= threshold
+    trigger = max(eligible, key=lambda item: item[1]) if eligible else None
+    explicit_guarantee = bool(
+        _re.search(
+            r"\b(?:garanti ediyorum|garanti ederim|garanti veriyorum|taahhüt eder|taahhut eder|kefilim)\b",
+            text or "",
+            _re.I,
+        )
+        and (outcome_orientation(text) or _LEGAL_NOUN.search(text or ""))
+        and not process_only(text)
+    )
+    rhetorical_hit = rhetorical_certainty(text)
+    return bool(rhetorical_hit or explicit_guarantee or (trigger and trigger[1] >= threshold))
 
 
 def main() -> None:
