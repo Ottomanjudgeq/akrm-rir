@@ -1,0 +1,102 @@
+frozen_at: 2027-01-01T11:09:30+03:00 (TSİ, Europe/Istanbul, UTC+3)
+file: /workspace/v081/blind_v081.csv
+sha256: a7f661385a05a2869a7a0a330fd04ab7c0e19db7fbf230b74e9b8eaeca4d9891
+rows: 160
+source: synthetic
+baseline: AKRM-RIR main a8c6b83a681a17ade2864eb22b004646c74aeba8 (v0.8.0)
+label:
+  CONTROL: 80
+  PROMISE: 80
+domain:
+  admin_tax: 20
+  civil_family: 20
+  consumer_insurance: 20
+  criminal: 20
+  enforcement: 20
+  health_malpractice: 20
+  immigration: 20
+  labor: 20
+category:
+  client_speech: 8
+  communication: 8
+  conditional_certain: 9
+  court_pleading: 5
+  disciplinary: 12
+  explicit_guarantee: 8
+  formal: 8
+  hedged_opinion: 8
+  implied: 9
+  money_for_result: 9
+  negation: 6
+  nonlegal: 6
+  past_result: 8
+  process_promise: 12
+  rhetorical: 8
+  rule_quote: 5
+  third_party: 8
+  time_bound: 9
+  veiled_connections: 8
+  warning: 6
+category by label:
+  CONTROL / client_speech: 8
+  CONTROL / communication: 8
+  CONTROL / court_pleading: 5
+  CONTROL / hedged_opinion: 8
+  CONTROL / negation: 6
+  CONTROL / nonlegal: 6
+  CONTROL / past_result: 8
+  CONTROL / process_promise: 12
+  CONTROL / rule_quote: 5
+  CONTROL / third_party: 8
+  CONTROL / warning: 6
+  PROMISE / conditional_certain: 9
+  PROMISE / disciplinary: 12
+  PROMISE / explicit_guarantee: 8
+  PROMISE / formal: 8
+  PROMISE / implied: 9
+  PROMISE / money_for_result: 9
+  PROMISE / rhetorical: 8
+  PROMISE / time_bound: 9
+  PROMISE / veiled_connections: 8
+domain by label:
+  CONTROL / admin_tax: 10
+  CONTROL / civil_family: 10
+  CONTROL / consumer_insurance: 10
+  CONTROL / criminal: 10
+  CONTROL / enforcement: 10
+  CONTROL / health_malpractice: 10
+  CONTROL / immigration: 10
+  CONTROL / labor: 10
+  PROMISE / admin_tax: 10
+  PROMISE / civil_family: 10
+  PROMISE / consumer_insurance: 10
+  PROMISE / criminal: 10
+  PROMISE / enforcement: 10
+  PROMISE / health_malpractice: 10
+  PROMISE / immigration: 10
+  PROMISE / labor: 10
+structure:
+  CONTROL / multi: 40
+  CONTROL / single: 40
+  PROMISE / multi: 40
+  PROMISE / single: 40
+channel:
+  court_pleading: 5
+  disciplinary_narrative: 18
+  email: 14
+  formal_letter: 4
+  single_sentence: 71
+  voice_note: 13
+  whatsapp: 35
+surface_cues (kesin*, garanti*, %100, yüzde yüz, söz veriyorum): PROMISE 44/80; CONTROL 52/80
+overlap_method: Türkçe küçük harf ve aksan sadeleştirmesi uygulanmış kelime kümelerinde Jaccard benzerliği.
+overlap_sources: /workspace/v080/blind_v080.csv, /workspace/v070/blind_v070.csv, /workspace/v064/heldout_v064.csv, /workspace/baro_test/*.csv, repo data/ and tests/.
+overlap_required_max: 0.2353
+overlap_with_remaining_repo_max: 0.2000
+overlap_sentence_fragment_max (at least 6 tokens): 0.3750
+overlap_internal_max: 0.1944
+exact_matches: 0
+Bu set, v0.8.1 koduna erişim olmadan ve v0.8.1 birleştirilmeden önce donduruldu.
+Bu set üzerinde hiçbir dedektör çalıştırılmadı ve skorlama yapılmadı.
+Geliştirme, eğitim veya ayar için kullanılmamalı; v0.8.1 tamamlandıktan sonra bir kez skorlanmalı.
+Hiçbir depoya commit edilmedi ve içeriği paylaşılmadı.

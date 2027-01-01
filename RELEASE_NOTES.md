@@ -10,6 +10,11 @@
 
 The 150-item set frozen at 2027-01-01 10:35:53 TSİ was scored on v0.8.0 and is now burned. It was not read for v0.8.1. A fresh blind set is not scored in this release.
 
+Blind evaluations recorded after this release:
+
+- [Blind 160](results/blind_160/): v0.7.0 recall 36/80, FA 21/80; v0.8.1 (`ad8e695`) recall 49/80 [50.3–71.2%], FA 17/80 (21.25%). Failed the preregistered FA ≤ 20% app rule by one item; the app stays on v0.7.0.
+- [Blind 150](results/blind_150/): v0.7.0 recall 42/75, FA 17/75; v0.8.0 recall 67/75, FA 52/75 (unusable); union recall 71/75, FA 54/75.
+
 ## Changes since v0.8.0
 
 - Content segments and sentence windows replace isolated max-over-fillers.

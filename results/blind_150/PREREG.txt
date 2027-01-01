@@ -1,0 +1,6 @@
+Pre-registration before scoring blind_v080 (written 2027-01-01 10:54:31 +03, before any detector run on it):
+Variants scored exactly once each:
+ A = v0.7.0 compositional (main a8c6b83 with AKRM_SEMANTIC=0)
+ B = v0.8.0 hybrid, semantic extra on (main a8c6b83 default)
+ C = union: RED if B RED or A RED
+Primary = B. Metrics: recall on 75 PROMISE, FA on 75 CONTROL, Wilson 95%.

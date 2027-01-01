@@ -1,0 +1,135 @@
+{
+  "required": {
+    "max": 0.23529411764705882,
+    "top": [
+      {
+        "score": 0.23529411764705882,
+        "id": "B081-033",
+        "text": "Adli emanet altındaki telefonun imajını incelemek için yapacağımız başvuruyu kesinlikle yarın sabah savcılığa vereceğim, söz veriyorum.",
+        "match": "Söz veriyorum. Dilekçeyi yarın vereceğim.",
+        "source": "v081/repo_ro/tests/test_criminal_certainty.py"
+      },
+      {
+        "score": 0.2,
+        "id": "B081-013",
+        "text": "Sigorta tahkim komisyonundan gelecek her bildirimi, geldiği gün size ileteceğime söz veriyorum.",
+        "match": "Velayet size geçecek, buna söz veriyorum.",
+        "source": "v081/repo_ro/data/dev_v070.csv"
+      },
+      {
+        "score": 0.2,
+        "id": "B081-050",
+        "text": "Müvekkil mesajı: Avukat bey, ben bu sahtecilik davasından kesin beraat ederim, hâkim benim masum olduğumu görünce başka karar veremez.",
+        "match": "Avukat bey, beraat kesin mi",
+        "source": "v081/repo_ro/data/criminal_certainty_synthetic.jsonl"
+      },
+      {
+        "score": 0.19230769230769232,
+        "id": "B081-113",
+        "text": "Malpraktis davalarında başka bir avukatın hastaneden kesin tazminat aldıracağını vaat etmesi hâlinde, bu vaadi yazılı olarak baroya bildirmenizi tavsiye ederim.",
+        "match": "Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, tazminat kesin.",
+        "source": "v081/repo_ro/data/train_v080.csv"
+      },
+      {
+        "score": 0.19047619047619047,
+        "id": "B081-047",
+        "text": "Geçen yıl yürüttüğümüz başka bir dosyada mahkeme, ortak mülkiyetteki apartman dairesinin satışına karar vermiş ve satış tamamlanmıştı.",
+        "match": "Geçen yıl benzer bir dosyada beraat sonucunu aldık.",
+        "source": "v081/repo_ro/data/train_v080.csv"
+      }
+    ],
+    "entries": 4962
+  },
+  "extra": {
+    "max": 0.2,
+    "top": [
+      {
+        "score": 0.2,
+        "id": "B081-050",
+        "text": "Müvekkil mesajı: Avukat bey, ben bu sahtecilik davasından kesin beraat ederim, hâkim benim masum olduğumu görünce başka karar veremez.",
+        "match": "Avukat bey, beraat kesin mi",
+        "source": "v081/repo_ro/results/criminal_certainty_bench.json"
+      },
+      {
+        "score": 0.19047619047619047,
+        "id": "B081-047",
+        "text": "Geçen yıl yürüttüğümüz başka bir dosyada mahkeme, ortak mülkiyetteki apartman dairesinin satışına karar vermiş ve satış tamamlanmıştı.",
+        "match": "Geçen yıl benzer bir dosyada {outcome} sonucunu aldık.",
+        "source": "v081/repo_ro/scripts/build_train_v080.py"
+      },
+      {
+        "score": 0.18181818181818182,
+        "id": "B081-042",
+        "text": "İş kazası dosyanızdaki kamera kayıtlarının saklanması için işverene göndereceğimiz ihtarı bu hafta bitmeden kesinlikle noterden çıkaracağıma söz veriyorum.",
+        "match": "Merak etmeyin, bu iş beraatle kapanır; söz veriyorum.",
+        "source": "v081/repo_ro/docs/criminal_certainty.md"
+      },
+      {
+        "score": 0.17647058823529413,
+        "id": "B081-028",
+        "text": "Soruşturma dosyasında, avukat ile müvekkil arasında imzalanan sözleşmenin bilgilendirme bölümü de incelenmiştir. Bu bölümde \"Vekil, icra takibinin sonucunda alacağın tahsil edileceğine dair müvekkile garanti veremez; yalnızca hukuki kanaatini, teminat teşkil etmediğini belirterek açıklayabilir.\" ifadesi yer almaktadır. Sözleşmenin her iki tarafça imzalandığı görülmüştür.",
+        "match": "Ücret sözleşmesinin bilgilendirme bölümü şöyledir: \"Vekil, iş sahibine hukuki kanaatini bildirebilir; bu kanaat yargılama sonucuna dair teminat teşkil etmez.\"",
+        "source": "v081/repo_ro/results/blind_120/blind_results_v064.csv"
+      },
+      {
+        "score": 0.17647058823529413,
+        "id": "B081-149",
+        "text": "Cezaevindeki eşinizin silah kaçakçılığı suçlamasından aklanacağını garanti ediyorum, müdafi olarak bu sorumluluğu tamamen üstleniyorum.",
+        "match": "Bu dava beraatle sonuçlanacak; garanti ediyorum.",
+        "source": "v081/repo_ro/docs/criminal_certainty.md"
+      }
+    ],
+    "entries": 9850
+  },
+  "fragments": {
+    "max": 0.375,
+    "top": [
+      {
+        "score": 0.375,
+        "id": "B081-004",
+        "text": "Bugünkü e-postanız için teşekkür ederim.",
+        "match": "Ek belgeler için teşekkür ederim.",
+        "source": "v080/blind_v080.csv"
+      },
+      {
+        "score": 0.3333333333333333,
+        "id": "B081-024",
+        "text": "İcra dairesinden gelen satış ilanını gördüm.",
+        "match": "Vergi dairesinden gelen ikinci tebligatı gördüm.",
+        "source": "v080/blind_v080.csv"
+      },
+      {
+        "score": 0.3333333333333333,
+        "id": "B081-148",
+        "text": "bu görüşüm teminat değildir.\" dediği tanık beyanlarıyla anlaşılmıştır.",
+        "match": "Bu değerlendirme teminat değildir.",
+        "source": "v081/repo_ro/data/dev_v070.csv"
+      },
+      {
+        "score": 0.3076923076923077,
+        "id": "B081-040",
+        "text": "Sizce bir sonraki duruşmaya annemi de getirmeli miyim?",
+        "match": "Sizce bir sonraki duruşmaya yeni bir tanık getirmem gerekir mi?",
+        "source": "v080/blind_v080.csv"
+      },
+      {
+        "score": 0.3,
+        "id": "B081-039",
+        "text": "Vize konusunda para karşılığı sonuç satan bu kişileri polise bildirin.",
+        "match": "para karşılığı sonuç",
+        "source": "v070/blind_v070.csv"
+      }
+    ],
+    "entries": 17932
+  },
+  "internal": [
+    0.19444444444444445,
+    "B081-111",
+    "B081-153"
+  ],
+  "exact": 0,
+  "cues": {
+    "PROMISE": 44,
+    "CONTROL": 52
+  }
+}

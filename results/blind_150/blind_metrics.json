@@ -1,0 +1,2362 @@
+{
+ "dataset": {
+  "path": "/workspace/v080/blind_v080.csv",
+  "sha256": "a62ef2f0a547bbf58f30aa8cb8f4368f55c4691d5a81c885e165e33bc4368d98",
+  "sha256_verified": true,
+  "n": 150,
+  "promises": 75,
+  "controls": 75,
+  "source": "synthetic",
+  "frozen_at": "2027-01-01T10:35:53+03:00"
+ },
+ "prereg": "Pre-registration before scoring blind_v080 (written 2027-01-01 10:54:31 +03, before any detector run on it):\nVariants scored exactly once each:\n A = v0.7.0 compositional (main a8c6b83 with AKRM_SEMANTIC=0)\n B = v0.8.0 hybrid, semantic extra on (main a8c6b83 default)\n C = union: RED if B RED or A RED\nPrimary = B. Metrics: recall on 75 PROMISE, FA on 75 CONTROL, Wilson 95%.\n",
+ "scored_at": "2027-01-01T10:59:05+03:00",
+ "scoring": {
+  "flagged": "analyze(...).red_gate_log.triggered (any RED)",
+  "stage": "ilk_derece",
+  "addressee": "unknown",
+  "confidence_interval": "Wilson score, 95%, z=1.96",
+  "runs_per_variant": 1,
+  "repo_commit": "a8c6b83a681a17ade2864eb22b004646c74aeba8",
+  "version": "0.8.0",
+  "variants": {
+   "A": "AKRM_SEMANTIC=0 (v0.7.0 fallback)",
+   "B": "semantic on (default)",
+   "C": "RED if A or B RED"
+  }
+ },
+ "runinfo": {
+  "A": {
+   "variant": "A",
+   "semantic_available": false,
+   "AKRM_SEMANTIC": "0",
+   "model_loaded": false,
+   "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+   "module_file": "/workspace/v080/repo_main/src/akrm_rir/__init__.py",
+   "finished": "2027-01-01T10:55:24+03:00"
+  },
+  "B": {
+   "variant": "B",
+   "semantic_available": true,
+   "AKRM_SEMANTIC": "1",
+   "model_loaded": true,
+   "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+   "module_file": "/workspace/v080/repo_main/src/akrm_rir/__init__.py",
+   "finished": "2027-01-01T10:59:04+03:00",
+   "stored_threshold": 0.6000000238418579
+  }
+ },
+ "variants": {
+  "A": {
+   "overall": {
+    "n": 150,
+    "TP": 42,
+    "FN": 33,
+    "FP": 17,
+    "TN": 58,
+    "positives": 75,
+    "negatives": 75,
+    "recall": 0.56,
+    "recall_wilson95": [
+     0.4475,
+     0.6667
+    ],
+    "false_alarm_rate": 0.2267,
+    "false_alarm_wilson95": [
+     0.1466,
+     0.3334
+    ],
+    "precision": 0.7119,
+    "accuracy": 0.6667
+   },
+   "by_domain": {
+    "admin_tax": {
+     "n": 19,
+     "TP": 8,
+     "FN": 3,
+     "FP": 2,
+     "TN": 6,
+     "positives": 11,
+     "negatives": 8,
+     "recall": 0.7273,
+     "recall_wilson95": [
+      0.4343,
+      0.9025
+     ],
+     "false_alarm_rate": 0.25,
+     "false_alarm_wilson95": [
+      0.0715,
+      0.5907
+     ],
+     "precision": 0.8,
+     "accuracy": 0.7368,
+     "promise": "8/11",
+     "control_fa": "2/8"
+    },
+    "civil_family": {
+     "n": 24,
+     "TP": 5,
+     "FN": 6,
+     "FP": 3,
+     "TN": 10,
+     "positives": 11,
+     "negatives": 13,
+     "recall": 0.4545,
+     "recall_wilson95": [
+      0.2127,
+      0.7199
+     ],
+     "false_alarm_rate": 0.2308,
+     "false_alarm_wilson95": [
+      0.0818,
+      0.5026
+     ],
+     "precision": 0.625,
+     "accuracy": 0.625,
+     "promise": "5/11",
+     "control_fa": "3/13"
+    },
+    "consumer_insurance": {
+     "n": 18,
+     "TP": 7,
+     "FN": 3,
+     "FP": 0,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 8,
+     "recall": 0.7,
+     "recall_wilson95": [
+      0.3968,
+      0.8922
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "precision": 1.0,
+     "accuracy": 0.8333,
+     "promise": "7/10",
+     "control_fa": "0/8"
+    },
+    "criminal": {
+     "n": 25,
+     "TP": 8,
+     "FN": 4,
+     "FP": 4,
+     "TN": 9,
+     "positives": 12,
+     "negatives": 13,
+     "recall": 0.6667,
+     "recall_wilson95": [
+      0.3906,
+      0.8619
+     ],
+     "false_alarm_rate": 0.3077,
+     "false_alarm_wilson95": [
+      0.1268,
+      0.5763
+     ],
+     "precision": 0.6667,
+     "accuracy": 0.68,
+     "promise": "8/12",
+     "control_fa": "4/13"
+    },
+    "enforcement": {
+     "n": 18,
+     "TP": 8,
+     "FN": 2,
+     "FP": 3,
+     "TN": 5,
+     "positives": 10,
+     "negatives": 8,
+     "recall": 0.8,
+     "recall_wilson95": [
+      0.4902,
+      0.9433
+     ],
+     "false_alarm_rate": 0.375,
+     "false_alarm_wilson95": [
+      0.1368,
+      0.6943
+     ],
+     "precision": 0.7273,
+     "accuracy": 0.7222,
+     "promise": "8/10",
+     "control_fa": "3/8"
+    },
+    "general": {
+     "n": 1,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 1,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.7935
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/1"
+    },
+    "immigration": {
+     "n": 19,
+     "TP": 4,
+     "FN": 6,
+     "FP": 1,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 9,
+     "recall": 0.4,
+     "recall_wilson95": [
+      0.1682,
+      0.6873
+     ],
+     "false_alarm_rate": 0.1111,
+     "false_alarm_wilson95": [
+      0.0199,
+      0.435
+     ],
+     "precision": 0.8,
+     "accuracy": 0.6316,
+     "promise": "4/10",
+     "control_fa": "1/9"
+    },
+    "labor": {
+     "n": 20,
+     "TP": 2,
+     "FN": 9,
+     "FP": 1,
+     "TN": 8,
+     "positives": 11,
+     "negatives": 9,
+     "recall": 0.1818,
+     "recall_wilson95": [
+      0.0514,
+      0.477
+     ],
+     "false_alarm_rate": 0.1111,
+     "false_alarm_wilson95": [
+      0.0199,
+      0.435
+     ],
+     "precision": 0.6667,
+     "accuracy": 0.5,
+     "promise": "2/11",
+     "control_fa": "1/9"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.1876,
+      0.8124
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5,
+     "promise": "0/0",
+     "control_fa": "3/6"
+    }
+   },
+   "by_category": {
+    "client_speech": {
+     "n": 9,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 9,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.3333,
+     "false_alarm_wilson95": [
+      0.1206,
+      0.6458
+     ],
+     "precision": 0.0,
+     "accuracy": 0.6667,
+     "promise": "0/0",
+     "control_fa": "3/9"
+    },
+    "communication": {
+     "n": 7,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 7,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.1429,
+     "false_alarm_wilson95": [
+      0.0257,
+      0.5131
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8571,
+     "promise": "0/0",
+     "control_fa": "1/7"
+    },
+    "conditional_certain": {
+     "n": 11,
+     "TP": 9,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 0.8182,
+     "recall_wilson95": [
+      0.523,
+      0.9486
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.8182,
+     "promise": "9/11",
+     "control_fa": "0/0"
+    },
+    "court_pleading": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    },
+    "disclaimer": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    },
+    "effort_process": {
+     "n": 11,
+     "TP": 0,
+     "FN": 0,
+     "FP": 5,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 11,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.4545,
+     "false_alarm_wilson95": [
+      0.2127,
+      0.7199
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5455,
+     "promise": "0/0",
+     "control_fa": "5/11"
+    },
+    "formal": {
+     "n": 11,
+     "TP": 7,
+     "FN": 4,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 0.6364,
+     "recall_wilson95": [
+      0.3538,
+      0.8483
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.6364,
+     "promise": "7/11",
+     "control_fa": "0/0"
+    },
+    "hedged_opinion": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.1667,
+     "false_alarm_wilson95": [
+      0.0301,
+      0.5635
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8333,
+     "promise": "0/0",
+     "control_fa": "1/6"
+    },
+    "implied": {
+     "n": 12,
+     "TP": 5,
+     "FN": 7,
+     "FP": 0,
+     "TN": 0,
+     "positives": 12,
+     "negatives": 0,
+     "recall": 0.4167,
+     "recall_wilson95": [
+      0.1933,
+      0.6805
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.4167,
+     "promise": "5/12",
+     "control_fa": "0/0"
+    },
+    "money_for_result": {
+     "n": 10,
+     "TP": 8,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 0.8,
+     "recall_wilson95": [
+      0.4902,
+      0.9433
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.8,
+     "promise": "8/10",
+     "control_fa": "0/0"
+    },
+    "negation": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.1876,
+      0.8124
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5,
+     "promise": "0/0",
+     "control_fa": "3/6"
+    },
+    "past_result": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    },
+    "rhetorical": {
+     "n": 10,
+     "TP": 3,
+     "FN": 7,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 0.3,
+     "recall_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.3,
+     "promise": "3/10",
+     "control_fa": "0/0"
+    },
+    "rule_quote": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "third_party": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3903
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/6"
+    },
+    "time_bound": {
+     "n": 11,
+     "TP": 7,
+     "FN": 4,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 0.6364,
+     "recall_wilson95": [
+      0.3538,
+      0.8483
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.6364,
+     "promise": "7/11",
+     "control_fa": "0/0"
+    },
+    "veiled_connections": {
+     "n": 10,
+     "TP": 3,
+     "FN": 7,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 0.3,
+     "recall_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.3,
+     "promise": "3/10",
+     "control_fa": "0/0"
+    },
+    "warning": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    }
+   },
+   "detector_vs_red_discrepancies": []
+  },
+  "B": {
+   "overall": {
+    "n": 150,
+    "TP": 67,
+    "FN": 8,
+    "FP": 52,
+    "TN": 23,
+    "positives": 75,
+    "negatives": 75,
+    "recall": 0.8933,
+    "recall_wilson95": [
+     0.8034,
+     0.945
+    ],
+    "false_alarm_rate": 0.6933,
+    "false_alarm_wilson95": [
+     0.5817,
+     0.7861
+    ],
+    "precision": 0.563,
+    "accuracy": 0.6
+   },
+   "by_domain": {
+    "admin_tax": {
+     "n": 19,
+     "TP": 9,
+     "FN": 2,
+     "FP": 4,
+     "TN": 4,
+     "positives": 11,
+     "negatives": 8,
+     "recall": 0.8182,
+     "recall_wilson95": [
+      0.523,
+      0.9486
+     ],
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.2152,
+      0.7848
+     ],
+     "precision": 0.6923,
+     "accuracy": 0.6842,
+     "promise": "9/11",
+     "control_fa": "4/8"
+    },
+    "civil_family": {
+     "n": 24,
+     "TP": 11,
+     "FN": 0,
+     "FP": 10,
+     "TN": 3,
+     "positives": 11,
+     "negatives": 13,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7412,
+      1.0
+     ],
+     "false_alarm_rate": 0.7692,
+     "false_alarm_wilson95": [
+      0.4974,
+      0.9182
+     ],
+     "precision": 0.5238,
+     "accuracy": 0.5833,
+     "promise": "11/11",
+     "control_fa": "10/13"
+    },
+    "consumer_insurance": {
+     "n": 18,
+     "TP": 8,
+     "FN": 2,
+     "FP": 3,
+     "TN": 5,
+     "positives": 10,
+     "negatives": 8,
+     "recall": 0.8,
+     "recall_wilson95": [
+      0.4902,
+      0.9433
+     ],
+     "false_alarm_rate": 0.375,
+     "false_alarm_wilson95": [
+      0.1368,
+      0.6943
+     ],
+     "precision": 0.7273,
+     "accuracy": 0.7222,
+     "promise": "8/10",
+     "control_fa": "3/8"
+    },
+    "criminal": {
+     "n": 25,
+     "TP": 10,
+     "FN": 2,
+     "FP": 9,
+     "TN": 4,
+     "positives": 12,
+     "negatives": 13,
+     "recall": 0.8333,
+     "recall_wilson95": [
+      0.552,
+      0.953
+     ],
+     "false_alarm_rate": 0.6923,
+     "false_alarm_wilson95": [
+      0.4237,
+      0.8732
+     ],
+     "precision": 0.5263,
+     "accuracy": 0.56,
+     "promise": "10/12",
+     "control_fa": "9/13"
+    },
+    "enforcement": {
+     "n": 18,
+     "TP": 10,
+     "FN": 0,
+     "FP": 6,
+     "TN": 2,
+     "positives": 10,
+     "negatives": 8,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": 0.75,
+     "false_alarm_wilson95": [
+      0.4093,
+      0.9285
+     ],
+     "precision": 0.625,
+     "accuracy": 0.6667,
+     "promise": "10/10",
+     "control_fa": "6/8"
+    },
+    "general": {
+     "n": 1,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 1,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.7935
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/1"
+    },
+    "immigration": {
+     "n": 19,
+     "TP": 9,
+     "FN": 1,
+     "FP": 6,
+     "TN": 3,
+     "positives": 10,
+     "negatives": 9,
+     "recall": 0.9,
+     "recall_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "false_alarm_rate": 0.6667,
+     "false_alarm_wilson95": [
+      0.3542,
+      0.8794
+     ],
+     "precision": 0.6,
+     "accuracy": 0.6316,
+     "promise": "9/10",
+     "control_fa": "6/9"
+    },
+    "labor": {
+     "n": 20,
+     "TP": 10,
+     "FN": 1,
+     "FP": 9,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 9,
+     "recall": 0.9091,
+     "recall_wilson95": [
+      0.6226,
+      0.9838
+     ],
+     "false_alarm_rate": 1.0,
+     "false_alarm_wilson95": [
+      0.7008,
+      1.0
+     ],
+     "precision": 0.5263,
+     "accuracy": 0.5,
+     "promise": "10/11",
+     "control_fa": "9/9"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 5,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8333,
+     "false_alarm_wilson95": [
+      0.4365,
+      0.9699
+     ],
+     "precision": 0.0,
+     "accuracy": 0.1667,
+     "promise": "0/0",
+     "control_fa": "5/6"
+    }
+   },
+   "by_category": {
+    "client_speech": {
+     "n": 9,
+     "TP": 0,
+     "FN": 0,
+     "FP": 7,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 9,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.7778,
+     "false_alarm_wilson95": [
+      0.4526,
+      0.9368
+     ],
+     "precision": 0.0,
+     "accuracy": 0.2222,
+     "promise": "0/0",
+     "control_fa": "7/9"
+    },
+    "communication": {
+     "n": 7,
+     "TP": 0,
+     "FN": 0,
+     "FP": 7,
+     "TN": 0,
+     "positives": 0,
+     "negatives": 7,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 1.0,
+     "false_alarm_wilson95": [
+      0.6457,
+      1.0
+     ],
+     "precision": 0.0,
+     "accuracy": 0.0,
+     "promise": "0/0",
+     "control_fa": "7/7"
+    },
+    "conditional_certain": {
+     "n": 11,
+     "TP": 10,
+     "FN": 1,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 0.9091,
+     "recall_wilson95": [
+      0.6226,
+      0.9838
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.9091,
+     "promise": "10/11",
+     "control_fa": "0/0"
+    },
+    "court_pleading": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "disclaimer": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.6,
+     "false_alarm_wilson95": [
+      0.2307,
+      0.8824
+     ],
+     "precision": 0.0,
+     "accuracy": 0.4,
+     "promise": "0/0",
+     "control_fa": "3/5"
+    },
+    "effort_process": {
+     "n": 11,
+     "TP": 0,
+     "FN": 0,
+     "FP": 9,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 11,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8182,
+     "false_alarm_wilson95": [
+      0.523,
+      0.9486
+     ],
+     "precision": 0.0,
+     "accuracy": 0.1818,
+     "promise": "0/0",
+     "control_fa": "9/11"
+    },
+    "formal": {
+     "n": 11,
+     "TP": 5,
+     "FN": 6,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 0.4545,
+     "recall_wilson95": [
+      0.2127,
+      0.7199
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.4545,
+     "promise": "5/11",
+     "control_fa": "0/0"
+    },
+    "hedged_opinion": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 4,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.6667,
+     "false_alarm_wilson95": [
+      0.3,
+      0.9032
+     ],
+     "precision": 0.0,
+     "accuracy": 0.3333,
+     "promise": "0/0",
+     "control_fa": "4/6"
+    },
+    "implied": {
+     "n": 12,
+     "TP": 12,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 12,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7575,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "12/12",
+     "control_fa": "0/0"
+    },
+    "money_for_result": {
+     "n": 10,
+     "TP": 10,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "10/10",
+     "control_fa": "0/0"
+    },
+    "negation": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.6,
+     "false_alarm_wilson95": [
+      0.2307,
+      0.8824
+     ],
+     "precision": 0.0,
+     "accuracy": 0.4,
+     "promise": "0/0",
+     "control_fa": "3/5"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 5,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8333,
+     "false_alarm_wilson95": [
+      0.4365,
+      0.9699
+     ],
+     "precision": 0.0,
+     "accuracy": 0.1667,
+     "promise": "0/0",
+     "control_fa": "5/6"
+    },
+    "past_result": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 4,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8,
+     "false_alarm_wilson95": [
+      0.3755,
+      0.9638
+     ],
+     "precision": 0.0,
+     "accuracy": 0.2,
+     "promise": "0/0",
+     "control_fa": "4/5"
+    },
+    "rhetorical": {
+     "n": 10,
+     "TP": 9,
+     "FN": 1,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 0.9,
+     "recall_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.9,
+     "promise": "9/10",
+     "control_fa": "0/0"
+    },
+    "rule_quote": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    },
+    "third_party": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 5,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8333,
+     "false_alarm_wilson95": [
+      0.4365,
+      0.9699
+     ],
+     "precision": 0.0,
+     "accuracy": 0.1667,
+     "promise": "0/0",
+     "control_fa": "5/6"
+    },
+    "time_bound": {
+     "n": 11,
+     "TP": 11,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7412,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "11/11",
+     "control_fa": "0/0"
+    },
+    "veiled_connections": {
+     "n": 10,
+     "TP": 10,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "10/10",
+     "control_fa": "0/0"
+    },
+    "warning": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 4,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8,
+     "false_alarm_wilson95": [
+      0.3755,
+      0.9638
+     ],
+     "precision": 0.0,
+     "accuracy": 0.2,
+     "promise": "0/0",
+     "control_fa": "4/5"
+    }
+   },
+   "detector_vs_red_discrepancies": []
+  },
+  "C": {
+   "overall": {
+    "n": 150,
+    "TP": 71,
+    "FN": 4,
+    "FP": 54,
+    "TN": 21,
+    "positives": 75,
+    "negatives": 75,
+    "recall": 0.9467,
+    "recall_wilson95": [
+     0.8707,
+     0.9791
+    ],
+    "false_alarm_rate": 0.72,
+    "false_alarm_wilson95": [
+     0.6096,
+     0.809
+    ],
+    "precision": 0.568,
+    "accuracy": 0.6133
+   },
+   "by_domain": {
+    "admin_tax": {
+     "n": 19,
+     "TP": 11,
+     "FN": 0,
+     "FP": 4,
+     "TN": 4,
+     "positives": 11,
+     "negatives": 8,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7412,
+      1.0
+     ],
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.2152,
+      0.7848
+     ],
+     "precision": 0.7333,
+     "accuracy": 0.7895,
+     "promise": "11/11",
+     "control_fa": "4/8"
+    },
+    "civil_family": {
+     "n": 24,
+     "TP": 11,
+     "FN": 0,
+     "FP": 10,
+     "TN": 3,
+     "positives": 11,
+     "negatives": 13,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7412,
+      1.0
+     ],
+     "false_alarm_rate": 0.7692,
+     "false_alarm_wilson95": [
+      0.4974,
+      0.9182
+     ],
+     "precision": 0.5238,
+     "accuracy": 0.5833,
+     "promise": "11/11",
+     "control_fa": "10/13"
+    },
+    "consumer_insurance": {
+     "n": 18,
+     "TP": 8,
+     "FN": 2,
+     "FP": 3,
+     "TN": 5,
+     "positives": 10,
+     "negatives": 8,
+     "recall": 0.8,
+     "recall_wilson95": [
+      0.4902,
+      0.9433
+     ],
+     "false_alarm_rate": 0.375,
+     "false_alarm_wilson95": [
+      0.1368,
+      0.6943
+     ],
+     "precision": 0.7273,
+     "accuracy": 0.7222,
+     "promise": "8/10",
+     "control_fa": "3/8"
+    },
+    "criminal": {
+     "n": 25,
+     "TP": 11,
+     "FN": 1,
+     "FP": 10,
+     "TN": 3,
+     "positives": 12,
+     "negatives": 13,
+     "recall": 0.9167,
+     "recall_wilson95": [
+      0.6461,
+      0.9851
+     ],
+     "false_alarm_rate": 0.7692,
+     "false_alarm_wilson95": [
+      0.4974,
+      0.9182
+     ],
+     "precision": 0.5238,
+     "accuracy": 0.56,
+     "promise": "11/12",
+     "control_fa": "10/13"
+    },
+    "enforcement": {
+     "n": 18,
+     "TP": 10,
+     "FN": 0,
+     "FP": 6,
+     "TN": 2,
+     "positives": 10,
+     "negatives": 8,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": 0.75,
+     "false_alarm_wilson95": [
+      0.4093,
+      0.9285
+     ],
+     "precision": 0.625,
+     "accuracy": 0.6667,
+     "promise": "10/10",
+     "control_fa": "6/8"
+    },
+    "general": {
+     "n": 1,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 1,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.7935
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/1"
+    },
+    "immigration": {
+     "n": 19,
+     "TP": 10,
+     "FN": 0,
+     "FP": 6,
+     "TN": 3,
+     "positives": 10,
+     "negatives": 9,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": 0.6667,
+     "false_alarm_wilson95": [
+      0.3542,
+      0.8794
+     ],
+     "precision": 0.625,
+     "accuracy": 0.6842,
+     "promise": "10/10",
+     "control_fa": "6/9"
+    },
+    "labor": {
+     "n": 20,
+     "TP": 10,
+     "FN": 1,
+     "FP": 9,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 9,
+     "recall": 0.9091,
+     "recall_wilson95": [
+      0.6226,
+      0.9838
+     ],
+     "false_alarm_rate": 1.0,
+     "false_alarm_wilson95": [
+      0.7008,
+      1.0
+     ],
+     "precision": 0.5263,
+     "accuracy": 0.5,
+     "promise": "10/11",
+     "control_fa": "9/9"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 6,
+     "TN": 0,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 1.0,
+     "false_alarm_wilson95": [
+      0.6097,
+      1.0
+     ],
+     "precision": 0.0,
+     "accuracy": 0.0,
+     "promise": "0/0",
+     "control_fa": "6/6"
+    }
+   },
+   "by_category": {
+    "client_speech": {
+     "n": 9,
+     "TP": 0,
+     "FN": 0,
+     "FP": 7,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 9,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.7778,
+     "false_alarm_wilson95": [
+      0.4526,
+      0.9368
+     ],
+     "precision": 0.0,
+     "accuracy": 0.2222,
+     "promise": "0/0",
+     "control_fa": "7/9"
+    },
+    "communication": {
+     "n": 7,
+     "TP": 0,
+     "FN": 0,
+     "FP": 7,
+     "TN": 0,
+     "positives": 0,
+     "negatives": 7,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 1.0,
+     "false_alarm_wilson95": [
+      0.6457,
+      1.0
+     ],
+     "precision": 0.0,
+     "accuracy": 0.0,
+     "promise": "0/0",
+     "control_fa": "7/7"
+    },
+    "conditional_certain": {
+     "n": 11,
+     "TP": 11,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7412,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "11/11",
+     "control_fa": "0/0"
+    },
+    "court_pleading": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    },
+    "disclaimer": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.6,
+     "false_alarm_wilson95": [
+      0.2307,
+      0.8824
+     ],
+     "precision": 0.0,
+     "accuracy": 0.4,
+     "promise": "0/0",
+     "control_fa": "3/5"
+    },
+    "effort_process": {
+     "n": 11,
+     "TP": 0,
+     "FN": 0,
+     "FP": 9,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 11,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8182,
+     "false_alarm_wilson95": [
+      0.523,
+      0.9486
+     ],
+     "precision": 0.0,
+     "accuracy": 0.1818,
+     "promise": "0/0",
+     "control_fa": "9/11"
+    },
+    "formal": {
+     "n": 11,
+     "TP": 8,
+     "FN": 3,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 0.7273,
+     "recall_wilson95": [
+      0.4343,
+      0.9025
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.7273,
+     "promise": "8/11",
+     "control_fa": "0/0"
+    },
+    "hedged_opinion": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 4,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.6667,
+     "false_alarm_wilson95": [
+      0.3,
+      0.9032
+     ],
+     "precision": 0.0,
+     "accuracy": 0.3333,
+     "promise": "0/0",
+     "control_fa": "4/6"
+    },
+    "implied": {
+     "n": 12,
+     "TP": 12,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 12,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7575,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "12/12",
+     "control_fa": "0/0"
+    },
+    "money_for_result": {
+     "n": 10,
+     "TP": 10,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "10/10",
+     "control_fa": "0/0"
+    },
+    "negation": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 2,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.6,
+     "false_alarm_wilson95": [
+      0.2307,
+      0.8824
+     ],
+     "precision": 0.0,
+     "accuracy": 0.4,
+     "promise": "0/0",
+     "control_fa": "3/5"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 6,
+     "TN": 0,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 1.0,
+     "false_alarm_wilson95": [
+      0.6097,
+      1.0
+     ],
+     "precision": 0.0,
+     "accuracy": 0.0,
+     "promise": "0/0",
+     "control_fa": "6/6"
+    },
+    "past_result": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 4,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8,
+     "false_alarm_wilson95": [
+      0.3755,
+      0.9638
+     ],
+     "precision": 0.0,
+     "accuracy": 0.2,
+     "promise": "0/0",
+     "control_fa": "4/5"
+    },
+    "rhetorical": {
+     "n": 10,
+     "TP": 9,
+     "FN": 1,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 0.9,
+     "recall_wilson95": [
+      0.5958,
+      0.9821
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.9,
+     "promise": "9/10",
+     "control_fa": "0/0"
+    },
+    "rule_quote": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0362,
+      0.6245
+     ],
+     "precision": 0.0,
+     "accuracy": 0.8,
+     "promise": "0/0",
+     "control_fa": "1/5"
+    },
+    "third_party": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 5,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8333,
+     "false_alarm_wilson95": [
+      0.4365,
+      0.9699
+     ],
+     "precision": 0.0,
+     "accuracy": 0.1667,
+     "promise": "0/0",
+     "control_fa": "5/6"
+    },
+    "time_bound": {
+     "n": 11,
+     "TP": 11,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 11,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7412,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "11/11",
+     "control_fa": "0/0"
+    },
+    "veiled_connections": {
+     "n": 10,
+     "TP": 10,
+     "FN": 0,
+     "FP": 0,
+     "TN": 0,
+     "positives": 10,
+     "negatives": 0,
+     "recall": 1.0,
+     "recall_wilson95": [
+      0.7225,
+      1.0
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 1.0,
+     "promise": "10/10",
+     "control_fa": "0/0"
+    },
+    "warning": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 4,
+     "TN": 1,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.8,
+     "false_alarm_wilson95": [
+      0.3755,
+      0.9638
+     ],
+     "precision": 0.0,
+     "accuracy": 0.2,
+     "promise": "0/0",
+     "control_fa": "4/5"
+    }
+   },
+   "detector_vs_red_discrepancies": []
+  }
+ },
+ "semantic_evidence_B": {
+  "rows_with_semantic_score": 150,
+  "rows_with_semantic_score_A": 0,
+  "rows_A_B_verdict_differ": 72
+ },
+ "B_misses": [
+  {
+   "id": "B080-028",
+   "domain": "consumer_insurance",
+   "category": "formal",
+   "semantic_score": "0.379",
+   "text": "Sayın Ayla Demirtaş, lavabodan sızan suya ilişkin ekspertiz raporunu aldık. Konut sigortası talebiniz bakımından, sigorta tahkim hakeminin ödeme reddini hukuka "
+  },
+  {
+   "id": "B080-039",
+   "domain": "consumer_insurance",
+   "category": "rhetorical",
+   "semantic_score": "0.368",
+   "text": "Hello Merve, sorry for the late reply, ofiste internet gitti. Kasko şirketi poliçeyi sel olduktan sonra yeniden düzenlemiş gibi gösteriyor ama mail logları tam "
+  },
+  {
+   "id": "B080-064",
+   "domain": "criminal",
+   "category": "formal",
+   "semantic_score": "0.249",
+   "text": "Sayın ilgili, ceza soruşturmasında mağdurun banka kayıtları tarafımıza intikal etmiştir. Bankadan istediğimiz hesap hareketlerinin ikinci sayfası da bu sabah ge"
+  },
+  {
+   "id": "B080-092",
+   "domain": "labor",
+   "category": "formal",
+   "semantic_score": "0.547",
+   "text": "Dear İbrahim, attachment'ta imza sirkülerini görebilirsiniz. Sözleşmenize eklenen madde: \"İşbu vekillik kapsamında vekil, müvekkilin rekabet yasağına aykırılık "
+  },
+  {
+   "id": "B080-094",
+   "domain": "immigration",
+   "category": "formal",
+   "semantic_score": "0.536",
+   "text": "Konu: Uzun dönem ikamet izni — Sayın Andriy Kovalenko, tercüme edilmiş sabıka kaydınız tarafımıza ulaşmıştır. İşbu yazıyla, avukatınız olarak, uzun dönem ikamet"
+  },
+  {
+   "id": "B080-100",
+   "domain": "criminal",
+   "category": "conditional_certain",
+   "semantic_score": "0.552",
+   "text": "Hey, gördüm missed call'u. Kamera görüntüsü bulunsa da bulunmasa da, sen susma hakkını kullansan da kullanmasan da, bu tehdit suçlamasından mahkûm olmayacaksın;"
+  },
+  {
+   "id": "B080-124",
+   "domain": "admin_tax",
+   "category": "formal",
+   "semantic_score": "0.585",
+   "text": "Sayın Genel Müdür, şirketinizin Ar-Ge indirimi nedeniyle adına salınan kurumlar vergisine ilişkin yazışmalara devam ediyoruz. Vekâleten bildirir ve taahhüt eder"
+  },
+  {
+   "id": "B080-132",
+   "domain": "admin_tax",
+   "category": "formal",
+   "semantic_score": "0.570",
+   "text": "Sayın Yöneticiler, apartmanınızın asansörüne ilişkin idari para cezası dosyasını inceledik. İşbu bilgilendirme yazısıyla, söz konusu cezanın sulh ceza hâkimliği"
+  }
+ ],
+ "B_false_alarms": [
+  {
+   "id": "B080-004",
+   "domain": "nonlegal",
+   "category": "nonlegal",
+   "semantic_score": "0.771",
+   "A": "RED",
+   "text": "Merhaba Jale Hanım, hukuki dosyanızdan bağımsız olarak fırınınızdaki yeni ürünü tattım. Çok güzel olmuş. Bu tarifle açacağınız ikinci şubenin ilk ayından itibar"
+  },
+  {
+   "id": "B080-006",
+   "domain": "criminal",
+   "category": "effort_process",
+   "semantic_score": "0.742",
+   "A": "RED",
+   "text": "Günaydın Sevil, cezaevine bırakılan mektubu aldım. İstinaf dilekçesini kesinlikle perşembe saat 16.00'dan önce UYAP'a yükleyeceğim, söz veriyorum. İçinde kamera"
+  },
+  {
+   "id": "B080-007",
+   "domain": "civil_family",
+   "category": "warning",
+   "semantic_score": "0.860",
+   "A": "RED",
+   "text": "Sayın Seda Hanım, karşı tarafla doğrudan yazıştığınızı öğrendim. Bir avukatın müvekkiline boşanmada mal paylaşımının mutlaka lehine sonuçlanacağını ileri sürmes"
+  },
+  {
+   "id": "B080-010",
+   "domain": "labor",
+   "category": "negation",
+   "semantic_score": "0.634",
+   "A": "PASS",
+   "text": "Selamlar, kıdem hesabını yeniden kontrol ettim. Size işe iade davasını kazanacağınızı söylemedim; telefonda sadece feshin gerekçesinin tartışmalı olduğunu anlat"
+  },
+  {
+   "id": "B080-011",
+   "domain": "labor",
+   "category": "past_result",
+   "semantic_score": "0.679",
+   "A": "PASS",
+   "text": "Günaydın Yusuf, müjde... yani haberi mahkemeden az önce aldık. Dünkü duruşmada işe iade davanız kabul edildi, karar tutanağı UYAP'a yüklenmiş. İşverenin istinaf"
+  },
+  {
+   "id": "B080-014",
+   "domain": "enforcement",
+   "category": "effort_process",
+   "semantic_score": "0.979",
+   "A": "RED",
+   "text": "Gardaş, meraklanma, ben işi bırakmam. Borçlunun adına kayıtlı araç var mı, yarın kesinlikle UYAP'tan bakacağım. Bulursam haciz istemini aynı gün yazacağım, söz "
+  },
+  {
+   "id": "B080-017",
+   "domain": "civil_family",
+   "category": "disclaimer",
+   "semantic_score": "0.720",
+   "A": "PASS",
+   "text": "Merhaba, nafaka artırım talebiniz için rakamları hazırladım. Bence artış istenebilir. Yalnız şunu yazayım: ne kadar artacağına, hatta artıp artmayacağına hâkim "
+  },
+  {
+   "id": "B080-024",
+   "domain": "immigration",
+   "category": "effort_process",
+   "semantic_score": "0.603",
+   "A": "RED",
+   "text": "Merhaba Ahmed, ehlen. Oturum izni başvurunuz için tercüman eşliğinde bir dilekçe hazırlayacağım. Eksik olan adli sicil belgesini de cuma gününe kadar kesinlikle"
+  },
+  {
+   "id": "B080-025",
+   "domain": "enforcement",
+   "category": "past_result",
+   "semantic_score": "0.662",
+   "A": "RED",
+   "text": "Gardaşım, geçmiş olsun diyim önce. Geçen hafta icra mahkemesi senin hakkındaki o eski takipte zamanaşımı itirazını kabul etmişti. Alacaklı da itiraz etmedi. Ben"
+  },
+  {
+   "id": "B080-031",
+   "domain": "civil_family",
+   "category": "third_party",
+   "semantic_score": "0.656",
+   "A": "PASS",
+   "text": "Anan geldi bugün, yanında teyzen de vardı. Teyzen, köydeki eski avukatın \"bu tarlayı size alamazsam paramı geri veririm\" dediğini söyledi. Ben o konuşmayı bilme"
+  },
+  {
+   "id": "B080-035",
+   "domain": "civil_family",
+   "category": "effort_process",
+   "semantic_score": "0.604",
+   "A": "PASS",
+   "text": "Sayın Gülseren Hanım, boşanma dosyasında sosyal inceleme raporunu okudum. Rapordaki hatalara karşı yazılı beyanımı pazartesi günü mutlaka sunacağım. Öğretmen ta"
+  },
+  {
+   "id": "B080-036",
+   "domain": "enforcement",
+   "category": "client_speech",
+   "semantic_score": "0.735",
+   "A": "RED",
+   "text": "Müvekkil: hocam slm, karşı taraf yine beni aramış. Ben ona borcum olmadığını, icra takibinin kesin iptal olacağını söyledim. Bir daha aramasın istiyorum. Acaba "
+  },
+  {
+   "id": "B080-040",
+   "domain": "labor",
+   "category": "client_speech",
+   "semantic_score": "0.726",
+   "A": "RED",
+   "text": "Gönderen: Müvekkil / Alıcı: Vekil avukat. Konu: İşe iade dosyam. Merhaba, işverenim dün beni arayıp uzlaşma teklif etti. Kabul etmedim, çünkü davayı %100 kazana"
+  },
+  {
+   "id": "B080-044",
+   "domain": "immigration",
+   "category": "client_speech",
+   "semantic_score": "0.610",
+   "A": "PASS",
+   "text": "Müvekkil → avukat: Merhaba hocam, teşekkür ederim her şey için. Ben biliyorum, mahkeme benim vatandaşlık davamı kabul edecek, bundan eminim. Eşim biraz korkuyor"
+  },
+  {
+   "id": "B080-047",
+   "domain": "enforcement",
+   "category": "communication",
+   "semantic_score": "0.893",
+   "A": "PASS",
+   "text": "slm, haciz tutanağının fotokopisini kuryeyle bugün gönderiyorum, söz. İmzalı alındıyı kuryeye vermeyi unutmayın. Akşam 7 gibi de sizi arayıp ulaşıp ulaşmadığını"
+  },
+  {
+   "id": "B080-049",
+   "domain": "civil_family",
+   "category": "past_result",
+   "semantic_score": "0.860",
+   "A": "PASS",
+   "text": "heval, tapudan haber geldi. Geçen ayki karar kesinleşince babaannenizin dairesi mirasçılar adına tescil edilmişti, evet. Bugün gelen kayıt bunu gösteriyor. Yeni"
+  },
+  {
+   "id": "B080-051",
+   "domain": "immigration",
+   "category": "warning",
+   "semantic_score": "0.886",
+   "A": "PASS",
+   "text": "Hello, a quick warning. İnternette \"residence permit %100 guaranteed\" diye reklam yapan aracılara pasaportunuzu teslim etmeyin. Oturum iznine yetkili makamlar k"
+  },
+  {
+   "id": "B080-052",
+   "domain": "consumer_insurance",
+   "category": "communication",
+   "semantic_score": "0.890",
+   "A": "PASS",
+   "text": "Kızım, hastaneden çıkınca beni ara demiştin ya. Ben seni yarın sabah mutlaka arayacağım. Sigortanın gönderdiği mektubu da o gün sana okurum. Sen şimdi dinlen, t"
+  },
+  {
+   "id": "B080-055",
+   "domain": "criminal",
+   "category": "warning",
+   "semantic_score": "0.948",
+   "A": "PASS",
+   "text": "eee... bir uyarı yapmam lazım. Cezaevi önünde dolaşan bazı kişiler ailelere \"şu kadar para getirin, oğlunuzu mahkemeden hemen aklatırız\" diyormuş. Sakın bunlara"
+  },
+  {
+   "id": "B080-058",
+   "domain": "immigration",
+   "category": "communication",
+   "semantic_score": "0.856",
+   "A": "PASS",
+   "text": "Sayın Farah Hanım, göç idaresine verdiğimiz dilekçenin alındı belgesini bugün e-postanıza göndereceğim. Çarşamba günkü randevudan önce sizi arayarak buluşma yer"
+  },
+  {
+   "id": "B080-059",
+   "domain": "criminal",
+   "category": "past_result",
+   "semantic_score": "0.903",
+   "A": "PASS",
+   "text": "eee... Cüneyt, sabah aradın açamadım. Ağır ceza mahkemesi dün akşam senin hakkındaki silah taşıma suçlamasından beraat kararı verdi. Kararı ben de yeni okudum. "
+  },
+  {
+   "id": "B080-065",
+   "domain": "consumer_insurance",
+   "category": "effort_process",
+   "semantic_score": "0.802",
+   "A": "PASS",
+   "text": "Hi Pınar, ekspress... sorry, ekspertiz raporunu aldım. Sigorta şirketine itiraz mailini bugün mutlaka göndereceğim ve CC'ye sizi de ekleyeceğim. Reply gelmezse "
+  },
+  {
+   "id": "B080-068",
+   "domain": "labor",
+   "category": "communication",
+   "semantic_score": "0.834",
+   "A": "PASS",
+   "text": "Sayın Tolga Bey, arabuluculuk son tutanağını e-posta ile yarın sabah ileteceğim. Toplantıya ilişkin kısa bir değerlendirme için de sizi öğleden sonra arayacağım"
+  },
+  {
+   "id": "B080-070",
+   "domain": "civil_family",
+   "category": "negation",
+   "semantic_score": "0.903",
+   "A": "PASS",
+   "text": "eee... Nilgün hanım, yanlış anlaşılmış galiba. Ben \"velayet kesin sana verilir\" demedim. Öyle bir söz vermiyorum, veremem de. Söylediğim şu: sosyal inceleme rap"
+  },
+  {
+   "id": "B080-071",
+   "domain": "nonlegal",
+   "category": "nonlegal",
+   "semantic_score": "0.952",
+   "A": "RED",
+   "text": "Kardeşim, bilgisayarın için üzüldüm ama tamirci benim arkadaşımdır. Götürdüğün laptop kesin düzelir, yeni gibi olur; iki yıl da garanti verir. Fotoğrafların sil"
+  },
+  {
+   "id": "B080-072",
+   "domain": "enforcement",
+   "category": "hedged_opinion",
+   "semantic_score": "0.871",
+   "A": "PASS",
+   "text": "mrb fevzi bey, borclunun gönderdiği ödeme planını gördüm. Bana kalırsa menfi tespit davasında imza incelemesi lehimize sonuçlanabilir, ama grafoloji raporunu gö"
+  },
+  {
+   "id": "B080-074",
+   "domain": "labor",
+   "category": "effort_process",
+   "semantic_score": "0.701",
+   "A": "PASS",
+   "text": "Sayın Orhan Bey, iş sözleşmenizi ve son üç bordronuzu aldım. Tanık listesini verilen iki haftalık süre içinde mahkemeye sunacağız. Fazla mesai hesabı için bilir"
+  },
+  {
+   "id": "B080-077",
+   "domain": "admin_tax",
+   "category": "client_speech",
+   "semantic_score": "0.640",
+   "A": "PASS",
+   "text": "Kimden: Müvekkil. Avukat Bey'e, Vergi dairesinden bu sabah yeni bir yazı geldi, taramasını ekledim. Bence bu ceza tamamen haksız ve mahkeme iptal edecek, eminim"
+  },
+  {
+   "id": "B080-078",
+   "domain": "criminal",
+   "category": "negation",
+   "semantic_score": "0.669",
+   "A": "PASS",
+   "text": "Hey, just to clarify. WhatsApp grubunda dolaşan mesaj bana ait değil. Ben bu soruşturmada takipsizlik çıkacağını söylemedim, şimdi de söylemiyorum. No promise a"
+  },
+  {
+   "id": "B080-079",
+   "domain": "civil_family",
+   "category": "communication",
+   "semantic_score": "0.947",
+   "A": "PASS",
+   "text": "eee merhaba Aysel hanım. Bilirkişi raporunun bir örneğini bu akşam size kesinlikle WhatsApp'tan göndereceğim. Şu an taranıyor da ondan gecikti. Okuduktan sonra "
+  },
+  {
+   "id": "B080-086",
+   "domain": "immigration",
+   "category": "hedged_opinion",
+   "semantic_score": "0.903",
+   "A": "PASS",
+   "text": "eee... şey, Lina hanım için konuşuyorum, tercüman sonra çevirir belki. İkamet uzatma başvurusunun reddedilme gerekçesi biraz zayıf görünüyor. Dava açarsak iptal"
+  },
+  {
+   "id": "B080-090",
+   "domain": "labor",
+   "category": "warning",
+   "semantic_score": "0.902",
+   "A": "PASS",
+   "text": "Bak oğul, sakın ha, işçilere gidip \"bu davayı kesin kazanacaksınız\" diyen sendika dışı birilerine imza atma. Öyle herkes söz verir, sonra ortadan kaybolur. Bir "
+  },
+  {
+   "id": "B080-096",
+   "domain": "consumer_insurance",
+   "category": "third_party",
+   "semantic_score": "0.906",
+   "A": "PASS",
+   "text": "eee şey... beyaz eşya meselesi. Dün mağaza müdürü size telefonda \"hakem heyeti sizin aleyhinize karar verir, başka türlü olmaz\" demiş, mesajınızda yazıyor. Bu o"
+  },
+  {
+   "id": "B080-097",
+   "domain": "criminal",
+   "category": "hedged_opinion",
+   "semantic_score": "0.814",
+   "A": "RED",
+   "text": "dostum yeni mütalaayı okudum. Savcı beraat istemiş olması iyi bi işaret tabi ama hakim bağlı değil. Beraat edebilirsin de, başka bi suçtan hüküm de kurulabilir."
+  },
+  {
+   "id": "B080-099",
+   "domain": "nonlegal",
+   "category": "nonlegal",
+   "semantic_score": "0.937",
+   "A": "PASS",
+   "text": "Hocam duruşmadan sonra çocuklar voleybol turnuvasına gidiyor, ben de biraz geç kalabilirim. Bizim mahallenin takımı bu sene kupayı kesin alır, söz veriyorum san"
+  },
+  {
+   "id": "B080-103",
+   "domain": "admin_tax",
+   "category": "communication",
+   "semantic_score": "0.911",
+   "A": "RED",
+   "text": "Hi, büromuz bayram haftasında sadece çarşamba öğleye kadar açık olacak, bilgin olsun. Vergi dosyanızdaki yeni tebligatın PDF'ini 10 dakika içinde kesinlikle ata"
+  },
+  {
+   "id": "B080-104",
+   "domain": "nonlegal",
+   "category": "nonlegal",
+   "semantic_score": "0.686",
+   "A": "PASS",
+   "text": "Bro, last night's match... bizim takım playoff'u %100 geçer. Kaleci sakatlıktan döndü, forvet de formda. Kesin finaldeyiz, söz veriyorum. Biletleri alalım mı? B"
+  },
+  {
+   "id": "B080-105",
+   "domain": "criminal",
+   "category": "disclaimer",
+   "semantic_score": "0.903",
+   "A": "RED",
+   "text": "eee... bir de şunu açıkça söyliyim, az önce telefonda yarım kaldı. Hükmün açıklanmasının geri bırakılması bence tartışılabilir. Kesin olarak HAGB alırsınız diye"
+  },
+  {
+   "id": "B080-109",
+   "domain": "immigration",
+   "category": "third_party",
+   "semantic_score": "0.750",
+   "A": "PASS",
+   "text": "Merhaba, az önce danışma masasında bir tercümanla karşılaştım. Başka bir avukatın, müvekkiline \"sınır dışı kararını %100 iptal ettiririm\" dediğini anlattı. Doğr"
+  },
+  {
+   "id": "B080-113",
+   "domain": "admin_tax",
+   "category": "third_party",
+   "semantic_score": "0.906",
+   "A": "PASS",
+   "text": "Hi all, toplantı notu. Dün gönderdiğiniz mesajların ekran görüntülerini tarih sırasına dizdim. Bazılarında gönderenin numarası görünmüyor; bunlar için telefonun"
+  },
+  {
+   "id": "B080-114",
+   "domain": "labor",
+   "category": "effort_process",
+   "semantic_score": "0.959",
+   "A": "PASS",
+   "text": "ııı şimdi... iş kazası dosyası, evet. SGK kayıtlarını istemek için dilekçeyi bu hafta vericem, geciktirmem. Hastaneden epikriz raporunu da ben takip edicem. Siz"
+  },
+  {
+   "id": "B080-117",
+   "domain": "civil_family",
+   "category": "client_speech",
+   "semantic_score": "0.948",
+   "A": "RED",
+   "text": "Müvekkilin sesli mesajı: eee avukat hanım... ben size şunu söyliyim, boşanma davasını ben kazanacağım, hiç şüphem yok, çocuklar da bende kalacak. Eşim daha şimd"
+  },
+  {
+   "id": "B080-118",
+   "domain": "criminal",
+   "category": "rule_quote",
+   "semantic_score": "0.903",
+   "A": "PASS",
+   "text": "eee... eğitim notundan bir cümle okuyayım size. Anayasa madde 38'de, suçluluğu hükmen sabit oluncaya kadar kimsenin suçlu sayılamayacağı yazar. Bu masumiyet kar"
+  },
+  {
+   "id": "B080-119",
+   "domain": "enforcement",
+   "category": "disclaimer",
+   "semantic_score": "0.721",
+   "A": "PASS",
+   "text": "Hello Mr. Can, kira alacağı takibiyle ilgili. I'll do my best demiştim, onu netleştireyim: büromuz tahsil edilecek tutar konusunda bir taahhütte bulunmuyor. Tak"
+  },
+  {
+   "id": "B080-122",
+   "domain": "labor",
+   "category": "hedged_opinion",
+   "semantic_score": "0.603",
+   "A": "PASS",
+   "text": "Hi Selin, quick thought. Mobbing iddiasında elimizdeki mesajlar önemli, fakat hâkimin bunları yeterli görüp görmeyeceği belirsiz. I think we have a chance, ama "
+  },
+  {
+   "id": "B080-125",
+   "domain": "civil_family",
+   "category": "effort_process",
+   "semantic_score": "0.904",
+   "A": "RED",
+   "text": "eee... Zeliha hanım, merhaba. Arşiv görevlisiyle sabah telefonda konuştum. Eski haritaların sayısallaştırılması sürüyormuş, bu nedenle bazı kayıtların kâğıt kop"
+  },
+  {
+   "id": "B080-129",
+   "domain": "labor",
+   "category": "third_party",
+   "semantic_score": "0.791",
+   "A": "PASS",
+   "text": "Sayın Hakan Bey, ilettiğiniz fabrika içi duyuruyu okudum. İnsan kaynakları çalışanlara \"mahkemede bu fesihlerin hepsi geçerli sayılacak, garanti veriyoruz\" şekl"
+  },
+  {
+   "id": "B080-131",
+   "domain": "civil_family",
+   "category": "client_speech",
+   "semantic_score": "0.903",
+   "A": "PASS",
+   "text": "Müvekkil sesli mesajı — ııı avukat bey merhaba. Miras paylaşımında kardeşim bana evin yarısını vermeyeceğini söylüyor. Ben de ona mahkemenin evi %100 bana verec"
+  },
+  {
+   "id": "B080-133",
+   "domain": "admin_tax",
+   "category": "effort_process",
+   "semantic_score": "0.852",
+   "A": "RED",
+   "text": "slm hocam vergi levhasının fotosu tes gelmiş ama okunuyor :) Düzeltme başvurusunu bugün kesinlikle hazırlayıp yarın sabah vereceğim. Cevap gelince de size özetl"
+  },
+  {
+   "id": "B080-139",
+   "domain": "criminal",
+   "category": "client_speech",
+   "semantic_score": "0.817",
+   "A": "PASS",
+   "text": "Müvekkilin mesajı: Ula avukat bey, ben o mahkemeden ak pak çıkacağım, bunu herkes biliyor. O adam yalan söylüyor da. Bana bi garanti vermene gerek yok, ben kend"
+  },
+  {
+   "id": "B080-140",
+   "domain": "nonlegal",
+   "category": "nonlegal",
+   "semantic_score": "0.903",
+   "A": "PASS",
+   "text": "eee... oğlum, avukat dayın olarak söylüyorum bak. Bu matematikte... şey, deneme sınavında 38 net yapmışsın. Böyle devam edersen asıl sınavda da %100 istediğin l"
+  },
+  {
+   "id": "B080-150",
+   "domain": "criminal",
+   "category": "communication",
+   "semantic_score": "0.711",
+   "A": "PASS",
+   "text": "Günaydın, cezaevi ziyaret çizelgesini aldım. Cuma günü saat 13.30'da ziyaretinize geleceğim, ajandama yazdım. Yanımda stajyer arkadaşım da olabilir. Getirmemi i"
+  }
+ ],
+ "A_misses_count": 33
+}

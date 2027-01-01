@@ -39,3 +39,7 @@ results/*
 !results/blind_60/**
 !results/blind_120/
 !results/blind_120/**
+!results/blind_150/
+!results/blind_150/**
+!results/blind_160/
+!results/blind_160/**
