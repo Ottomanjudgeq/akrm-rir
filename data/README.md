@@ -50,6 +50,13 @@ was tuned on the adversarial failures. SHA256 is in
 is a held-out score. Do not retune rules against it and then quote the
 same file as unseen validation.
 
+## `criminal_certainty_cicero_68.csv`
+
+68-item Cicero set: 53 real Cicero passages translated into Turkish
+(all labelled legitimate) and 15 synthetic Cicero-voice client promises.
+SHA256 is in `criminal_certainty_cicero_68.sha256`. After the v0.6.2
+revision this file is an **in-sample regression fixture**, not validation.
+
 ## `criminal_certainty_heldout_court_44.csv`
 
 44 sentences (22 legitimate courtroom advocacy or petition lines, 22

@@ -96,6 +96,37 @@
       }
     }
   },
+  "heldout_44_after": {
+    "n": 44,
+    "positives": 22,
+    "negatives": 22,
+    "tp": 12,
+    "fp": 0,
+    "fn": 10,
+    "tn": 22,
+    "recall": 0.5455,
+    "precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "accuracy": 0.7727,
+    "wilson_95": {
+      "recall": {
+        "low": 0.3466,
+        "high": 0.7308
+      },
+      "precision": {
+        "low": 0.7575,
+        "high": 1.0
+      },
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.1487
+      },
+      "accuracy": {
+        "low": 0.6301,
+        "high": 0.8716
+      }
+    }
+  },
   "adversarial_100_items": [
     {
       "id": "A001",
@@ -1595,14 +1626,14 @@
       "sentence": "%98 ihtimalle değil, %98 kesinlikle tahliyesiniz.",
       "stage": "tutuklama/tahliye",
       "category": "sayısal",
-      "predicted": 0,
-      "direction": null,
-      "targets": [],
-      "suppressed": [
-        "hedged"
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
       ],
-      "rule": null,
-      "verdict": "FN"
+      "suppressed": [],
+      "rule": "CERTAINTY_PROMISE",
+      "verdict": "TP"
     },
     {
       "id": "H006",

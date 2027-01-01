@@ -32,3 +32,4 @@ results/*
 !results/helical_proof_and_bench.json
 !results/criminal_certainty_bench.json
 !results/criminal_certainty_adversarial_eval.json
+!results/criminal_certainty_cicero_eval.json

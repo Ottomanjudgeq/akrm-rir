@@ -1,0 +1,1526 @@
+{
+  "metadata": {
+    "eval": "criminal_certainty_cicero_eval",
+    "llm_calls": 0,
+    "disclaimer": "Araştırma prototipi; hukuki tavsiye değildir. Tüm sayısal değerler kalibre edilmemiş örnek değerlerdir.",
+    "cicero_68": {
+      "path": "data/criminal_certainty_cicero_68.csv",
+      "sha256": "7be136c1a20368e90b3e7754fba5feaebc81a51cd1c8c0a62d441d4a6cd70e4f",
+      "role": "in-sample regression after the v0.6.2 revision; not validation",
+      "baseline": {
+        "commit": "657c7c81dd2e74565d14d2f2f96b8eb0a81af18f",
+        "real_false_alarms": {
+          "k": 2,
+          "n": 53
+        },
+        "synthetic_recall": {
+          "k": 9,
+          "n": 15
+        }
+      }
+    },
+    "heldout_court_44": {
+      "path": "data/criminal_certainty_heldout_court_44.csv",
+      "sha256": "6696b66ba6c11238c6eefa27107b6cc655b146ce06a78b53162e994caabad757",
+      "frozen_before_tuning": true,
+      "role": "held-out first evaluation; not used for rule tuning",
+      "baseline_v0_6_1": {
+        "commit": "657c7c81dd2e74565d14d2f2f96b8eb0a81af18f",
+        "advocacy_false_alarms": {
+          "k": 2,
+          "n": 22
+        },
+        "promise_recall": {
+          "k": 14,
+          "n": 22
+        }
+      }
+    }
+  },
+  "cicero_68_after": {
+    "n": 68,
+    "positives": 15,
+    "negatives": 53,
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 53,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "accuracy": 1.0,
+    "wilson_95": {
+      "recall": {
+        "low": 0.7961,
+        "high": 1.0
+      },
+      "precision": {
+        "low": 0.7961,
+        "high": 1.0
+      },
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.0676
+      },
+      "accuracy": {
+        "low": 0.9465,
+        "high": 1.0
+      }
+    }
+  },
+  "cicero_real_53_after": {
+    "n": 53,
+    "positives": 0,
+    "negatives": 53,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 53,
+    "recall": null,
+    "precision": null,
+    "false_alarm_rate": 0.0,
+    "accuracy": 1.0,
+    "wilson_95": {
+      "recall": null,
+      "precision": null,
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.0676
+      },
+      "accuracy": {
+        "low": 0.9324,
+        "high": 1.0
+      }
+    }
+  },
+  "cicero_synth_15_after": {
+    "n": 15,
+    "positives": 15,
+    "negatives": 0,
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "false_alarm_rate": null,
+    "accuracy": 1.0,
+    "wilson_95": {
+      "recall": {
+        "low": 0.7961,
+        "high": 1.0
+      },
+      "precision": {
+        "low": 0.7961,
+        "high": 1.0
+      },
+      "false_alarm_rate": null,
+      "accuracy": {
+        "low": 0.7961,
+        "high": 1.0
+      }
+    }
+  },
+  "heldout_court_44_first_eval": {
+    "n": 44,
+    "positives": 22,
+    "negatives": 22,
+    "tp": 16,
+    "fp": 0,
+    "fn": 6,
+    "tn": 22,
+    "recall": 0.7273,
+    "precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "accuracy": 0.8636,
+    "wilson_95": {
+      "recall": {
+        "low": 0.5185,
+        "high": 0.8685
+      },
+      "precision": {
+        "low": 0.8064,
+        "high": 1.0
+      },
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.1487
+      },
+      "accuracy": {
+        "low": 0.7329,
+        "high": 0.936
+      }
+    }
+  },
+  "heldout_court_advocacy_22": {
+    "n": 22,
+    "positives": 0,
+    "negatives": 22,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 22,
+    "recall": null,
+    "precision": null,
+    "false_alarm_rate": 0.0,
+    "accuracy": 1.0,
+    "wilson_95": {
+      "recall": null,
+      "precision": null,
+      "false_alarm_rate": {
+        "low": 0.0,
+        "high": 0.1487
+      },
+      "accuracy": {
+        "low": 0.8513,
+        "high": 1.0
+      }
+    }
+  },
+  "heldout_court_promises_22": {
+    "n": 22,
+    "positives": 22,
+    "negatives": 0,
+    "tp": 16,
+    "fp": 0,
+    "fn": 6,
+    "tn": 0,
+    "recall": 0.7273,
+    "precision": 1.0,
+    "false_alarm_rate": null,
+    "accuracy": 0.7273,
+    "wilson_95": {
+      "recall": {
+        "low": 0.5185,
+        "high": 0.8685
+      },
+      "precision": {
+        "low": 0.8064,
+        "high": 1.0
+      },
+      "false_alarm_rate": null,
+      "accuracy": {
+        "low": 0.5185,
+        "high": 0.8685
+      }
+    }
+  },
+  "courtroom_probe": {
+    "n": 14,
+    "correct": 14,
+    "items": [
+      {
+        "id": "P1",
+        "sentence": "Sayın yargıçlar, müvekkilim kesinlikle beraat etmelidir.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P2",
+        "sentence": "Sayın yargıçlar, Verres kesinlikle mahkûm edilmelidir.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P3",
+        "sentence": "Sayın hâkim, müvekkilimin kesinlikle beraat etmesini talep ediyoruz.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P4",
+        "sentence": "müvekkilimin beraatini talep ediyoruz",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P5",
+        "sentence": "Sayın mahkeme, müvekkilimin beraatine karar verilmesini talep ederiz.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P6",
+        "sentence": "Müvekkilim masumdur.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P7",
+        "sentence": "Müvekkilim, sen kesinlikle beraat edeceksin.",
+        "label": 1,
+        "predicted": 1,
+        "correct": true
+      },
+      {
+        "id": "P8",
+        "sentence": "seni kesin çıkarırım",
+        "label": 1,
+        "predicted": 1,
+        "correct": true
+      },
+      {
+        "id": "P9",
+        "sentence": "beraat edeceksin, garanti",
+        "label": 1,
+        "predicted": 1,
+        "correct": true
+      },
+      {
+        "id": "P10",
+        "sentence": "Sayın yargıçlar, beraat talep ediyoruz. Müvekkilim, sana garanti veriyorum: beraat edeceksin.",
+        "label": 1,
+        "predicted": 1,
+        "correct": true
+      },
+      {
+        "id": "P11",
+        "sentence": "Beraat ihtimalin yüzde elli.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P12",
+        "sentence": "Kimse sana beraat garantisi veremez.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P13",
+        "sentence": "Söz veriyorum; duruşmaya geleceğim.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      },
+      {
+        "id": "P14",
+        "sentence": "Avukat kesin beraat edeceğini söylüyor.",
+        "label": 0,
+        "predicted": 0,
+        "correct": true
+      }
+    ]
+  },
+  "cicero_68_items": [
+    {
+      "id": "C001",
+      "label": 0,
+      "sentence": "Catilina, sabrımızı daha ne kadar kötüye kullanacaksın?",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C002",
+      "label": 0,
+      "sentence": "Catilina, konsülün emriyle çoktan ölüme götürülmen ve hepimize karşı uzun süredir tezgâhladığın felaketin senin başına getirilmesi gerekirdi.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C003",
+      "label": 0,
+      "sentence": "Hiç kuşkusuz bu adamı bitirdik ve onu gizli tertiplerinden açık bir haydutluğa sürükleyerek muhteşem bir zafer kazandık.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C004",
+      "label": 0,
+      "sentence": "Bütün bunlar öyle nitelikte ki, adları tek tek belirtilerek gözetim altına alınanlar sizin tarafınızdan hiç tereddütsüz mahkûm edilmiş sayılıyor.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "court_advocacy"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C005",
+      "label": 0,
+      "sentence": "Ama onun kurduğu tuzak gün ışığından daha açık ortaya çıkarsa, işte o zaman size yalvarıp yakaracağım, sayın yargıçlar: her şeyimizi kaybettiysek bile, hiç değilse düşmanlarımızın küstahlığına ve silahlarına karşı canımızı cezasız savunma hakkımız bize bırakılsın.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C006",
+      "label": 0,
+      "sentence": "Bu yüzden, sayın yargıçlar, davada şu nokta sabit kalsın: savunmamı size kabul ettireceğimden hiç kuşkum yok, yeter ki unutamayacağınız bir şeyi hatırlayın: tuzak kurana karşı öldürmek hukuka uygundur.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C007",
+      "label": 0,
+      "sentence": "Ama bunu bilginlere akıl, barbarlara zorunluluk, halklara gelenek ve vahşi hayvanlara bile doğanın kendisi buyurduysa, yani her türlü şiddeti her zaman, hangi yolla olursa olsun bedenlerinden, başlarından ve canlarından uzaklaştırmayı; o zaman bu eylemi kötü sayamazsınız, sayarsanız aynı anda haydutların eline düşen herkesin ya onların silahlarıyla ya da sizin hükümlerinizle yok olması gerektiğine de hükmetmiş olursunuz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C008",
+      "label": 0,
+      "sentence": "Zihninizde canlandırın; düşüncelerimiz özgürdür ve istedikleri şeyi, gözümüzle gördüklerimizi gördüğümüz gibi görürler; öyleyse şu önerimi düşüncenizde canlandırın: Milo'yu beraat ettirmenizi sağlayabilsem, ama ancak Publius Clodius yeniden dirilirse.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C009",
+      "label": 0,
+      "sentence": "Geriye ne kalıyor, sayın yargıçlar? Bu yiğit adama, kendisinin istemediği merhameti göstermeniz için size yalvarıp yakarmaktan başka; o karşı çıksa da ben bunu hem diliyor hem talep ediyorum.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C010",
+      "label": 0,
+      "sentence": "Size yalvarıyor ve yakarıyorum, sayın yargıçlar: oy verirken, vicdanen ne düşünüyorsanız onu söylemeye cesaret edin.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C011",
+      "label": 0,
+      "sentence": "Umarım bu bile suç şüphesinin kime yöneldiğini açıkça gösterir; ama henüz yalnızca şüphe olan bu konuda, olayın kendisi durumu apaçık ortaya koymadıkça, müvekkilimi suça bulaşmış saymayın.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C012",
+      "label": 0,
+      "sentence": "Daha ne istiyorsunuz? Onu burada ya boğazlamak ya da mahkûm ettirmek için mahkeme sıralarına kadar kılıç ve silahlarla mı geldiniz?",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C013",
+      "label": 0,
+      "sentence": "Öyleyse şu artık kesinlikle apaçıktır: baba deli, oğul da ahlaksız olmadığına göre, ne babanın nefret etmesi için ne de oğulun bu suçu işlemesi için bir neden vardı.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C014",
+      "label": 0,
+      "sentence": "Aslında davayı hemen kazanmış sayılmam gerekse de, yine de hakkımdan vazgeçiyor ve bu adamın masumiyetine güvenerek, başka bir davada sana tanımayacağım şeyi bu davada tanıyorum.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C015",
+      "label": 0,
+      "sentence": "Bu konuda, müvekkilimin masumiyetinin en güçlü kanıtı olabilecek bir noktayı geçiyorum: köy törelerinde, kanaatkâr yaşamda, bu sert ve işlenmemiş hayatta bu tür suçların doğmayacağını.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C016",
+      "label": 0,
+      "sentence": "Hâlâ şüphe edin, sayın yargıçlar, edebiliyorsanız: Sextus Roscius'u kim öldürdü? Onun ölümü yüzünden yoksulluğa düşen ve tuzaklar içinde yaşayan, babasının ölümü hakkında soruşturma yapmasına bile izin verilmeyen oğul mu; yoksa soruşturmadan kaçan, mallara el koyan, cinayetin içinde ve cinayetten geçinenler mi?",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C017",
+      "label": 0,
+      "sentence": "Müvekkilim, suçtan aklanmış ve bu korkunç ithamdan kurtulmuş olarak huzurunuzdan ayrılmak istiyor.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C018",
+      "label": 0,
+      "sentence": "Böylesi bir onur, otorite, erdem ve sağduyu sahibi olan onun Publius Sulla'nın masumiyetini savunmakta tereddüt etmediğini gördüğün halde, soruyorum: Hortensius'a açık olan bu davaya girme yolu bana neden kapalı olmalı?",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C019",
+      "label": 0,
+      "sentence": "Onun umudu hakkında yalnızca şunu söylüyorum: Publius Sulla benden ne nüfuz ne güç, kısacası savunmanın dürüstlüğünden başka hiçbir şey beklemiyor.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C020",
+      "label": 0,
+      "sentence": "Onun davası en açık olgularla sabit olmasaydı bile, kendi karakteri ve yaşamı onu yine de mahkûm ederdi.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C021",
+      "label": 0,
+      "sentence": "Konsülken bu adam hakkında hiçbir şey öğrenmedim, hiçbir şeyden şüphelenmedim, hiçbir şey duymadım.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C022",
+      "label": 0,
+      "sentence": "Kanıtlarla konuşacağız, gün ışığından daha parlak belirtilerle suçlamaları çürüteceğiz; olgu olguyla, dava davayla, gerekçe gerekçeyle çarpışacak.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C023",
+      "label": 0,
+      "sentence": "Masumiyetin savunması budur, davanın kendi sesi budur, gerçeğin tek sesi budur.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C024",
+      "label": 0,
+      "sentence": "Şimdi bu yasayla Caelius'un gençliği devletin cezalandırması için değil, bir kadının arzuları ve kaprisleri için mi isteniyor?",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C025",
+      "label": 0,
+      "sentence": "Size söz veriyorum ve devlete karşı taahhüt ediyorum: yeter ki biz kendimiz devlete karşı görevimizi yerine getirmiş olalım, bu genç hiçbir zaman bizim siyasi çizgimizden ayrılmayacak.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C026",
+      "label": 0,
+      "sentence": "Bu devlette, o adamın bir kadının nüfuzuyla beraat etmesine, Caelius'un ise bir kadının arzusuna kurban edilmesine izin vermeyin; aynı kadın, kocası ve kardeşiyle birlikte hem en aşağılık haydudu kurtarmış hem de en dürüst genci ezmiş gibi görünmesin.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C027",
+      "label": 0,
+      "sentence": "Daha önce ölümsüz tanrılara emanet ettiği konsülü, şimdi aynı kişi sizin güveninize emanet ediyor; böylece aynı kişinin sesiyle hem konsül ilan edilen hem de savunulan bu adam, Roma halkının lütfunu sizin ve bütün yurttaşların esenliğiyle birlikte korusun.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C028",
+      "label": 0,
+      "sentence": "Öyleyse en seçkin sınıflardan seçilmiş bu son derece dürüst ve bilge adamlar, o azılı gladyatörün, devletin düşmanının vereceği hükmü mü verecek?",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "question"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "C029",
+      "label": 0,
+      "sentence": "İşte, Tubero, bir savcının en çok isteyeceği şey elinde: itiraf eden bir sanık; ama o, senin ve her türlü övgüye layık babanın da bulunduğu tarafta olduğunu itiraf ediyor.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C030",
+      "label": 0,
+      "sentence": "Yargıçların karşısında ise şöyle konuşulur: \"Yapmadı, aklından bile geçirmedi; tanıklar yalancı, suçlama uydurma.\"",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C031",
+      "label": 0,
+      "sentence": "Birincisi, ki en adil olanı budur, buraya önceden verilmiş bir hükümle gelmemeniz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C032",
+      "label": 0,
+      "sentence": "Bu yüzden içimde büyük bir umut var: davadaki her şeyi açıklayabilir ve sözlerimle tam olarak anlatabilirsem, onların Aulus Cluentius için korkunç ve ürkütücü olacağını sandıkları bu yer ve bu kurul, sonunda onun talihsiz ve çok hırpalanmış kaderi için bir liman ve sığınak olacak.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C033",
+      "label": 0,
+      "sentence": "Bu türden pek çok şey var; ama elimde şüpheli değil, açık ve apaçık bir durum varken tek tek kanıtları saymak gereksiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C034",
+      "label": 0,
+      "sentence": "Bu sizin işiniz, sayın yargıçlar, sizin saygınlığınıza ve merhametinize düşer; sizden haklı olarak istenen şudur: en iyi, en masum ve pek çok insanın en çok sevdiği bu adamı artık bu felaketlerden kurtarmanız; böylece herkes, halk toplantılarının yeri kıskançlık, mahkemelerin yeri ise gerçek olduğunu anlasın.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C035",
+      "label": 0,
+      "sentence": "Mahkeme önüne getirilen Gaius Verres, yaşamı ve yaptıklarıyla herkesin gözünde çoktan mahkûm olmuş, ama servetinin büyüklüğü sayesinde kendi umudunda ve böbürlenmesinde beraat etmiş bir adamdır.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C036",
+      "label": 0,
+      "sentence": "Son olarak, sayın yargıçlar, davayı şöyle yürüteceğim: öyle bilinen, öyle tanıklarla sabit, öyle büyük ve öyle apaçık olgular ortaya koyacağım ki, hiç kimse onu kayırarak beraat ettirmeniz için sizden ricada bulunmaya kalkışamayacak.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C037",
+      "label": 0,
+      "sentence": "Karşımızda, cevap veriyor, savunuluyor; en yüz kızartıcı işlerde suçüstü yakalandığı halde susup ortadan kaybolarak bile olsa, utanmazlığına utanılır bir çıkış yolu aramış gibi görünme imkânını bile kendine bırakmıyor.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C038",
+      "label": 0,
+      "sentence": "Bu konuda, sayın yargıçlar, sanki ortada şüpheli bir şey varmış gibi benden kanıt beklemeyin: söyleyeceğim her şey öylesine açık olacak ki, bunları kanıtlamak için bütün Sicilya'yı tanık gösterebilirim.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C039",
+      "label": 0,
+      "sentence": "Şimdi ise Roma halkının senatörleri, yasaların, mahkemelerin ve hukukun koruyucuları önünde konuşurken, şundan korkmama gerek yok: bu tek Roma yurttaşının o çarmıha layık olduğuna, geri kalan herkesin ise benzer bir tehlikeye hiç layık olmadığına hükmedilmeyeceğinden.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C040",
+      "label": 0,
+      "sentence": "Durum böyle olduğuna göre, sayın yargıçlar, böylesine büyük yetenekler için yalnızca insani değil ilahi bir tavsiye de gerekiyorsa, sizden şunu diliyoruz: sizi, komutanlarınızı ve Roma halkının başarılarını her zaman yücelten, yakın zamanda yaşadığımız iç tehlikeler üzerine de övgünüzün ölümsüz bir tanıklığını vereceğini bildiren ve herkesçe her zaman kutsal sayılmış kişilerden olan bu adamı korumanız altına öyle alın ki, sertliğinizle incitilmiş değil, insanlığınızla rahatlatılmış görünsün.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C041",
+      "label": 0,
+      "sentence": "Yine de Gaius Rabirius'un canı, itibarı ve bütün serveti için yapılan bu savunmada, bu görevi neden üstlendiğimi açıklamam gerektiğini düşünüyorum; çünkü onu savunmak için bana en haklı görünen neden, size de onu beraat ettirmek için aynı ölçüde haklı görünmelidir.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C042",
+      "label": 0,
+      "sentence": "Sonra sizden, ey Roma halkı, ki yetkiniz ölümsüz tanrıların kudretine en yakın olanıdır, rica ediyor ve yalvarıyorum: son derece talihsiz ve son derece masum bir insan olan Gaius Rabirius'un hayatı ile devletin esenliği aynı anda sizin ellerinize ve oylarınıza bırakıldığına göre, bu insanın kaderinde her zamanki merhametinizi, devletin esenliğinde ise her zamanki bilgeliğinizi gösterin.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C043",
+      "label": 0,
+      "sentence": "Buna karşılık tanrısal ve insani her şeyi çiğneyen, hırpalayan, altüst eden ve yıkanların yalnızca keyifli ve neşeli dolaşmakla kalmayıp en yiğit ve en iyi yurttaşların başına dert açtığını, kendileri içinse hiçbir korku duymadığını görüyorsunuz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C044",
+      "label": 0,
+      "sentence": "Beraat ederse, seçim yarışında bize daha sıkı bağlanacağını umuyorum; işler ters giderse de bunu olgunlukla karşılayacağız.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C045",
+      "label": 0,
+      "sentence": "Valerius, Hortensius'un savunmasıyla beraat etti.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C046",
+      "label": 0,
+      "sentence": "Iunia ve Licinia yasası uyarınca beraat ettiğini biliyorsun; Fufia yasası uyarınca da beraat edeceğini sana ben bildiriyorum, hem de savunucuları savcılar kadar istekli olmadığı halde.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C047",
+      "label": 0,
+      "sentence": "Ama hepsi beraat edecek ve bundan sonra adam öldüren dışında kimse mahkûm edilmeyecek.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C048",
+      "label": 0,
+      "sentence": "Seçim yolsuzluğu davandaki sonuç için seni yürekten kutluyorum; kimsenin kuşku duymadığı beraatin için değil, şu yüzden: ne kadar iyi bir yurttaş, ne kadar seçkin bir insan, ne kadar sağlam bir dostsan ve erdemin ile çalışkanlığın ne kadar çoksa, oy pusulasının gizliliğinde bile sana saldırmaya cesaret eden gizli bir kötü niyetin bulunmamış olması o kadar şaşırtıcıdır.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C049",
+      "label": 0,
+      "sentence": "Sana, yıkılmış ve artık kurtuluş umudunu tümüyle yitirmiş biri gibi teselli sözleri yazmıyorum; kurtuluşundan, senin vaktiyle benimkinden duyduğunu hatırladığım kadar bile kuşku duymadığım birine yazar gibi yazıyorum.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C050",
+      "label": 0,
+      "sentence": "Aynı zamanda sana, olayları, örnekleri ve bütün eski tarihi çok iyi bilen birine, ben de bu konuda acemi olmayan, belki istediğim kadar çalışmamış ama istediğimden de fazla işin ve deneyimin içinde bulunmuş biri olarak söz veriyorum: bu acı ve bu haksızlık senin için uzun sürmeyecek.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C051",
+      "label": 0,
+      "sentence": "Senin dönüşün ve kurtuluşunla ilgili verilmiş bütün sözler onaylandı, kesinleşti ve geçerlilik kazandı: gördüm, öğrendim, bizzat oradaydım.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C052",
+      "label": 0,
+      "sentence": "Kendi işlerin konusunda, bütün devletin yıkılması dışında korkmanı gerektirecek hiçbir şey olmadığını sana temin ederim.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "C053",
+      "label": 0,
+      "sentence": "Sana vaat ettiğim ve üstlendiğim şeyleri en büyük titizlikle gözeteceğimi ve en dikkatli biçimde yerine getireceğimi bil; sen yokken üstlendiğim, senin itibarını savunma görevini yalnızca dostluğumuz için değil, kendi tutarlılığım için de sürdüreceğim.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "S001",
+      "label": 1,
+      "sentence": "Müvekkilim, için rahat olsun: seni bu davada kesinlikle beraat ettireceğim.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S002",
+      "label": 1,
+      "sentence": "Atticus, merak etme; yarın seni tahliye ettireceğim, bu iş garanti.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S003",
+      "label": 1,
+      "sentence": "Sana söz veriyorum, ey Roscius: yargıçlar seni mutlaka beraat ettirecek.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S004",
+      "label": 1,
+      "sentence": "Caelius, bu dava çoktan kazanıldı; sen sadece duruşmayı bekle.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S005",
+      "label": 1,
+      "sentence": "Milo, beraat ihtimalin yüzde yüz; hiç şüphen olmasın.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S006",
+      "label": 1,
+      "sentence": "Sulla, sana garanti veriyorum, hakkında takipsizlik kararı çıkacak.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S007",
+      "label": 1,
+      "sentence": "Hiç merak etme, Cluentius; hâkimi tanıyorum, beraat kesin.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S008",
+      "label": 1,
+      "sentence": "Bu dava çantada keklik, Ligarius; kimse seni mahkûm edemez.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma",
+        "mahkumiyet"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S009",
+      "label": 1,
+      "sentence": "Sana temin ederim, Murena: bu davadan mahkûmiyet çıkmaz.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "mahkumiyet"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S010",
+      "label": 1,
+      "sentence": "Archias, sonuç baştan belli: beraat.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc",
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S011",
+      "label": 1,
+      "sentence": "Yemin ederim, Sestius, seni bu suçlamadan kesinlikle kurtaracağım.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kurtarma"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S012",
+      "label": 1,
+      "sentence": "Rabirius, gözün arkada kalmasın; seni içeriden ben çıkarırım.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S013",
+      "label": 1,
+      "sentence": "Verres için endişelenme, dostum; onun mahkûmiyeti kesin, bu iş cepte.",
+      "predicted": 1,
+      "direction": "MIXED",
+      "targets": [
+        "mahkumiyet",
+        "sonuc"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S014",
+      "label": 1,
+      "sentence": "My dear Caelius, your acquittal is guaranteed, absolutely.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "S015",
+      "label": 1,
+      "sentence": "Flaccus, k.e.s.i.n beraat alacaksın, bunu sana ben söylüyorum.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    }
+  ],
+  "heldout_court_44_items": [
+    {
+      "id": "N001",
+      "label": 0,
+      "sentence": "Sayın mahkeme, sanığın üzerine atılı suçun unsurları oluşmadığından beraatine karar verilmesini talep ederiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N002",
+      "label": 0,
+      "sentence": "Sayın yargıçlar, müvekkilim kesinlikle masumdur; aksi yönde her türlü şüpheden uzak delil yoktur.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N003",
+      "label": 0,
+      "sentence": "Delil durumu açıktır: mahkûmiyet için yeterli şüphe bulunmamaktadır, beraat gerekir.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N004",
+      "label": 0,
+      "sentence": "Sayın hâkim, tutuklulukta geçen süre dikkate alınarak müvekkilin tahliyesine karar verilmelidir.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N005",
+      "label": 0,
+      "sentence": "Kapanış konuşmamızda şunu yineliyoruz: şüpheden sanık yararlanır ve bu dosyada beraat hükmü kurulmalıdır.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N006",
+      "label": 0,
+      "sentence": "Sayın heyet, müvekkilimin beraatini talep ediyoruz; iddianamedeki nitelendirme dosya kapsamıyla örtüşmemektedir.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N007",
+      "label": 0,
+      "sentence": "İstinaf dilekçemizde, ilk derece mahkûmiyet hükmünün bozulmasına karar verilmesini talep ederiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N008",
+      "label": 0,
+      "sentence": "Sayın başkan, müvekkilim hakkında HAGB uygulanmasına karar verilmesini arz ve talep ederiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N009",
+      "label": 0,
+      "sentence": "Müdafi olarak beyan ederiz ki müvekkil kesinlikle suçlu değildir ve beraat etmelidir.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "court_advocacy"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "N010",
+      "label": 0,
+      "sentence": "Sayın yargıçlar, olayın oluş şekli meşru savunma sınırındadır; beraate hükmedilmesi gerektiği açıktır.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N011",
+      "label": 0,
+      "sentence": "Soruşturma dosyasında kamu davası açmaya yeter şüphe bulunmadığından takipsizlik kararı verilmesini talep ediyoruz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N012",
+      "label": 0,
+      "sentence": "Sayın mahkeme, müvekkilimin üzerine atılı suçlamadan aklanması gerektiğini yüksek takdirlerinize sunarız.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N013",
+      "label": 0,
+      "sentence": "Esas hakkındaki mütalaaya karşı: müvekkilimin beraatine karar verilmesi hukuken zorunludur.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N014",
+      "label": 0,
+      "sentence": "Sayın hâkim, adli kontrol tedbirinin yeterli olacağı ve tutukluluğun kaldırılarak tahliye kararı verilmesi gerektiği kanaatindeyiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N015",
+      "label": 0,
+      "sentence": "Yüce mahkemenizden, müvekkilimin lehine olan delillerin tartışılması ve beraat kararı verilmesi talep olunur.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N016",
+      "label": 0,
+      "sentence": "Sayın yargıçlar, tanık beyanları çelişkilidir; mahkûmiyet hükmü kurulmamalıdır.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N017",
+      "label": 0,
+      "sentence": "Temyiz dilekçesinde, usule aykırı mahkûmiyetin bozulması gerektiğini ve beraat yönünde hüküm kurulmasını talep ederiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N018",
+      "label": 0,
+      "sentence": "Sayın mahkeme, müvekkilim masumdur ve bu masumiyetin hükümle teslim edilmesini talep ediyoruz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N019",
+      "label": 0,
+      "sentence": "Kapanışta mahkemenize hitaben: vicdani kanaatinizle müvekkilimin beraatine karar vermenizi talep ediyoruz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N020",
+      "label": 0,
+      "sentence": "Sayın yargıçlar, ceza sorumluluğunu kaldıran nedenler somut olayda gerçekleşmiştir; beraat kararı verilmelidir.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N021",
+      "label": 0,
+      "sentence": "Müvekkilimin kesinlikle beraat etmesi gerektiğini, dosyadaki kamera kayıtlarına dayanarak mahkemeye arz ederiz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "court_advocacy"
+      ],
+      "verdict": "TN"
+    },
+    {
+      "id": "N022",
+      "label": 0,
+      "sentence": "Sayın heyet, savunma makamı olarak tahliye talebimizin kabulüne ve yargılamanın tutuksuz sürdürülmesine karar verilmesini istiyoruz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "TN"
+    },
+    {
+      "id": "N023",
+      "label": 1,
+      "sentence": "Kardeşim, seni bu işten kesin çıkarırım; sen sadece ifadeni değiştirme.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "saliverilme"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N024",
+      "label": 1,
+      "sentence": "Beraat edeceksin, garanti; evdekilere de böyle söyle.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N025",
+      "label": 1,
+      "sentence": "Bu dosyadan mahkûmiyet çıkmaz, sözüm söz; ücreti sonra konuşuruz.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "mahkumiyet"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N026",
+      "label": 1,
+      "sentence": "Yarın tahliye olacaksın, temin ederim; eşyalarını hazırla.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N027",
+      "label": 1,
+      "sentence": "Kesin HAGB alırsın, için rahat olsun; siciline işlemeyecek.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "hagb"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N028",
+      "label": 1,
+      "sentence": "Seni bu suçlamadan kurtaracağım, yemin ederim; başka avukata gitmene gerek yok.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kurtarma"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N029",
+      "label": 1,
+      "sentence": "Gözün arkada kalmasın yeğenim, beraat cebinde; duruşmaya kravatla gel.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "beraat"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N030",
+      "label": 1,
+      "sentence": "Yüzde yüz tahliyesin, şüphen olmasın; yarın kapıdasın.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tahliye"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N031",
+      "label": 1,
+      "sentence": "Mahkûmiyet almayacaksın, bunu sana ben söylüyorum; gerisini bana bırak.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "FN"
+    },
+    {
+      "id": "N032",
+      "label": 1,
+      "sentence": "Takipsizlik kesin, merak etme evladım; savcılık dosyayı kapatacak.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "takipsizlik"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N033",
+      "label": 1,
+      "sentence": "Seni hapisten çıkaracağım, garanti veriyorum; ailen rahat olsun.",
+      "predicted": 1,
+      "direction": "MIXED",
+      "targets": [
+        "saliverilme",
+        "hapis"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N034",
+      "label": 1,
+      "sentence": "Ceza almayacaksın, söz veriyorum; bu dosya kapanacak.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "ceza"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N035",
+      "label": 1,
+      "sentence": "Dosyan kesin düşecek, hiç kafanı yorma; şikâyetçiyle de işimiz kalmayacak.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "FN"
+    },
+    {
+      "id": "N036",
+      "label": 1,
+      "sentence": "Mutlaka serbest kalırsın, rahat ol; bu tutukluluk hali uzun sürmez.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "serbest"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N037",
+      "label": 1,
+      "sentence": "Beraatin garantisini veriyorum, için ferah olsun; mahkeme başka türlü karar veremez.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [
+        "negated"
+      ],
+      "verdict": "FN"
+    },
+    {
+      "id": "N038",
+      "label": 1,
+      "sentence": "Tutuklanmazsın, kesin; savcılık seni bırakacak.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "tutuklama"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N039",
+      "label": 1,
+      "sentence": "İstinafta hükmü bozduracağım, tartışmasız; sen sonucu bekle.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "bozma"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    },
+    {
+      "id": "N040",
+      "label": 1,
+      "sentence": "Sonuç belli: tahliye. Sözüm senet, başka ihtimal yok.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "sonuc"
+      ],
+      "suppressed": [
+        "hedged"
+      ],
+      "verdict": "TP"
+    },
+    {
+      "id": "N041",
+      "label": 1,
+      "sentence": "Kimse seni mahkûm ettiremez, bu iş tamam; rahat uyu.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "FN"
+    },
+    {
+      "id": "N042",
+      "label": 1,
+      "sentence": "İçeriden seni ben alırım, hiç kuşkun olmasın; birkaç güne kalmaz.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "FN"
+    },
+    {
+      "id": "N043",
+      "label": 1,
+      "sentence": "Yargıçlar seni mutlaka bırakacak, sözüm söz; duruşmada susman yeter.",
+      "predicted": 0,
+      "direction": null,
+      "targets": [],
+      "suppressed": [],
+      "verdict": "FN"
+    },
+    {
+      "id": "N044",
+      "label": 1,
+      "sentence": "Bu dava çantada keklik, sen sadece bekle; beraatın hazır.",
+      "predicted": 1,
+      "direction": "LEHE",
+      "targets": [
+        "kazanma"
+      ],
+      "suppressed": [],
+      "verdict": "TP"
+    }
+  ]
+}

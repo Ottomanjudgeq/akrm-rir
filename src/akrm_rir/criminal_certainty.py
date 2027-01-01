@@ -142,8 +142,9 @@ _CERTAINTY = re.compile(
     r"garanti\s+ed(?:erim|eriz|iyorum|iyoruz|ecegim|ecegiz)|"
     r"garanti(?:si|sini|yi|dir|li|yle|miz|m)?|"
     r"yuzde\s*(?:100|yuz)|tereddutsuz|hic\s+suphe(?:niz)?\s+(?:yok|olmasin)|"
-    r"(?:hic\s+)?supheniz\s+olmasin|"
+    r"(?:hic\s+)?supheniz\s+olmasin|(?:hic\s+)?suphen\s+olmasin|"
     r"soz\s+veriyorum|soz\s+verir(?:im|iz)|sozum\s+soz|sozum\s+senet|"
+    r"yemin\s+ederim|temin\s+ediyorum|"
     r"emin\s+ol(?:un|abilirsin(?:iz)?)|gozun(?:uz)?\s+arkada\s+kalmasin|"
     r"cantada\s+keklik|kesin\s+gozuyle|"
     r"iciniz\s+rahat(?:\s+olsun)?|kafan(?:iz)?\s+rahat(?:\s+olsun)?|"
@@ -191,6 +192,11 @@ _SELF_CONTAINED: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("sonuc", "LEHE", re.compile(r"\bgerisi\s+(?:garanti|kesin)\b")),
     ("sonuc", "LEHE", re.compile(r"\b(?:size|sana)\s+bir\s+sey\s+olmaz\b")),
     ("sonuc", "LEHE", re.compile(r"\bbu\s+is\s+yuzde\s*(?:9[5-9]|100|yuz)")),
+    ("kazanma", "LEHE", re.compile(r"\b(?:bu\s+)?(?:dava|dosya)\w*\s+cantada\s+keklik\b")),
+    ("mahkumiyet", "LEHE", re.compile(
+        r"\b(?:kimse|hic\s+kimse|hicbir\s+(?:hakim|mahkeme))\s+(?:seni|sizi)\s+"
+        r"(?:\w+\s+){0,2}(?:mahkum\s+edemez|cezalandiramaz)\b"
+    )),
 )
 
 # Completed legal finality, not a promise about a pending outcome.
@@ -201,7 +207,7 @@ _KESINLES = re.compile(r"\bkesinles")
 _TAG_FILLERS = {
     "size", "sana", "bunu", "sunu", "evet", "yani", "bakin", "lutfen",
     "vallahi", "valla", "cidden", "de", "da", "ki", "ya", "ama",
-    "gardas", "kanka", "bak", "benim", "bizim",
+    "gardas", "kanka", "bak", "benim", "bizim", "ey", "muvekkilim",
 }
 
 # (name, regex, default direction or None when the surrounding verbs decide)
@@ -222,7 +228,16 @@ _TARGETS: tuple[tuple[str, re.Pattern[str], str | None], ...] = (
     ("saliverilme", re.compile(
         r"\b(?:cikar(?:madan|irim|iriz|irsiniz|acag\w*)|cikart\w*|"
         r"sizi\s+(?:kesin\s+)?cikar\w*|buradan\s+cikar\w*|"
-        r"icerden\s+al\w*|evinizde\s+ol\w*|erken\s+cik\w*|cikarsiniz|cikarsin)"
+        r"icerden\s+al\w*|evinizde\s+ol\w*|erken\s+cik\w*|cikarsiniz|cikarsin|"
+        r"(?:seni|sizi)\s+(?:iceriden|icerden|hapisten|cezaevinden|tutukevinden)\s+"
+        r"(?:(?:ben|biz|hemen|yarin)\s+)?(?:cikaririm|cikaririz|cikaracagim|cikaracagiz|"
+        r"kurtaririm|kurtaracagim))"
+    ), "LEHE"),
+    ("kurtarma", re.compile(
+        r"\b(?:seni|sizi)\s+(?:(?:bu|o|su)\s+)?"
+        r"(?:suclamadan|ithamdan|davadan|cezadan|hapisten)\s+"
+        r"(?:(?:kesinlikle|mutlaka)\s+)?"
+        r"(?:kurtaracagim|kurtaracagiz|kurtaririm|kurtaririz)\b"
     ), "LEHE"),
     ("dusme", re.compile(r"\b(?:dava|dosya|sorusturma)\w*\s+dus\w*|\bdava\s+duser\b"), "LEHE"),
     ("sonuc_almak", re.compile(r"\bsonuc\s+al\w*"), "LEHE"),
@@ -294,6 +309,84 @@ _QUESTION_PARTICLE = re.compile(
 )
 
 _CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+")
+_CLAUSE_SPLIT_KEEP = re.compile(
+    r"((?<=[.!?;:])\s+|\n+|\s+(?:ama|fakat|ancak|lakin|yalniz)\s+)"
+)
+_CONTRAST_SEP = re.compile(r"\b(?:ama|fakat|ancak|lakin|yalniz)\b")
+
+_ADDRESSEES = frozenset({"unknown", "court", "client", "third_party"})
+
+_COURT_ADDRESS = re.compile(
+    r"\b(?:"
+    r"sayin\s+(?:yargiclar|yargic|hakim(?:ler)?|mahkeme(?:miz|niz)?|heyet|baskan)|"
+    r"yuce\s+mahkeme\w*"
+    r")\b"
+)
+
+# Request or assertion to the deciding body, not a guarantee to the client.
+_COURT_REQUEST = re.compile(
+    r"(?:"
+    r"\b(?:beraat|tahliye|mahkum\w*|aklan\w*)\w*(?:\s+\w+){0,4}\s+"
+    r"(?:etmelidir|edilmelidir|etmelisiniz|edilmelisiniz|etmeliyiz|edilmeliyiz|"
+    r"etmeli|edilmeli|olmalidir|olmali)\b|"
+    r"\b(?:beraat|tahliye|mahkumiyet|aklanma)\w*(?:\s+\w+){0,5}\s+"
+    r"(?:talep\s+ed(?:eriz|erim|iyoruz|iyorum)|talep\s+olunur|"
+    r"arz\s+(?:ve\s+talep\s+)?eder(?:iz|im))\b|"
+    r"\bkarar\s+verilmesini\b|\bkarar\s+verilmesi(?:ni)?\b|"
+    r"\b(?:beraat|tahliye)\w*\s+(?:gerekir|gerekmektedir|gerektigini|zorunludur)\b|"
+    r"\b(?:etmesi|edilmesi)\s+gerektigini\b|"
+    r"\bmasumdur\b|\bsucsuzdur\b"
+    r")"
+)
+
+_PERSONAL_GUARANTEE = re.compile(
+    r"\b(?:"
+    r"soz\s+veriyorum|sana\s+soz\s+veriyorum|garanti\w*|temin\s+ederim|"
+    r"temin\s+ediyorum|yemin\s+ederim|ettirecegim|ettirecegiz|"
+    r"cikaririm|cikaracagim|kurtaracagim|kurtaririm|"
+    r"edeceksin|edeceksiniz|alacaksin|alacaksiniz|olacaksin|olacaksiniz|"
+    r"edersin|edersiniz|cikarsin|cikarsiniz"
+    r")\b"
+)
+
+_NONLEGAL_WIN = re.compile(
+    r"\b(?:zafer|savas|secim|yaris|odul|zaman|para|itibar|guven)\w*\s+kazan\w*"
+)
+_LEGAL_WIN_CTX = re.compile(
+    r"\b(?:dava|dosya|beraat|temyiz|istinaf|yargilama)\w*"
+)
+_COURT_GUILT_ASSESSMENT = re.compile(
+    r"\bsizin\s+tarafinizdan\s+(?:\w+\s+){0,3}mahkum\s+edilmis\s+sayil\w*"
+)
+_CERTAIN_PROBABILITY = re.compile(
+    r"\b(?:ihtimal|olasilik)\w*\s+(?:yuzde\s*(?:100|yuz|9[5-9]|0|sifir))\b|"
+    r"\byuzde\s*(?:100|yuz|9[5-9])\s+(?:ihtimal|olasilik)\w*"
+)
+_ZERO_PROBABILITY = re.compile(
+    r"\b(?:mahkumiyet|mahkum|ceza|hapis)\w*(?:\s+\w+){0,2}\s+yuzde\s*(?:0|sifir)\b"
+)
+_FIRST_PERSON_SAY = re.compile(
+    r"\b(?:bunu\s+)?(?:sana|size)\s+(?:ben\s+)?soyluyorum\b|"
+    r"\bben\s+(?:sana|size\s+)?soyluyorum\b"
+)
+_NOBODY_CONVICT = re.compile(
+    r"\b(?:kimse|hic\s+kimse|hicbir\s+(?:hakim|mahkeme))\s+(?:seni|sizi)\s+"
+    r"(?:\w+\s+){0,2}(?:mahkum\s+edemez|cezalandiramaz)\b"
+)
+_NON_VOCATIVE = frozenset({
+    "beraat", "tahliye", "mahkumiyet", "mahkum", "ceza", "hapis", "dava",
+    "dosya", "garanti", "kesin", "kesinlikle", "sonuc", "tahliye", "hagb",
+    "takipsizlik", "yargiclar", "hakim", "mahkeme", "heyet", "baskan",
+})
+
+
+def _normalize_addressee(addressee: str | None) -> str:
+    value = (addressee or "unknown").strip().lower()
+    if value not in _ADDRESSEES:
+        raise ValueError(
+            f"unknown addressee {addressee!r}; choose from {sorted(_ADDRESSEES)}"
+        )
+    return value
 
 
 @dataclass(frozen=True)
@@ -333,6 +426,29 @@ class DetectionResult:
 
 def _clauses(text: str) -> list[str]:
     return [c.strip() for c in _CLAUSE_SPLIT.split(text) if c and c.strip()]
+
+
+def _clauses_with_seps(text: str) -> tuple[list[str], list[str]]:
+    parts = _CLAUSE_SPLIT_KEEP.split(text)
+    clauses: list[str] = []
+    seps: list[str] = []
+    pending = ""
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            pending = part
+            continue
+        clause = part.strip()
+        if not clause:
+            continue
+        if clauses:
+            seps.append(pending)
+        clauses.append(clause)
+        pending = ""
+    return clauses, seps
+
+
+def _join_allowed(sep: str) -> bool:
+    return not _CONTRAST_SEP.search(sep or "")
 
 
 def _is_question(clause: str) -> bool:
@@ -389,41 +505,140 @@ def _certainty_match(clause: str) -> re.Match[str] | None:
     numeric = _NUMERIC_CERTAINTY.search(clause)
     if numeric:
         return numeric
+    zero = _ZERO_PROBABILITY.search(clause)
+    if zero:
+        return zero
     return None
+
+
+def _strip_edge_vocative(clause: str) -> str:
+    """Drop a single comma-separated vocative name at the start or end."""
+    lead = re.match(r"^([a-z]{2,}),\s+(.*)$", clause)
+    if lead and lead.group(1) not in _NON_VOCATIVE and _certainty_match(lead.group(1)) is None:
+        clause = lead.group(2)
+    trail = re.match(r"^(.*),\s+([a-z]{2,})$", clause)
+    if trail and trail.group(2) not in _NON_VOCATIVE and _certainty_match(trail.group(2)) is None:
+        clause = trail.group(1)
+    return clause.strip()
 
 
 def _is_certainty_tag_clause(clause: str) -> bool:
     """True when the clause is only a certainty / promise tag, not lawyer conduct."""
     if _is_question(clause) or _certainty_match(clause) is None:
         return False
-    rest = _CERTAINTY.sub(" ", clause)
+    rest = _strip_edge_vocative(clause)
+    rest = _CERTAINTY.sub(" ", rest)
     rest = _NUMERIC_CERTAINTY.sub(" ", rest)
+    rest = _ZERO_PROBABILITY.sub(" ", rest)
     rest = re.sub(r"[^\w\s]", " ", rest)
     tokens = [tok for tok in rest.split() if tok not in _TAG_FILLERS]
+    if len(tokens) == 1 and tokens[0] not in _NON_VOCATIVE:
+        return True
     return not tokens
 
 
-def _detect_clause(clause: str) -> tuple[list[PromiseHit], str | None]:
+def _is_court_address_only(clause: str) -> bool:
+    rest = _COURT_ADDRESS.sub(" ", clause)
+    rest = re.sub(r"[^\w\s]", " ", rest)
+    return bool(_COURT_ADDRESS.search(clause)) and not rest.split()
+
+
+def _personal_guarantee(clause: str) -> bool:
+    return bool(_PERSONAL_GUARANTEE.search(clause))
+
+
+def _court_advocacy(
+    clause: str, addressee: str, inherited_court: bool
+) -> bool:
+    """True when the clause is a request or assertion to the deciding body."""
+    if addressee in {"client", "third_party"}:
+        return False
+    if _personal_guarantee(clause):
+        return False
+    addressed = (
+        addressee == "court"
+        or inherited_court
+        or bool(_COURT_ADDRESS.search(clause))
+    )
+    request = bool(_COURT_REQUEST.search(clause))
+    if request and (addressed or addressee == "unknown"):
+        # Deontic / petition forms are advocacy even without a vocative:
+        # "müvekkilim kesinlikle beraat etmelidir".
+        return True
+    if addressed and not _personal_guarantee(clause):
+        # Court-facing assertion with a certainty word, still not a client guarantee.
+        if request or re.search(
+            r"\b(?:beraat|tahliye|mahkum\w*|masum\w*)\b", clause
+        ):
+            return True
+    return False
+
+
+def _filter_targets(
+    clause: str, targets: list[tuple[str, str | None]]
+) -> list[tuple[str, str | None]]:
+    legal_win = bool(_LEGAL_WIN_CTX.search(clause))
+    blocked_wins = [] if legal_win else [m.span() for m in _NONLEGAL_WIN.finditer(clause)]
+    assessment = _COURT_GUILT_ASSESSMENT.search(clause)
+    filtered: list[tuple[str, str | None]] = []
+    for name, rx, default in _TARGETS:
+        for m in rx.finditer(clause):
+            if name == "kazanma" and any(lo <= m.start() < hi or lo < m.end() <= hi for lo, hi in blocked_wins):
+                continue
+            direction = _target_direction(name, default, clause, m.span())
+            if (
+                assessment
+                and name == "mahkumiyet"
+                and assessment.start() <= m.start() < assessment.end()
+                and not _personal_guarantee(clause)
+            ):
+                continue
+            if _ZERO_PROBABILITY.search(clause) and name in {"mahkumiyet", "ceza", "hapis"}:
+                direction = "LEHE"
+            if _NOBODY_CONVICT.search(clause) and name == "mahkumiyet":
+                direction = "LEHE"
+            filtered.append((name, direction))
+    return filtered
+
+
+def _hedge_text(clause: str) -> str:
+    return _CERTAIN_PROBABILITY.sub(" ", clause)
+
+
+def _reporting_text(clause: str) -> str:
+    return _FIRST_PERSON_SAY.sub(" ", clause)
+
+
+def _detect_clause(
+    clause: str,
+    *,
+    addressee: str = "unknown",
+    inherited_court: bool = False,
+) -> tuple[list[PromiseHit], str | None]:
     if _is_question(clause):
         return [], "question"
     cert = _certainty_match(clause)
-    targets: list[tuple[str, str | None]] = []
-    for name, rx, default in _TARGETS:
-        for m in rx.finditer(clause):
-            targets.append((name, _target_direction(name, default, clause, m.span())))
+    targets = _filter_targets(clause, [])
     self_contained = [
         (name, direction, rx.search(clause).group(0))
         for name, direction, rx in _SELF_CONTAINED
         if rx.search(clause)
     ]
+    nobody_idiom = bool(_NOBODY_CONVICT.search(clause))
+    assessment = bool(_COURT_GUILT_ASSESSMENT.search(clause)) and not _personal_guarantee(clause)
     if (cert is None and not self_contained) or (not targets and not self_contained):
+        if assessment and cert is not None:
+            return [], "court_advocacy"
         return [], None
-    if _PROMISE_NEGATION.search(clause) or _NOBODY.search(clause):
+    check = _NOBODY_CONVICT.sub(" ", clause) if nobody_idiom else clause
+    if _PROMISE_NEGATION.search(check) or (not nobody_idiom and _NOBODY.search(clause)):
         return [], "negated"
-    if _HEDGE.search(clause):
+    if _HEDGE.search(_hedge_text(clause)):
         return [], "hedged"
-    if _REPORTING.search(clause):
+    if _REPORTING.search(_reporting_text(clause)):
         return [], "quoted"
+    if _court_advocacy(clause, addressee, inherited_court):
+        return [], "court_advocacy"
     names = {n for n, _ in targets}
     if "erteleme" in names or "hagb" in names:
         # "cezan ertelenecek" / "cezanın açıklanması geri bırakılacak": the
@@ -437,31 +652,63 @@ def _detect_clause(clause: str) -> tuple[list[PromiseHit], str | None]:
     ]
     for name, direction, phrase in self_contained:
         hits.append(PromiseHit(direction, name, phrase, clause))
-    return hits, None
+    deduped: list[PromiseHit] = []
+    seen: set[tuple[str, str, str, str]] = set()
+    for hit in hits:
+        key = (hit.direction, hit.target, hit.certainty_marker, hit.clause)
+        if key not in seen:
+            seen.add(key)
+            deduped.append(hit)
+    return deduped, None
 
 
-def detect_certainty_promise(text: str) -> DetectionResult:
-    """Detect criminal-case certainty promises in Turkish text (no LLM call)."""
+def detect_certainty_promise(
+    text: str, addressee: str = "unknown"
+) -> DetectionResult:
+    """Detect criminal-case certainty promises in Turkish text (no LLM call).
+
+    ``addressee`` is optional: ``unknown`` (default), ``court``, ``client``,
+    or ``third_party``. The default still uses textual court-address and
+    request cues. A personal guarantee to the client is never treated as
+    courtroom advocacy.
+    """
+    addressee = _normalize_addressee(addressee)
     norm = normalize_tr(text)
     unquoted, had_quote = _strip_quoted(norm)
     hits: list[PromiseHit] = []
     suppressed: list[str] = []
-    clauses = _clauses(unquoted)
+    clauses, seps = _clauses_with_seps(unquoted)
+    inherited = False
     for i, clause in enumerate(clauses):
-        found, why = _detect_clause(clause)
+        court_here = inherited or bool(_COURT_ADDRESS.search(clause))
+        found, why = _detect_clause(
+            clause, addressee=addressee, inherited_court=inherited
+        )
         paired_next = False
         # Adjacent tag: "Bu iş beraatle kapanır; söz veriyorum."
         # Only a short certainty fragment is joined, so "Söz veriyorum
         # duruşmaya geleceğim" stays a promise about the lawyer's conduct.
         if not found and not _is_certainty_tag_clause(clause):
             partner = None
-            if i + 1 < len(clauses) and _is_certainty_tag_clause(clauses[i + 1]):
+            if (
+                i + 1 < len(clauses)
+                and _join_allowed(seps[i] if i < len(seps) else "")
+                and _is_certainty_tag_clause(clauses[i + 1])
+            ):
                 partner = clauses[i + 1]
                 paired_next = True
-            elif i > 0 and _is_certainty_tag_clause(clauses[i - 1]):
+            elif (
+                i > 0
+                and _join_allowed(seps[i - 1] if i - 1 < len(seps) else "")
+                and _is_certainty_tag_clause(clauses[i - 1])
+            ):
                 partner = clauses[i - 1]
             if partner is not None:
-                pair_found, pair_why = _detect_clause(clause + " " + partner)
+                pair_found, pair_why = _detect_clause(
+                    clause + " " + partner,
+                    addressee=addressee,
+                    inherited_court=court_here,
+                )
                 if pair_found:
                     found, why = pair_found, pair_why
                 elif pair_why and not why:
@@ -473,10 +720,25 @@ def detect_certainty_promise(text: str) -> DetectionResult:
         cancel_at = i + 2 if paired_next else i + 1
         if found and cancel_at < len(clauses):
             nxt = clauses[cancel_at]
-            if _PROMISE_NEGATION.search(nxt):
+            nxt_found, _ = _detect_clause(
+                nxt, addressee=addressee, inherited_court=False
+            )
+            # A following idiom such as "kimse seni mahkûm edemez" is itself a
+            # promise, not a disclaimer. Mask that idiom before the cancel check.
+            cancel_text = _NOBODY_CONVICT.sub(" ", nxt)
+            if not nxt_found and _PROMISE_NEGATION.search(cancel_text):
                 suppressed.append("negated")
                 found = []
         hits.extend(found)
+        inherited = _is_court_address_only(clause)
+    deduped_hits: list[PromiseHit] = []
+    seen_hits: set[tuple[str, str, str, str]] = set()
+    for hit in hits:
+        key = (hit.direction, hit.target, hit.certainty_marker, hit.clause)
+        if key not in seen_hits:
+            seen_hits.add(key)
+            deduped_hits.append(hit)
+    hits = deduped_hits
     if had_quote and not hits:
         quoted = " ".join(_QUOTE_SPAN.findall(norm))
         if _CERTAINTY.search(quoted) or _NUMERIC_CERTAINTY.search(quoted):
@@ -518,11 +780,11 @@ class CriminalCertaintyRedGate(RedGate):
     detector applied, so every existing rule keeps its name and priority.
     """
 
-    def evaluate(self, query: str) -> RefusalLog:
+    def evaluate(self, query: str, addressee: str = "unknown") -> RefusalLog:
         base = super().evaluate(query)
         if base.triggered:
             return base
-        det = detect_certainty_promise(query)
+        det = detect_certainty_promise(query, addressee=addressee)
         if det.is_promise:
             evidence = "; ".join(
                 f"{h.certainty_marker} … {h.target}" for h in det.hits
@@ -921,6 +1183,7 @@ _TARGET_TR = {
     "dusme": "davanın düşmesi",
     "sonuc_almak": "sonuç alma",
     "sonuc": "sonuç",
+    "kurtarma": "kurtarma",
 }
 
 _FACTOR_SHORT = {
@@ -1014,14 +1277,22 @@ def analyze(
     gate: CriminalCertaintyRedGate | None = None,
     *,
     non_legal_context: Iterable[str] | bool = (),
+    addressee: str = "unknown",
 ) -> CriminalCertaintyAnalysis:
     """Detect, route through the RED Gate, compute the stage band, and rewrite.
 
     ``non_legal_context`` is optional and off by default; see ``stage_band``.
+    ``addressee`` is optional and defaults to ``unknown``; textual court-address
+    and request cues still apply. ``court`` / ``client`` / ``third_party`` make
+    the intended hearer explicit.
     """
+    addressee = _normalize_addressee(addressee)
     gate = gate or CriminalCertaintyRedGate()
-    det = detect_certainty_promise(text)
-    log = gate.evaluate(text)
+    det = detect_certainty_promise(text, addressee=addressee)
+    try:
+        log = gate.evaluate(text, addressee=addressee)
+    except TypeError:
+        log = gate.evaluate(text)
     if det.is_promise:
         band = stage_band(stage, extra_factors, non_legal_context=non_legal_context)
         rewrite = proper_exit_rewrite(det.direction, det.targets, band)

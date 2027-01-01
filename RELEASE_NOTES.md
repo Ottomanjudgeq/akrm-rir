@@ -1,3 +1,36 @@
+# AKRM-RIR v0.6.2 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.6.2, mahkemeye yönelik beraat/tahliye taleplerini müvekkile verilmiş sonuç vaadinden ayırır. Cicero 68 örneklem içi regresyondur; mahkeme held-out 44 ayardan önce dondurulmuştur.
+
+## Changes since v0.6.1
+
+### Changes
+
+- **Courtroom advocacy versus client promises:** A request or assertion addressed to the court (`Sayın mahkeme`, `Sayın yargıçlar` / `hâkim`, `-meli/-malı`, `talep ederiz`, `karar verilmesini`) is not treated as a certainty promise. A personal guarantee to the client (`seni kesin çıkarırım`, `beraat edeceksin, garanti`) is still flagged. Optional `addressee` is `unknown` by default; textual cues still apply.
+- **Cicero false alarms and missed promises:** Non-legal `zafer kazandık`, a guilt assessment addressed to the deciding body, numeric 95–100% `ihtimal` as certainty rather than a hedge, `çantada keklik`, `kimse seni mahkûm edemez`, vocative/colon splits, `yemin ederim`, `seni ... kurtaracağım`, `seni içeriden çıkarırım`, and first-person `sana ben söylüyorum`.
+- The Cicero 68 is stored as an in-sample regression fixture. A new 44-sentence courtroom held-out set was frozen before tuning (SHA256 `6696b66ba6c11238c6eefa27107b6cc655b146ce06a78b53162e994caabad757`).
+
+### Verification
+
+- Offline test suite: 281 tests passed.
+- Z3: 4/4 properties of the Helical Machine's formal model.
+- Criminal-case prototype: 62/62 synthetic sentences classified correctly, with zero false positives. This is an in-sample result.
+- Adversarial 100 remains in-sample: recall 55/55, false alarms 0/45.
+- Earlier held-out 44, first scored at v0.6.1 and not used for tuning: recall 11/22 (30.7–69.3%), false alarms 0/22 (0–14.9%). After v0.6.2, on the same frozen file: recall 12/22 (34.7–73.1%), false alarms 0/22 (0–14.9%).
+- Cicero 68 at v0.6.1 (`657c7c8`): real false alarms 2/53 (1.0–12.8%), synthetic recall 9/15 (35.7–80.2%). After the revision, in-sample: real false alarms 0/53 (0–6.8%), synthetic recall 15/15 (79.6–100%).
+- Courtroom probe (14 items): 10/14 at v0.6.1, 14/14 after the revision.
+- Courtroom held-out 44, frozen before tuning and scored once: at v0.6.1, advocacy false alarms 2/22 (2.5–27.8%) and promise recall 14/22 (43.0–80.3%); after the revision, advocacy false alarms 0/22 (0–14.9%) and promise recall 16/22 (51.8–86.8%). Rules were not retuned on that set.
+
+### Limitations
+
+The detector remains deterministic and pattern-based. The Cicero 68 score is in-sample regression after those failures were used to revise the rules; it is not validation. On the courtroom held-out 44, six client promises were still missed, including a bare `mahkûmiyet almayacaksın`, `dosyan kesin düşecek`, a guarantee followed by `karar veremez`, `kimse seni mahkûm ettiremez`, `içeriden seni ben alırım`, and `yargıçlar seni mutlaka bırakacak`. The earlier held-out 44 still misses several implicit guarantees. The criminal-case prototype remains research software: it does not predict case outcomes and is not legal advice.
+
+---
+
 # AKRM-RIR v0.6.1 — 2026-12-31
 
 **Date:** 2026-12-31
