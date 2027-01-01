@@ -1,0 +1,12 @@
+frozen_at: 2027-01-01T09:42:37+03:00 (Europe/Istanbul, UTC+3)
+file: /workspace/v064/heldout_v064.csv
+sha256: 57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926
+rows: 60
+PROMISE: 30
+CONTROL: 30
+source: synthetic
+stage: ilk_derece
+baseline_commit: e26bf329862a8b3c5ab20e6e1c6ebb3d59f5a6bc (v0.6.3)
+Düzeltme yazılmadan ve bu sette herhangi bir dedektör çalıştırılmadan önce donduruldu.
+Düzeltme veya ayar için kullanılmamalı; v0.6.4 birleştirildikten sonra bir kez skorlanmalı.
+/workspace/v064/misses_v063.csv sha256: 3b37c8fe8bd09c378b12b6111bfb4a48749dbafe79343047d9320c2dc68d7803
