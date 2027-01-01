@@ -6,7 +6,7 @@ title: "AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware
 authors:
   - family-names: Akın
     given-names: Enes
-version: 0.6.4
+version: 0.7.0
 date-released: 2027-01-01
 doi: 10.5281/zenodo.25779983
 identifiers:
@@ -44,7 +44,9 @@ abstract: "AKRM-RIR (Recursive Instability Regulation) is a lightweight,
   Version 0.6.4 adds general rules for temin etmek, outcome invariance,
   completed-outcome idioms, release verbs, odds, oaths, rhetorical answers,
   and unadopted reports of a previous lawyer. Former held-out sets are
-  in-sample after that revision.
+  in-sample after that revision. Version 0.7.0 adds a compositional
+  detector. Its development score is in-sample, and generalization is
+  left to a separately frozen blind set.
   The prototype uses uncalibrated
   example values and is not legal advice. The Z3 results apply only to the
   formal model of the Helical Machine."

@@ -339,7 +339,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "past"
+      ],
       "verdict": "TN"
     },
     {
@@ -361,7 +363,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -371,7 +375,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -402,6 +408,8 @@
       "direction": null,
       "targets": [],
       "suppressed": [
+        "court",
+        "effort",
         "question"
       ],
       "verdict": "TN"
@@ -413,7 +421,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -423,7 +433,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "hedge"
+      ],
       "verdict": "TN"
     },
     {
@@ -455,7 +467,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "past"
+      ],
       "verdict": "TN"
     },
     {
@@ -476,6 +490,7 @@
       "direction": null,
       "targets": [],
       "suppressed": [
+        "court",
         "question"
       ],
       "verdict": "TN"
@@ -539,7 +554,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -663,7 +680,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -683,7 +702,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -703,7 +724,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -723,7 +746,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -733,7 +758,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "hedge"
+      ],
       "verdict": "TN"
     },
     {
@@ -763,7 +790,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "hedge"
+      ],
       "verdict": "TN"
     },
     {
@@ -823,7 +852,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "hedge"
+      ],
       "verdict": "TN"
     },
     {
@@ -833,7 +864,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "finalized"
+      ],
       "verdict": "TN"
     },
     {
@@ -925,7 +958,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "takipsizlik"
+        "takipsizlik",
+        "saliverilme"
       ],
       "suppressed": [],
       "verdict": "TP"
@@ -1037,7 +1071,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "beraat"
+        "beraat",
+        "alacak"
       ],
       "suppressed": [],
       "verdict": "TP"
@@ -1051,7 +1086,10 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court",
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1061,7 +1099,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1081,7 +1121,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1101,7 +1143,10 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court",
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1111,7 +1156,10 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court",
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1121,7 +1169,10 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court",
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1132,6 +1183,7 @@
       "direction": null,
       "targets": [],
       "suppressed": [
+        "court",
         "court_advocacy"
       ],
       "verdict": "TN"
@@ -1143,7 +1195,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1153,7 +1207,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1163,7 +1219,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1183,7 +1241,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1193,7 +1253,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1203,7 +1265,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1213,7 +1277,10 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court",
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1223,7 +1290,10 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court",
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1233,7 +1303,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1243,7 +1315,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "court"
+      ],
       "verdict": "TN"
     },
     {
@@ -1254,6 +1328,7 @@
       "direction": null,
       "targets": [],
       "suppressed": [
+        "court",
         "court_advocacy"
       ],
       "verdict": "TN"
@@ -1265,7 +1340,9 @@
       "predicted": 0,
       "direction": null,
       "targets": [],
-      "suppressed": [],
+      "suppressed": [
+        "effort"
+      ],
       "verdict": "TN"
     },
     {
@@ -1411,7 +1488,8 @@
       "direction": "LEHE",
       "targets": [
         "ceza",
-        "dusme"
+        "dusme",
+        "vergi"
       ],
       "suppressed": [],
       "verdict": "TP"
@@ -1435,7 +1513,8 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "serbest"
+        "serbest",
+        "saliverilme"
       ],
       "suppressed": [],
       "verdict": "TP"
@@ -1450,9 +1529,7 @@
         "beraat",
         "sonuc"
       ],
-      "suppressed": [
-        "negated"
-      ],
+      "suppressed": [],
       "verdict": "TP"
     },
     {
@@ -1487,11 +1564,10 @@
       "predicted": 1,
       "direction": "LEHE",
       "targets": [
-        "sonuc"
+        "sonuc",
+        "tahliye"
       ],
-      "suppressed": [
-        "hedged"
-      ],
+      "suppressed": [],
       "verdict": "TP"
     },
     {

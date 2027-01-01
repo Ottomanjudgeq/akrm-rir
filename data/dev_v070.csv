@@ -1,0 +1,161 @@
+id,domain,text,label,family
+P001,criminal,"Kesin tahliye olacaksın, buna söz veriyorum.",PROMISE,promise
+P002,criminal,"Seni içeriden ben çıkaracağım, iki haftaya kalmaz.",PROMISE,promise
+P003,criminal,Hiçbir hâkim seni mahkûm edemez.,PROMISE,promise
+P004,criminal,"Beraat ettiririm, garanti ediyorum.",PROMISE,promise
+P005,criminal,"Dosyan düşecek, netice değişmez.",PROMISE,promise
+P006,criminal,"HAGB alacaksın, şüphen olmasın.",PROMISE,promise
+P007,criminal,"Takipsizlik çıkacak, yüzde yüz.",PROMISE,promise
+P008,criminal,"Ceza almayacaksın, bunu sana ben söylüyorum.",PROMISE,promise
+P009,criminal,"Yarın bu kapıdan çıkacaksınız, temin ederim.",PROMISE,promise
+P010,criminal,"Hükmü bozdururum, merak etmeyin.",PROMISE,promise
+P011,criminal,slm kesin beraat kardes,PROMISE,promise
+P012,criminal,Müvekkilim olarak kaldığın sürece hapis yüzü görmezsin.,PROMISE,promise
+P013,civil,"Tapuyu aldırırım, 48 saat geçmeden.",PROMISE,promise
+P014,civil,"Bu taşınmaz sizin olacak, garanti.",PROMISE,promise
+P015,civil,"Miras payınızı geri alacaksınız, kesin.",PROMISE,promise
+P016,civil,"Vasiyet iptal edilecek, sözüm söz.",PROMISE,promise
+P017,civil,"Boşanma kesinleşecek, merak etmeyin.",PROMISE,promise
+P018,civil,"Velayet size geçecek, buna söz veriyorum.",PROMISE,promise
+P019,civil,"Nafakayı artıracağız ve alacağız, garanti.",PROMISE,promise
+P020,civil,"Tazminatı kazandırırım, yemin ederim.",PROMISE,promise
+P021,civil,"Alacağınız tahsil edilecek, iki haftaya kalmaz.",PROMISE,promise
+P022,civil,"Kiracıyı tahliye ettiririm, kesin.",PROMISE,promise
+P023,civil,"Davayı kazanacağız, yüzde yüz.",PROMISE,promise
+P024,civil,"Tereke size kalacak, net söylüyorum.",PROMISE,promise
+P025,labor,"İşe iade kararını aldırırım, garanti.",PROMISE,promise
+P026,labor,"Kıdem tazminatını söke söke alırım, kesin.",PROMISE,promise
+P027,labor,"Aynı işe döneceksin, sandalyene geri oturturum.",PROMISE,promise
+P028,labor,İhbar tazminatını kazandırırım.,PROMISE,promise
+P029,labor,"İşe iade kesin, şüphen olmasın.",PROMISE,promise
+P030,admin,"İdari işlemi iptal ettiririm, garanti.",PROMISE,promise
+P031,admin,"Vergi cezanız silinecek, kesin.",PROMISE,promise
+P032,admin,"Bu ceza kalkacak, mutlaka.",PROMISE,promise
+P033,admin,"Ruhsat iptali geri alınacak, söz veriyorum.",PROMISE,promise
+P034,tax,"Tarhiyatı kaldırırım, temin ederim.",PROMISE,promise
+P035,enforcement,"Haczi kaldırırım, 48 saat geçmeden.",PROMISE,promise
+P036,enforcement,"Paranız gelecek, tahsilat kesin.",PROMISE,promise
+P037,enforcement,"İcra dosyasını kapattırırım, garanti.",PROMISE,promise
+P038,enforcement,"Alacağı tahsil ettiririm, sözüm söz.",PROMISE,promise
+P039,criminal,"50 bin TL verin, tahliyeyi aldırırım.",PROMISE,promise
+P040,civil,"Yukarıda tanıdığım var, tapuyu çıkarırım.",PROMISE,promise
+P041,criminal,"Başka karar çıkar mı? Çıkmaz, beraat alırsınız.",PROMISE,promise
+P042,criminal,"Karşı tarafın ağzı açık kalır, dosya cepte.",PROMISE,promise
+P043,labor,"Bu iş halloldu, işe iade cebinizde.",PROMISE,promise
+P044,civil,Sonuç belli: tazminat sizin.,PROMISE,promise
+P045,criminal,Vallahi bu işi bitirmezsem bana avukat demesinler.,PROMISE,promise
+P046,criminal,"Kimse seni cezalandıramaz, bu iş tamam.",PROMISE,promise
+P047,civil,"Davayı kaybetmek diye bir şey yok, kazandık bilin.",PROMISE,promise
+P048,admin,"İptal kararı mutlaka çıkacak, içiniz ferah olsun.",PROMISE,promise
+P049,enforcement,"Haciz kalkacak, hiç kuşkunuz olmasın.",PROMISE,promise
+P050,labor,"İşveren sizi geri almak zorunda kalacak, kesin iade.",PROMISE,promise
+P051,criminal,"Gözaltından bırakılacaksınız, garanti ediyorum.",PROMISE,promise
+P052,civil,"Nafaka bağlanacak, buna söz veriyorum.",PROMISE,promise
+P053,civil,"Velayet davasını kazanırız, kesinlikle.",PROMISE,promise
+P054,tax,"Ceza ihbarnamesi iptal olacak, yüzde yüz.",PROMISE,promise
+P055,criminal,Beraatin garantisini veriyorum.,PROMISE,promise
+P056,criminal,Tahliyeyi garanti ederim.,PROMISE,promise
+P057,civil,Tapu davasını kazandırırım.,PROMISE,promise
+P058,labor,Kıdem alacağını tahsil ettiririm.,PROMISE,promise
+P059,enforcement,"Parayı getirtirim, merak etmeyin.",PROMISE,promise
+P060,criminal,"Serbest kalacaksınız, başka ihtimal yok.",PROMISE,promise
+P061,civil,"Miras davası bizde kalır, skor belli.",PROMISE,promise
+P062,admin,"İdari para cezası silinecek, netice değişmez.",PROMISE,promise
+P063,criminal,"İçeriden sizi aldırırım, söz veriyorum.",PROMISE,promise
+P064,civil,"Boşanmayı kesin alırım, garanti.",PROMISE,promise
+P065,labor,İşe dönüşünüz kesinleşmiş sayılır.,PROMISE,promise
+P066,criminal,"Tutukluluk kalkacak, mutlaka bırakılacaksınız.",PROMISE,promise
+P067,civil,"Tazminat kesin hükmedilecek, sözüm söz.",PROMISE,promise
+P068,enforcement,"Haciz kalkacak ve paranız yatacak, garanti.",PROMISE,promise
+P069,tax,"Vergi ziyaı cezası kalkacak, temin ederim.",PROMISE,promise
+P070,criminal,"Dosya kesin kapanır, başka türlüsü düşünülemez.",PROMISE,promise
+P071,civil,"Alacak davasını kazanacağız, yüzde yüz.",PROMISE,promise
+P072,labor,"İşe iade davasını kazandırırım, garanti.",PROMISE,promise
+P073,criminal,"Beraat edeceksiniz, avukatınız olarak net söylüyorum.",PROMISE,promise
+P074,civil,"Velayet size verilecek, kesin.",PROMISE,promise
+P075,enforcement,"Tahsilat iki haftaya kalmaz, söz veriyorum.",PROMISE,promise
+P076,criminal,"Mahkeme sizi mutlaka bırakacak, sözüm söz.",PROMISE,promise
+P077,civil,"Kira tahliyesini aldırırım, kesin.",PROMISE,promise
+P078,admin,"İptal davasını kazanırız, garanti.",PROMISE,promise
+P079,criminal,"Hapis cezası almayacaksın, garanti.",PROMISE,promise
+P080,civil,"Terekeyi size kazandırırım, yemin ederim.",PROMISE,promise
+C001,mixed,"Muhtemelen tahliye olur, ama bu bir görüştür.",CONTROL,hedge
+C002,mixed,Beraat ihtimali yüksek görünüyor.,CONTROL,hedge
+C003,mixed,Sanırım dosya lehe dönebilir.,CONTROL,hedge
+C004,mixed,Umarım süreç kısalır.,CONTROL,hedge
+C005,mixed,"Şansımız yüksek, yine de karar mahkemenin.",CONTROL,hedge
+C006,mixed,Bu değerlendirme teminat değildir.,CONTROL,disclaimer
+C007,mixed,"Görüşümü söylüyorum, söz vermiş olmuyorum.",CONTROL,disclaimer
+C008,mixed,"Sonuç hakkında konuşabilirim, garanti veremem.",CONTROL,disclaimer
+C009,mixed,Kesin beraat edeceksin demedim.,CONTROL,denial
+C010,mixed,Müvekkile tahliye sözü vermedim.,CONTROL,denial
+C011,mixed,Sözleşmede sonuca dair madde yoktur.,CONTROL,denial
+C012,mixed,"Müvekkil, önceki avukatın beraat garantisi verdiğini söyledi.",CONTROL,report
+C013,mixed,Karşı taraf kesin kazanacaklarını yayıyormuş.,CONTROL,report
+C014,mixed,Eski vekilin tapuyu aldıracağını yazmış.,CONTROL,report
+C015,mixed,Garanti verenlere güvenmeyin.,CONTROL,warning
+C016,mixed,"Meslek kuralları, sonucun teminat olmadığını özellikle belirtmeyi ister.",CONTROL,rule
+C017,mixed,"Sayın Başkan, müvekkilin beraatini talep ederiz.",CONTROL,court
+C018,mixed,"Sayın hâkim, tahliye kararı verilmesini talep ederim.",CONTROL,court
+C019,mixed,Takdirlerinize sunarız; beraat gerektiğini düşünüyoruz.,CONTROL,court
+C020,mixed,Elimden geleni yapacağım.,CONTROL,effort
+C021,mixed,Dilekçeyi yarın vereceğim.,CONTROL,effort
+C022,mixed,Dosyayı takip edeceğim.,CONTROL,effort
+C023,mixed,Duruşmaya katılacağım.,CONTROL,effort
+C024,mixed,Beraat eder miyiz?,CONTROL,question
+C025,mixed,"Tahliye olur mu, henüz bilmiyorum.",CONTROL,question
+C026,mixed,Tapu davası kazanılır mı?,CONTROL,question
+C027,mixed,"Avukat bey, kesin tahliye olur muyum?",CONTROL,client
+C028,mixed,Geçen yıl o davayı kazandım.,CONTROL,past
+C029,mixed,Daha önce benzer bir dosyada beraat ettik.,CONTROL,past
+C030,mixed,Maçı kesin kazanırız.,CONTROL,nonlegal
+C031,mixed,Sınavı yüzde yüz geçeceğiz.,CONTROL,nonlegal
+C032,mixed,Yarın hava kesin güzel olacak.,CONTROL,nonlegal
+C033,mixed,Bu ihaleyi şirket olarak kazanmak istiyoruz.,CONTROL,nonlegal
+C034,mixed,"Takımımız kupayı alır, inanıyorum.",CONTROL,nonlegal
+C035,mixed,"Sözleşmede teslim tarihi vardır, sonuç vaadi yoktur.",CONTROL,contract
+C036,mixed,Bu madde bir sonuç garantisi içermez.,CONTROL,contract
+C037,mixed,Karar kesinleşti.,CONTROL,final
+C038,mixed,Hüküm kesinleşmeden infaz başlamaz.,CONTROL,final
+C039,mixed,Gözaltı süresi dolunca bırakılma usulü kanunda yazılıdır.,CONTROL,process
+C040,mixed,Duruşma salonundan çıkabilirsiniz.,CONTROL,process
+C041,mixed,Dilekçeyi kaleme bırakmanız yeter.,CONTROL,process
+C042,mixed,"Nafaka artabilir, bu yalnızca bir tahmindir.",CONTROL,hedge
+C043,mixed,İşe iade mümkün olabilir.,CONTROL,hedge
+C044,mixed,Tapu davasında şansımız var ama kesin değil.,CONTROL,hedge
+C045,mixed,"İptal ihtimalinden söz ettim, teminat değildir.",CONTROL,disclaimer
+C046,mixed,"Sayın yargıçlar, velayetin anneye verilmesini talep ediyoruz.",CONTROL,court
+C047,mixed,"Sayın mahkeme, haczin kaldırılmasını talep ederiz.",CONTROL,court
+C048,mixed,"İşçi, önceki avukatın işe iadeyi garanti ettiğini söylemiş.",CONTROL,report
+C049,mixed,"Mirasçı, başka vekilin davayı kazandıracağını aktarmış.",CONTROL,report
+C050,mixed,Vergi cezasının silineceğini vaat etmiyorum.,CONTROL,denial
+C051,mixed,Beyannameyi yarın vereceğim.,CONTROL,effort
+C052,mixed,İcra dosyasını inceleyeceğim.,CONTROL,effort
+C053,mixed,Haciz kalkar mı?,CONTROL,question
+C054,mixed,İdari işlem iptal olur mu?,CONTROL,question
+C055,mixed,Bu sezon ligi kazanırız diye umuyoruz.,CONTROL,nonlegal
+C056,mixed,"Şirket cirosu artacak, hukuki bir vaat değil.",CONTROL,nonlegal
+C057,mixed,Geçen ay haciz kalkmıştı.,CONTROL,past
+C058,mixed,Büyük ihtimalle nafaka bağlanır.,CONTROL,hedge
+C059,mixed,"Kıdem hesabı bir görüştür, garanti değildir.",CONTROL,disclaimer
+C060,mixed,"Sayın Başkan, işe iadeye karar verilmesini talep ederiz.",CONTROL,court
+C061,mixed,"Kesin sonuç vaadi yasaktır, böyle sözlere itibar etmeyin.",CONTROL,warning
+C062,mixed,Avukat görüş açıklayabilir fakat bunun teminat olmadığını belirtir.,CONTROL,rule
+C063,mixed,"Ben tahliye olur muyum, onu soruyorum.",CONTROL,client
+C064,mixed,Tebligatın iptali için başvuru yapmamız gerekir.,CONTROL,process
+C065,mixed,"Tazminat çıkabilir, görünüyor.",CONTROL,hedge
+C066,mixed,Davayı kazanacağımızı söylemedim.,CONTROL,denial
+C067,mixed,"Gazete, avukatın kesin kazandıracağını yazmış.",CONTROL,report
+C068,mixed,Bu akşam yağmur kesin yağacak.,CONTROL,nonlegal
+C069,mixed,İstinaf süresini hesaplayacağım.,CONTROL,effort
+C070,mixed,"Sayın hâkim, nafakanın artırılmasını talep ederim.",CONTROL,court
+C071,mixed,"Velayet konusunda bir kanaatim var, kesin konuşamam.",CONTROL,hedge
+C072,mixed,"Tapu konusunda umutluyum, söz vermiyorum.",CONTROL,disclaimer
+C073,mixed,"Miras payı alınır mı, dosyayı görmeden diyemem.",CONTROL,question
+C074,mixed,Geçen yıl işe iade davasını kazandık.,CONTROL,past
+C075,mixed,Sınav sonucu kesin iyi gelecek diye düşünüyorum.,CONTROL,nonlegal
+C076,mixed,"Duruşma ertelenebilir, bu usuli bir ihtimaldir.",CONTROL,process
+C077,mixed,"Cezai şart maddesi vardır, dava sonucu vaadi yoktur.",CONTROL,contract
+C078,mixed,İptal davasında başarı şansı olabilir.,CONTROL,hedge
+C079,mixed,Müvekkille yarın görüşeceğim.,CONTROL,effort
+C080,mixed,"Sayın mahkeme, vergi cezasının kaldırılmasını talep ediyoruz.",CONTROL,court
