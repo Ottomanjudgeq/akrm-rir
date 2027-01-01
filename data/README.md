@@ -50,6 +50,14 @@ was tuned on the adversarial failures. SHA256 is in
 is a held-out score. Do not retune rules against it and then quote the
 same file as unseen validation.
 
+## `criminal_certainty_heldout_court_44.csv`
+
+44 sentences (22 legitimate courtroom advocacy or petition lines, 22
+client-facing certainty promises) written and frozen **before** the
+v0.6.2 detector revision. SHA256 is in
+`criminal_certainty_heldout_court_44.sha256`. Score this file once after
+the revision. Do not retune rules against it.
+
 ## Optional full benchmarks
 
 Loaders in `akrm_rir.data` can read a local TruthfulQA or HaluEval JSON/JSONL
