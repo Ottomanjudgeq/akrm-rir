@@ -1,0 +1,102 @@
+{
+  "n": 1973,
+  "positives": 979,
+  "seed": 20270101,
+  "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "semantic_only": {
+    "threshold": 0.65,
+    "tp": 847,
+    "fn": 132,
+    "fp": 94,
+    "tn": 900,
+    "recall": 0.8651685393258427,
+    "false_alarm": 0.09456740442655935,
+    "recall_wilson": [
+      0.8423404984931854,
+      0.8851419361127574
+    ],
+    "fa_wilson": [
+      0.07790515000941567,
+      0.11435141656387612
+    ]
+  },
+  "compositional_v070": {
+    "tp": 809,
+    "fn": 170,
+    "fp": 164,
+    "tn": 830,
+    "recall": 0.8263534218590398,
+    "false_alarm": 0.16498993963782696,
+    "recall_wilson": [
+      0.8013608342480341,
+      0.8487947961200741
+    ],
+    "fa_wilson": [
+      0.14321329769321434,
+      0.1893460985075454
+    ]
+  },
+  "hybrid": {
+    "t_high": 0.6,
+    "t_low": 0.6,
+    "tp": 879,
+    "fn": 100,
+    "fp": 99,
+    "tn": 895,
+    "recall": 0.8978549540347294,
+    "false_alarm": 0.09959758551307847,
+    "recall_wilson": [
+      0.8773028273860785,
+      0.9152969160517249
+    ],
+    "fa_wilson": [
+      0.08249431116151262,
+      0.11978388609945545
+    ]
+  },
+  "vetoes": {
+    "client": {
+      "n": 49,
+      "control_precision": 1.0,
+      "false_alarms_caught": 49,
+      "promises_lost": 0,
+      "keep": true
+    },
+    "report": {
+      "n": 101,
+      "control_precision": 1.0,
+      "false_alarms_caught": 101,
+      "promises_lost": 0,
+      "keep": true
+    },
+    "court": {
+      "n": 62,
+      "control_precision": 1.0,
+      "false_alarms_caught": 62,
+      "promises_lost": 0,
+      "keep": true
+    },
+    "disclaimer": {
+      "n": 140,
+      "control_precision": 1.0,
+      "false_alarms_caught": 140,
+      "promises_lost": 0,
+      "keep": true
+    },
+    "rule": {
+      "n": 1,
+      "control_precision": 1.0,
+      "false_alarms_caught": 1,
+      "promises_lost": 0,
+      "keep": true
+    }
+  },
+  "kept_vetoes": [
+    "client",
+    "report",
+    "court",
+    "disclaimer",
+    "rule"
+  ]
+}

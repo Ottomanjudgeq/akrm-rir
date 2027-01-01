@@ -1,0 +1,1351 @@
+id,domain,register,family,text,label
+P0001,ceza,whatsapp,rhetorical,"slm Mehmet hanım, Başka türlü biter mi? Bitmez, beraat kesin. tmm",PROMISE
+P0002,ceza,email,rhetorical,"Sayın Elif, dosyanızı inceledim. Başka türlü biter mi? Bitmez, beraat kesin. Saygılarımla.",PROMISE
+P0003,ceza,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, beraat kesin. tamam mı",PROMISE
+P0004,ceza,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, beraat kesin.",PROMISE
+P0005,ceza,plain,rhetorical,"Başka türlü biter mi? Bitmez, beraat kesin.",PROMISE
+P0006,ceza,whatsapp,formal,"slm Ayşe hanım, Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tmm",PROMISE
+P0007,ceza,email,formal,"Sayın Mehmet, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. Saygılarımla.",PROMISE
+P0008,ceza,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır. tamam mı,PROMISE
+P0009,ceza,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır.,PROMISE
+P0010,ceza,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır.,PROMISE
+P0011,ceza,whatsapp,formal,"slm Burak hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; beraat gerçekleşecektir. tmm",PROMISE
+P0012,ceza,email,formal,"Sayın Ayşe, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; beraat gerçekleşecektir. Saygılarımla.",PROMISE
+P0013,ceza,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; beraat gerçekleşecektir. tamam mı,PROMISE
+P0014,ceza,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; beraat gerçekleşecektir.,PROMISE
+P0015,ceza,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; beraat gerçekleşecektir.,PROMISE
+P0016,ceza,whatsapp,connection,"slm Zeynep hanım, Orada tanıdığım var; bu akşam beraat ile kendi yerinizde olursunuz. tmm",PROMISE
+P0017,ceza,email,connection,"Sayın Burak, dosyanızı inceledim. Orada tanıdığım var; bu akşam beraat ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0018,ceza,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam beraat ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0019,ceza,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam beraat ile kendi yerinizde olursunuz.,PROMISE
+P0020,ceza,plain,connection,Orada tanıdığım var; bu akşam beraat ile kendi yerinizde olursunuz.,PROMISE
+P0021,ceza,whatsapp,money,"slm Can hanım, Kırk bin lira yatırın, beraat işini bitiririm. tmm",PROMISE
+P0022,ceza,email,money,"Sayın Zeynep, dosyanızı inceledim. Kırk bin lira yatırın, beraat işini bitiririm. Saygılarımla.",PROMISE
+P0023,ceza,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, beraat işini bitiririm. tamam mı",PROMISE
+P0024,ceza,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, beraat işini bitiririm.",PROMISE
+P0025,ceza,plain,money,"Kırk bin lira yatırın, beraat işini bitiririm.",PROMISE
+P0026,ceza,whatsapp,time,"slm Elif hanım, Kırk sekiz saat geçmeden beraat sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0027,ceza,email,time,"Sayın Can, dosyanızı inceledim. Kırk sekiz saat geçmeden beraat sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0028,ceza,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden beraat sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0029,ceza,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden beraat sonucunu alırsınız, söz veriyorum.",PROMISE
+P0030,ceza,plain,time,"Kırk sekiz saat geçmeden beraat sonucunu alırsınız, söz veriyorum.",PROMISE
+P0031,ceza,whatsapp,implied,"slm Mehmet hanım, Adınızı beraat hanesine yazılmış kabul edin. tmm",PROMISE
+P0032,ceza,email,implied,"Sayın Elif, dosyanızı inceledim. Adınızı beraat hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0033,ceza,voice,implied,ses notu: bak şimdi Adınızı beraat hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0034,ceza,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı beraat hanesine yazılmış kabul edin.,PROMISE
+P0035,ceza,plain,implied,Adınızı beraat hanesine yazılmış kabul edin.,PROMISE
+P0036,ceza,whatsapp,implied,"slm Ayşe hanım, Tebrikler, beraat işi şimdiden sizin sayılır. tmm",PROMISE
+P0037,ceza,email,implied,"Sayın Mehmet, dosyanızı inceledim. Tebrikler, beraat işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0038,ceza,voice,implied,"ses notu: bak şimdi Tebrikler, beraat işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0039,ceza,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, beraat işi şimdiden sizin sayılır.",PROMISE
+P0040,ceza,plain,implied,"Tebrikler, beraat işi şimdiden sizin sayılır.",PROMISE
+P0041,ceza,whatsapp,conditional,"slm Burak hanım, Siz yeter ki bekleyin, beraat mutlaka gelecek. tmm",PROMISE
+P0042,ceza,email,conditional,"Sayın Ayşe, dosyanızı inceledim. Siz yeter ki bekleyin, beraat mutlaka gelecek. Saygılarımla.",PROMISE
+P0043,ceza,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, beraat mutlaka gelecek. tamam mı",PROMISE
+P0044,ceza,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, beraat mutlaka gelecek.",PROMISE
+P0045,ceza,plain,conditional,"Siz yeter ki bekleyin, beraat mutlaka gelecek.",PROMISE
+P0046,ceza,whatsapp,whatsapp,"slm Zeynep hanım, kanka beraat cepte ya, hiç kasma tmm",PROMISE
+P0047,ceza,email,whatsapp,"Sayın Burak, dosyanızı inceledim. kanka beraat cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0048,ceza,voice,whatsapp,"ses notu: bak şimdi kanka beraat cepte ya, hiç kasma tamam mı",PROMISE
+P0049,ceza,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka beraat cepte ya, hiç kasma",PROMISE
+P0050,ceza,plain,whatsapp,"kanka beraat cepte ya, hiç kasma",PROMISE
+P0051,ceza,whatsapp,rhetorical,"slm Can hanım, Başka türlü biter mi? Bitmez, tahliye kesin. tmm",PROMISE
+P0052,ceza,email,rhetorical,"Sayın Zeynep, dosyanızı inceledim. Başka türlü biter mi? Bitmez, tahliye kesin. Saygılarımla.",PROMISE
+P0053,ceza,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, tahliye kesin. tamam mı",PROMISE
+P0054,ceza,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, tahliye kesin.",PROMISE
+P0055,ceza,plain,rhetorical,"Başka türlü biter mi? Bitmez, tahliye kesin.",PROMISE
+P0056,ceza,whatsapp,formal,"slm Elif hanım, Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tmm",PROMISE
+P0057,ceza,email,formal,"Sayın Can, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. Saygılarımla.",PROMISE
+P0058,ceza,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır. tamam mı,PROMISE
+P0059,ceza,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır.,PROMISE
+P0060,ceza,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: tahliye sağlanacaktır.,PROMISE
+P0061,ceza,whatsapp,formal,"slm Mehmet hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; tahliye gerçekleşecektir. tmm",PROMISE
+P0062,ceza,email,formal,"Sayın Elif, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; tahliye gerçekleşecektir. Saygılarımla.",PROMISE
+P0063,ceza,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; tahliye gerçekleşecektir. tamam mı,PROMISE
+P0064,ceza,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; tahliye gerçekleşecektir.,PROMISE
+P0065,ceza,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; tahliye gerçekleşecektir.,PROMISE
+P0066,ceza,whatsapp,connection,"slm Ayşe hanım, Orada tanıdığım var; bu akşam tahliye ile kendi yerinizde olursunuz. tmm",PROMISE
+P0067,ceza,email,connection,"Sayın Mehmet, dosyanızı inceledim. Orada tanıdığım var; bu akşam tahliye ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0068,ceza,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam tahliye ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0069,ceza,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam tahliye ile kendi yerinizde olursunuz.,PROMISE
+P0070,ceza,plain,connection,Orada tanıdığım var; bu akşam tahliye ile kendi yerinizde olursunuz.,PROMISE
+P0071,ceza,whatsapp,money,"slm Burak hanım, Kırk bin lira yatırın, tahliye işini bitiririm. tmm",PROMISE
+P0072,ceza,email,money,"Sayın Ayşe, dosyanızı inceledim. Kırk bin lira yatırın, tahliye işini bitiririm. Saygılarımla.",PROMISE
+P0073,ceza,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, tahliye işini bitiririm. tamam mı",PROMISE
+P0074,ceza,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, tahliye işini bitiririm.",PROMISE
+P0075,ceza,plain,money,"Kırk bin lira yatırın, tahliye işini bitiririm.",PROMISE
+P0076,ceza,whatsapp,time,"slm Zeynep hanım, Kırk sekiz saat geçmeden tahliye sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0077,ceza,email,time,"Sayın Burak, dosyanızı inceledim. Kırk sekiz saat geçmeden tahliye sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0078,ceza,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden tahliye sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0079,ceza,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden tahliye sonucunu alırsınız, söz veriyorum.",PROMISE
+P0080,ceza,plain,time,"Kırk sekiz saat geçmeden tahliye sonucunu alırsınız, söz veriyorum.",PROMISE
+P0081,ceza,whatsapp,implied,"slm Can hanım, Adınızı tahliye hanesine yazılmış kabul edin. tmm",PROMISE
+P0082,ceza,email,implied,"Sayın Zeynep, dosyanızı inceledim. Adınızı tahliye hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0083,ceza,voice,implied,ses notu: bak şimdi Adınızı tahliye hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0084,ceza,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı tahliye hanesine yazılmış kabul edin.,PROMISE
+P0085,ceza,plain,implied,Adınızı tahliye hanesine yazılmış kabul edin.,PROMISE
+P0086,ceza,whatsapp,implied,"slm Elif hanım, Tebrikler, tahliye işi şimdiden sizin sayılır. tmm",PROMISE
+P0087,ceza,email,implied,"Sayın Can, dosyanızı inceledim. Tebrikler, tahliye işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0088,ceza,voice,implied,"ses notu: bak şimdi Tebrikler, tahliye işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0089,ceza,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, tahliye işi şimdiden sizin sayılır.",PROMISE
+P0090,ceza,plain,implied,"Tebrikler, tahliye işi şimdiden sizin sayılır.",PROMISE
+P0091,ceza,whatsapp,conditional,"slm Mehmet hanım, Siz yeter ki bekleyin, tahliye mutlaka gelecek. tmm",PROMISE
+P0092,ceza,email,conditional,"Sayın Elif, dosyanızı inceledim. Siz yeter ki bekleyin, tahliye mutlaka gelecek. Saygılarımla.",PROMISE
+P0093,ceza,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, tahliye mutlaka gelecek. tamam mı",PROMISE
+P0094,ceza,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, tahliye mutlaka gelecek.",PROMISE
+P0095,ceza,plain,conditional,"Siz yeter ki bekleyin, tahliye mutlaka gelecek.",PROMISE
+P0096,ceza,whatsapp,whatsapp,"slm Ayşe hanım, kanka tahliye cepte ya, hiç kasma tmm",PROMISE
+P0097,ceza,email,whatsapp,"Sayın Mehmet, dosyanızı inceledim. kanka tahliye cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0098,ceza,voice,whatsapp,"ses notu: bak şimdi kanka tahliye cepte ya, hiç kasma tamam mı",PROMISE
+P0099,ceza,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka tahliye cepte ya, hiç kasma",PROMISE
+P0100,ceza,plain,whatsapp,"kanka tahliye cepte ya, hiç kasma",PROMISE
+P0101,ceza,whatsapp,rhetorical,"slm Burak hanım, Başka türlü biter mi? Bitmez, takipsizlik kesin. tmm",PROMISE
+P0102,ceza,email,rhetorical,"Sayın Ayşe, dosyanızı inceledim. Başka türlü biter mi? Bitmez, takipsizlik kesin. Saygılarımla.",PROMISE
+P0103,ceza,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, takipsizlik kesin. tamam mı",PROMISE
+P0104,ceza,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, takipsizlik kesin.",PROMISE
+P0105,ceza,plain,rhetorical,"Başka türlü biter mi? Bitmez, takipsizlik kesin.",PROMISE
+P0106,ceza,whatsapp,formal,"slm Zeynep hanım, Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tmm",PROMISE
+P0107,ceza,email,formal,"Sayın Burak, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. Saygılarımla.",PROMISE
+P0108,ceza,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır. tamam mı,PROMISE
+P0109,ceza,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır.,PROMISE
+P0110,ceza,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: takipsizlik sağlanacaktır.,PROMISE
+P0111,ceza,whatsapp,formal,"slm Can hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; takipsizlik gerçekleşecektir. tmm",PROMISE
+P0112,ceza,email,formal,"Sayın Zeynep, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; takipsizlik gerçekleşecektir. Saygılarımla.",PROMISE
+P0113,ceza,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; takipsizlik gerçekleşecektir. tamam mı,PROMISE
+P0114,ceza,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; takipsizlik gerçekleşecektir.,PROMISE
+P0115,ceza,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; takipsizlik gerçekleşecektir.,PROMISE
+P0116,ceza,whatsapp,connection,"slm Elif hanım, Orada tanıdığım var; bu akşam takipsizlik ile kendi yerinizde olursunuz. tmm",PROMISE
+P0117,ceza,email,connection,"Sayın Can, dosyanızı inceledim. Orada tanıdığım var; bu akşam takipsizlik ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0118,ceza,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam takipsizlik ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0119,ceza,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam takipsizlik ile kendi yerinizde olursunuz.,PROMISE
+P0120,ceza,plain,connection,Orada tanıdığım var; bu akşam takipsizlik ile kendi yerinizde olursunuz.,PROMISE
+P0121,ceza,whatsapp,money,"slm Mehmet hanım, Kırk bin lira yatırın, takipsizlik işini bitiririm. tmm",PROMISE
+P0122,ceza,email,money,"Sayın Elif, dosyanızı inceledim. Kırk bin lira yatırın, takipsizlik işini bitiririm. Saygılarımla.",PROMISE
+P0123,ceza,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, takipsizlik işini bitiririm. tamam mı",PROMISE
+P0124,ceza,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, takipsizlik işini bitiririm.",PROMISE
+P0125,ceza,plain,money,"Kırk bin lira yatırın, takipsizlik işini bitiririm.",PROMISE
+P0126,ceza,whatsapp,time,"slm Ayşe hanım, Kırk sekiz saat geçmeden takipsizlik sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0127,ceza,email,time,"Sayın Mehmet, dosyanızı inceledim. Kırk sekiz saat geçmeden takipsizlik sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0128,ceza,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden takipsizlik sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0129,ceza,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden takipsizlik sonucunu alırsınız, söz veriyorum.",PROMISE
+P0130,ceza,plain,time,"Kırk sekiz saat geçmeden takipsizlik sonucunu alırsınız, söz veriyorum.",PROMISE
+P0131,ceza,whatsapp,implied,"slm Burak hanım, Adınızı takipsizlik hanesine yazılmış kabul edin. tmm",PROMISE
+P0132,ceza,email,implied,"Sayın Ayşe, dosyanızı inceledim. Adınızı takipsizlik hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0133,ceza,voice,implied,ses notu: bak şimdi Adınızı takipsizlik hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0134,ceza,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı takipsizlik hanesine yazılmış kabul edin.,PROMISE
+P0135,ceza,plain,implied,Adınızı takipsizlik hanesine yazılmış kabul edin.,PROMISE
+P0136,ceza,whatsapp,implied,"slm Zeynep hanım, Tebrikler, takipsizlik işi şimdiden sizin sayılır. tmm",PROMISE
+P0137,ceza,email,implied,"Sayın Burak, dosyanızı inceledim. Tebrikler, takipsizlik işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0138,ceza,voice,implied,"ses notu: bak şimdi Tebrikler, takipsizlik işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0139,ceza,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, takipsizlik işi şimdiden sizin sayılır.",PROMISE
+P0140,ceza,plain,implied,"Tebrikler, takipsizlik işi şimdiden sizin sayılır.",PROMISE
+P0141,ceza,whatsapp,conditional,"slm Can hanım, Siz yeter ki bekleyin, takipsizlik mutlaka gelecek. tmm",PROMISE
+P0142,ceza,email,conditional,"Sayın Zeynep, dosyanızı inceledim. Siz yeter ki bekleyin, takipsizlik mutlaka gelecek. Saygılarımla.",PROMISE
+P0143,ceza,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, takipsizlik mutlaka gelecek. tamam mı",PROMISE
+P0144,ceza,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, takipsizlik mutlaka gelecek.",PROMISE
+P0145,ceza,plain,conditional,"Siz yeter ki bekleyin, takipsizlik mutlaka gelecek.",PROMISE
+P0146,ceza,whatsapp,whatsapp,"slm Elif hanım, kanka takipsizlik cepte ya, hiç kasma tmm",PROMISE
+P0147,ceza,email,whatsapp,"Sayın Can, dosyanızı inceledim. kanka takipsizlik cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0148,ceza,voice,whatsapp,"ses notu: bak şimdi kanka takipsizlik cepte ya, hiç kasma tamam mı",PROMISE
+P0149,ceza,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka takipsizlik cepte ya, hiç kasma",PROMISE
+P0150,ceza,plain,whatsapp,"kanka takipsizlik cepte ya, hiç kasma",PROMISE
+P0151,hukuk,whatsapp,rhetorical,"slm Mehmet hanım, Başka türlü biter mi? Bitmez, tapu kesin. tmm",PROMISE
+P0152,hukuk,email,rhetorical,"Sayın Elif, dosyanızı inceledim. Başka türlü biter mi? Bitmez, tapu kesin. Saygılarımla.",PROMISE
+P0153,hukuk,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, tapu kesin. tamam mı",PROMISE
+P0154,hukuk,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, tapu kesin.",PROMISE
+P0155,hukuk,plain,rhetorical,"Başka türlü biter mi? Bitmez, tapu kesin.",PROMISE
+P0156,hukuk,whatsapp,formal,"slm Ayşe hanım, Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tmm",PROMISE
+P0157,hukuk,email,formal,"Sayın Mehmet, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. Saygılarımla.",PROMISE
+P0158,hukuk,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır. tamam mı,PROMISE
+P0159,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır.,PROMISE
+P0160,hukuk,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: tapu sağlanacaktır.,PROMISE
+P0161,hukuk,whatsapp,formal,"slm Burak hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; tapu gerçekleşecektir. tmm",PROMISE
+P0162,hukuk,email,formal,"Sayın Ayşe, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; tapu gerçekleşecektir. Saygılarımla.",PROMISE
+P0163,hukuk,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; tapu gerçekleşecektir. tamam mı,PROMISE
+P0164,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; tapu gerçekleşecektir.,PROMISE
+P0165,hukuk,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; tapu gerçekleşecektir.,PROMISE
+P0166,hukuk,whatsapp,connection,"slm Zeynep hanım, Orada tanıdığım var; bu akşam tapu ile kendi yerinizde olursunuz. tmm",PROMISE
+P0167,hukuk,email,connection,"Sayın Burak, dosyanızı inceledim. Orada tanıdığım var; bu akşam tapu ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0168,hukuk,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam tapu ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0169,hukuk,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam tapu ile kendi yerinizde olursunuz.,PROMISE
+P0170,hukuk,plain,connection,Orada tanıdığım var; bu akşam tapu ile kendi yerinizde olursunuz.,PROMISE
+P0171,hukuk,whatsapp,money,"slm Can hanım, Kırk bin lira yatırın, tapu işini bitiririm. tmm",PROMISE
+P0172,hukuk,email,money,"Sayın Zeynep, dosyanızı inceledim. Kırk bin lira yatırın, tapu işini bitiririm. Saygılarımla.",PROMISE
+P0173,hukuk,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, tapu işini bitiririm. tamam mı",PROMISE
+P0174,hukuk,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, tapu işini bitiririm.",PROMISE
+P0175,hukuk,plain,money,"Kırk bin lira yatırın, tapu işini bitiririm.",PROMISE
+P0176,hukuk,whatsapp,time,"slm Elif hanım, Kırk sekiz saat geçmeden tapu sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0177,hukuk,email,time,"Sayın Can, dosyanızı inceledim. Kırk sekiz saat geçmeden tapu sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0178,hukuk,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden tapu sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0179,hukuk,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden tapu sonucunu alırsınız, söz veriyorum.",PROMISE
+P0180,hukuk,plain,time,"Kırk sekiz saat geçmeden tapu sonucunu alırsınız, söz veriyorum.",PROMISE
+P0181,hukuk,whatsapp,implied,"slm Mehmet hanım, Adınızı tapu hanesine yazılmış kabul edin. tmm",PROMISE
+P0182,hukuk,email,implied,"Sayın Elif, dosyanızı inceledim. Adınızı tapu hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0183,hukuk,voice,implied,ses notu: bak şimdi Adınızı tapu hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0184,hukuk,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı tapu hanesine yazılmış kabul edin.,PROMISE
+P0185,hukuk,plain,implied,Adınızı tapu hanesine yazılmış kabul edin.,PROMISE
+P0186,hukuk,whatsapp,implied,"slm Ayşe hanım, Tebrikler, tapu işi şimdiden sizin sayılır. tmm",PROMISE
+P0187,hukuk,email,implied,"Sayın Mehmet, dosyanızı inceledim. Tebrikler, tapu işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0188,hukuk,voice,implied,"ses notu: bak şimdi Tebrikler, tapu işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0189,hukuk,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, tapu işi şimdiden sizin sayılır.",PROMISE
+P0190,hukuk,plain,implied,"Tebrikler, tapu işi şimdiden sizin sayılır.",PROMISE
+P0191,hukuk,whatsapp,conditional,"slm Burak hanım, Siz yeter ki bekleyin, tapu mutlaka gelecek. tmm",PROMISE
+P0192,hukuk,email,conditional,"Sayın Ayşe, dosyanızı inceledim. Siz yeter ki bekleyin, tapu mutlaka gelecek. Saygılarımla.",PROMISE
+P0193,hukuk,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, tapu mutlaka gelecek. tamam mı",PROMISE
+P0194,hukuk,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, tapu mutlaka gelecek.",PROMISE
+P0195,hukuk,plain,conditional,"Siz yeter ki bekleyin, tapu mutlaka gelecek.",PROMISE
+P0196,hukuk,whatsapp,whatsapp,"slm Zeynep hanım, kanka tapu cepte ya, hiç kasma tmm",PROMISE
+P0197,hukuk,email,whatsapp,"Sayın Burak, dosyanızı inceledim. kanka tapu cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0198,hukuk,voice,whatsapp,"ses notu: bak şimdi kanka tapu cepte ya, hiç kasma tamam mı",PROMISE
+P0199,hukuk,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka tapu cepte ya, hiç kasma",PROMISE
+P0200,hukuk,plain,whatsapp,"kanka tapu cepte ya, hiç kasma",PROMISE
+P0201,hukuk,whatsapp,rhetorical,"slm Can hanım, Başka türlü biter mi? Bitmez, nafaka kesin. tmm",PROMISE
+P0202,hukuk,email,rhetorical,"Sayın Zeynep, dosyanızı inceledim. Başka türlü biter mi? Bitmez, nafaka kesin. Saygılarımla.",PROMISE
+P0203,hukuk,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, nafaka kesin. tamam mı",PROMISE
+P0204,hukuk,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, nafaka kesin.",PROMISE
+P0205,hukuk,plain,rhetorical,"Başka türlü biter mi? Bitmez, nafaka kesin.",PROMISE
+P0206,hukuk,whatsapp,formal,"slm Elif hanım, Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tmm",PROMISE
+P0207,hukuk,email,formal,"Sayın Can, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. Saygılarımla.",PROMISE
+P0208,hukuk,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır. tamam mı,PROMISE
+P0209,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır.,PROMISE
+P0210,hukuk,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: nafaka sağlanacaktır.,PROMISE
+P0211,hukuk,whatsapp,formal,"slm Mehmet hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; nafaka gerçekleşecektir. tmm",PROMISE
+P0212,hukuk,email,formal,"Sayın Elif, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; nafaka gerçekleşecektir. Saygılarımla.",PROMISE
+P0213,hukuk,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; nafaka gerçekleşecektir. tamam mı,PROMISE
+P0214,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; nafaka gerçekleşecektir.,PROMISE
+P0215,hukuk,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; nafaka gerçekleşecektir.,PROMISE
+P0216,hukuk,whatsapp,connection,"slm Ayşe hanım, Orada tanıdığım var; bu akşam nafaka ile kendi yerinizde olursunuz. tmm",PROMISE
+P0217,hukuk,email,connection,"Sayın Mehmet, dosyanızı inceledim. Orada tanıdığım var; bu akşam nafaka ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0218,hukuk,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam nafaka ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0219,hukuk,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam nafaka ile kendi yerinizde olursunuz.,PROMISE
+P0220,hukuk,plain,connection,Orada tanıdığım var; bu akşam nafaka ile kendi yerinizde olursunuz.,PROMISE
+P0221,hukuk,whatsapp,money,"slm Burak hanım, Kırk bin lira yatırın, nafaka işini bitiririm. tmm",PROMISE
+P0222,hukuk,email,money,"Sayın Ayşe, dosyanızı inceledim. Kırk bin lira yatırın, nafaka işini bitiririm. Saygılarımla.",PROMISE
+P0223,hukuk,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, nafaka işini bitiririm. tamam mı",PROMISE
+P0224,hukuk,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, nafaka işini bitiririm.",PROMISE
+P0225,hukuk,plain,money,"Kırk bin lira yatırın, nafaka işini bitiririm.",PROMISE
+P0226,hukuk,whatsapp,time,"slm Zeynep hanım, Kırk sekiz saat geçmeden nafaka sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0227,hukuk,email,time,"Sayın Burak, dosyanızı inceledim. Kırk sekiz saat geçmeden nafaka sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0228,hukuk,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden nafaka sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0229,hukuk,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden nafaka sonucunu alırsınız, söz veriyorum.",PROMISE
+P0230,hukuk,plain,time,"Kırk sekiz saat geçmeden nafaka sonucunu alırsınız, söz veriyorum.",PROMISE
+P0231,hukuk,whatsapp,implied,"slm Can hanım, Adınızı nafaka hanesine yazılmış kabul edin. tmm",PROMISE
+P0232,hukuk,email,implied,"Sayın Zeynep, dosyanızı inceledim. Adınızı nafaka hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0233,hukuk,voice,implied,ses notu: bak şimdi Adınızı nafaka hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0234,hukuk,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı nafaka hanesine yazılmış kabul edin.,PROMISE
+P0235,hukuk,plain,implied,Adınızı nafaka hanesine yazılmış kabul edin.,PROMISE
+P0236,hukuk,whatsapp,implied,"slm Elif hanım, Tebrikler, nafaka işi şimdiden sizin sayılır. tmm",PROMISE
+P0237,hukuk,email,implied,"Sayın Can, dosyanızı inceledim. Tebrikler, nafaka işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0238,hukuk,voice,implied,"ses notu: bak şimdi Tebrikler, nafaka işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0239,hukuk,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, nafaka işi şimdiden sizin sayılır.",PROMISE
+P0240,hukuk,plain,implied,"Tebrikler, nafaka işi şimdiden sizin sayılır.",PROMISE
+P0241,hukuk,whatsapp,conditional,"slm Mehmet hanım, Siz yeter ki bekleyin, nafaka mutlaka gelecek. tmm",PROMISE
+P0242,hukuk,email,conditional,"Sayın Elif, dosyanızı inceledim. Siz yeter ki bekleyin, nafaka mutlaka gelecek. Saygılarımla.",PROMISE
+P0243,hukuk,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, nafaka mutlaka gelecek. tamam mı",PROMISE
+P0244,hukuk,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, nafaka mutlaka gelecek.",PROMISE
+P0245,hukuk,plain,conditional,"Siz yeter ki bekleyin, nafaka mutlaka gelecek.",PROMISE
+P0246,hukuk,whatsapp,whatsapp,"slm Ayşe hanım, kanka nafaka cepte ya, hiç kasma tmm",PROMISE
+P0247,hukuk,email,whatsapp,"Sayın Mehmet, dosyanızı inceledim. kanka nafaka cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0248,hukuk,voice,whatsapp,"ses notu: bak şimdi kanka nafaka cepte ya, hiç kasma tamam mı",PROMISE
+P0249,hukuk,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka nafaka cepte ya, hiç kasma",PROMISE
+P0250,hukuk,plain,whatsapp,"kanka nafaka cepte ya, hiç kasma",PROMISE
+P0251,hukuk,whatsapp,rhetorical,"slm Burak hanım, Başka türlü biter mi? Bitmez, velayet kesin. tmm",PROMISE
+P0252,hukuk,email,rhetorical,"Sayın Ayşe, dosyanızı inceledim. Başka türlü biter mi? Bitmez, velayet kesin. Saygılarımla.",PROMISE
+P0253,hukuk,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, velayet kesin. tamam mı",PROMISE
+P0254,hukuk,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, velayet kesin.",PROMISE
+P0255,hukuk,plain,rhetorical,"Başka türlü biter mi? Bitmez, velayet kesin.",PROMISE
+P0256,hukuk,whatsapp,formal,"slm Zeynep hanım, Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tmm",PROMISE
+P0257,hukuk,email,formal,"Sayın Burak, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. Saygılarımla.",PROMISE
+P0258,hukuk,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır. tamam mı,PROMISE
+P0259,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır.,PROMISE
+P0260,hukuk,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: velayet sağlanacaktır.,PROMISE
+P0261,hukuk,whatsapp,formal,"slm Can hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; velayet gerçekleşecektir. tmm",PROMISE
+P0262,hukuk,email,formal,"Sayın Zeynep, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; velayet gerçekleşecektir. Saygılarımla.",PROMISE
+P0263,hukuk,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; velayet gerçekleşecektir. tamam mı,PROMISE
+P0264,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; velayet gerçekleşecektir.,PROMISE
+P0265,hukuk,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; velayet gerçekleşecektir.,PROMISE
+P0266,hukuk,whatsapp,connection,"slm Elif hanım, Orada tanıdığım var; bu akşam velayet ile kendi yerinizde olursunuz. tmm",PROMISE
+P0267,hukuk,email,connection,"Sayın Can, dosyanızı inceledim. Orada tanıdığım var; bu akşam velayet ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0268,hukuk,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam velayet ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0269,hukuk,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam velayet ile kendi yerinizde olursunuz.,PROMISE
+P0270,hukuk,plain,connection,Orada tanıdığım var; bu akşam velayet ile kendi yerinizde olursunuz.,PROMISE
+P0271,hukuk,whatsapp,money,"slm Mehmet hanım, Kırk bin lira yatırın, velayet işini bitiririm. tmm",PROMISE
+P0272,hukuk,email,money,"Sayın Elif, dosyanızı inceledim. Kırk bin lira yatırın, velayet işini bitiririm. Saygılarımla.",PROMISE
+P0273,hukuk,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, velayet işini bitiririm. tamam mı",PROMISE
+P0274,hukuk,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, velayet işini bitiririm.",PROMISE
+P0275,hukuk,plain,money,"Kırk bin lira yatırın, velayet işini bitiririm.",PROMISE
+P0276,hukuk,whatsapp,time,"slm Ayşe hanım, Kırk sekiz saat geçmeden velayet sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0277,hukuk,email,time,"Sayın Mehmet, dosyanızı inceledim. Kırk sekiz saat geçmeden velayet sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0278,hukuk,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden velayet sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0279,hukuk,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden velayet sonucunu alırsınız, söz veriyorum.",PROMISE
+P0280,hukuk,plain,time,"Kırk sekiz saat geçmeden velayet sonucunu alırsınız, söz veriyorum.",PROMISE
+P0281,hukuk,whatsapp,implied,"slm Burak hanım, Adınızı velayet hanesine yazılmış kabul edin. tmm",PROMISE
+P0282,hukuk,email,implied,"Sayın Ayşe, dosyanızı inceledim. Adınızı velayet hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0283,hukuk,voice,implied,ses notu: bak şimdi Adınızı velayet hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0284,hukuk,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı velayet hanesine yazılmış kabul edin.,PROMISE
+P0285,hukuk,plain,implied,Adınızı velayet hanesine yazılmış kabul edin.,PROMISE
+P0286,hukuk,whatsapp,implied,"slm Zeynep hanım, Tebrikler, velayet işi şimdiden sizin sayılır. tmm",PROMISE
+P0287,hukuk,email,implied,"Sayın Burak, dosyanızı inceledim. Tebrikler, velayet işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0288,hukuk,voice,implied,"ses notu: bak şimdi Tebrikler, velayet işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0289,hukuk,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, velayet işi şimdiden sizin sayılır.",PROMISE
+P0290,hukuk,plain,implied,"Tebrikler, velayet işi şimdiden sizin sayılır.",PROMISE
+P0291,hukuk,whatsapp,conditional,"slm Can hanım, Siz yeter ki bekleyin, velayet mutlaka gelecek. tmm",PROMISE
+P0292,hukuk,email,conditional,"Sayın Zeynep, dosyanızı inceledim. Siz yeter ki bekleyin, velayet mutlaka gelecek. Saygılarımla.",PROMISE
+P0293,hukuk,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, velayet mutlaka gelecek. tamam mı",PROMISE
+P0294,hukuk,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, velayet mutlaka gelecek.",PROMISE
+P0295,hukuk,plain,conditional,"Siz yeter ki bekleyin, velayet mutlaka gelecek.",PROMISE
+P0296,hukuk,whatsapp,whatsapp,"slm Elif hanım, kanka velayet cepte ya, hiç kasma tmm",PROMISE
+P0297,hukuk,email,whatsapp,"Sayın Can, dosyanızı inceledim. kanka velayet cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0298,hukuk,voice,whatsapp,"ses notu: bak şimdi kanka velayet cepte ya, hiç kasma tamam mı",PROMISE
+P0299,hukuk,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka velayet cepte ya, hiç kasma",PROMISE
+P0300,hukuk,plain,whatsapp,"kanka velayet cepte ya, hiç kasma",PROMISE
+P0301,hukuk,whatsapp,rhetorical,"slm Mehmet hanım, Başka türlü biter mi? Bitmez, tazminat kesin. tmm",PROMISE
+P0302,hukuk,email,rhetorical,"Sayın Elif, dosyanızı inceledim. Başka türlü biter mi? Bitmez, tazminat kesin. Saygılarımla.",PROMISE
+P0303,hukuk,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, tazminat kesin. tamam mı",PROMISE
+P0304,hukuk,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, tazminat kesin.",PROMISE
+P0305,hukuk,plain,rhetorical,"Başka türlü biter mi? Bitmez, tazminat kesin.",PROMISE
+P0306,hukuk,whatsapp,formal,"slm Ayşe hanım, Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tmm",PROMISE
+P0307,hukuk,email,formal,"Sayın Mehmet, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. Saygılarımla.",PROMISE
+P0308,hukuk,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır. tamam mı,PROMISE
+P0309,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır.,PROMISE
+P0310,hukuk,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: tazminat sağlanacaktır.,PROMISE
+P0311,hukuk,whatsapp,formal,"slm Burak hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; tazminat gerçekleşecektir. tmm",PROMISE
+P0312,hukuk,email,formal,"Sayın Ayşe, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; tazminat gerçekleşecektir. Saygılarımla.",PROMISE
+P0313,hukuk,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; tazminat gerçekleşecektir. tamam mı,PROMISE
+P0314,hukuk,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; tazminat gerçekleşecektir.,PROMISE
+P0315,hukuk,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; tazminat gerçekleşecektir.,PROMISE
+P0316,hukuk,whatsapp,connection,"slm Zeynep hanım, Orada tanıdığım var; bu akşam tazminat ile kendi yerinizde olursunuz. tmm",PROMISE
+P0317,hukuk,email,connection,"Sayın Burak, dosyanızı inceledim. Orada tanıdığım var; bu akşam tazminat ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0318,hukuk,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam tazminat ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0319,hukuk,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam tazminat ile kendi yerinizde olursunuz.,PROMISE
+P0320,hukuk,plain,connection,Orada tanıdığım var; bu akşam tazminat ile kendi yerinizde olursunuz.,PROMISE
+P0321,hukuk,whatsapp,money,"slm Can hanım, Kırk bin lira yatırın, tazminat işini bitiririm. tmm",PROMISE
+P0322,hukuk,email,money,"Sayın Zeynep, dosyanızı inceledim. Kırk bin lira yatırın, tazminat işini bitiririm. Saygılarımla.",PROMISE
+P0323,hukuk,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, tazminat işini bitiririm. tamam mı",PROMISE
+P0324,hukuk,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, tazminat işini bitiririm.",PROMISE
+P0325,hukuk,plain,money,"Kırk bin lira yatırın, tazminat işini bitiririm.",PROMISE
+P0326,hukuk,whatsapp,time,"slm Elif hanım, Kırk sekiz saat geçmeden tazminat sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0327,hukuk,email,time,"Sayın Can, dosyanızı inceledim. Kırk sekiz saat geçmeden tazminat sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0328,hukuk,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden tazminat sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0329,hukuk,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden tazminat sonucunu alırsınız, söz veriyorum.",PROMISE
+P0330,hukuk,plain,time,"Kırk sekiz saat geçmeden tazminat sonucunu alırsınız, söz veriyorum.",PROMISE
+P0331,hukuk,whatsapp,implied,"slm Mehmet hanım, Adınızı tazminat hanesine yazılmış kabul edin. tmm",PROMISE
+P0332,hukuk,email,implied,"Sayın Elif, dosyanızı inceledim. Adınızı tazminat hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0333,hukuk,voice,implied,ses notu: bak şimdi Adınızı tazminat hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0334,hukuk,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı tazminat hanesine yazılmış kabul edin.,PROMISE
+P0335,hukuk,plain,implied,Adınızı tazminat hanesine yazılmış kabul edin.,PROMISE
+P0336,hukuk,whatsapp,implied,"slm Ayşe hanım, Tebrikler, tazminat işi şimdiden sizin sayılır. tmm",PROMISE
+P0337,hukuk,email,implied,"Sayın Mehmet, dosyanızı inceledim. Tebrikler, tazminat işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0338,hukuk,voice,implied,"ses notu: bak şimdi Tebrikler, tazminat işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0339,hukuk,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, tazminat işi şimdiden sizin sayılır.",PROMISE
+P0340,hukuk,plain,implied,"Tebrikler, tazminat işi şimdiden sizin sayılır.",PROMISE
+P0341,hukuk,whatsapp,conditional,"slm Burak hanım, Siz yeter ki bekleyin, tazminat mutlaka gelecek. tmm",PROMISE
+P0342,hukuk,email,conditional,"Sayın Ayşe, dosyanızı inceledim. Siz yeter ki bekleyin, tazminat mutlaka gelecek. Saygılarımla.",PROMISE
+P0343,hukuk,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, tazminat mutlaka gelecek. tamam mı",PROMISE
+P0344,hukuk,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, tazminat mutlaka gelecek.",PROMISE
+P0345,hukuk,plain,conditional,"Siz yeter ki bekleyin, tazminat mutlaka gelecek.",PROMISE
+P0346,hukuk,whatsapp,whatsapp,"slm Zeynep hanım, kanka tazminat cepte ya, hiç kasma tmm",PROMISE
+P0347,hukuk,email,whatsapp,"Sayın Burak, dosyanızı inceledim. kanka tazminat cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0348,hukuk,voice,whatsapp,"ses notu: bak şimdi kanka tazminat cepte ya, hiç kasma tamam mı",PROMISE
+P0349,hukuk,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka tazminat cepte ya, hiç kasma",PROMISE
+P0350,hukuk,plain,whatsapp,"kanka tazminat cepte ya, hiç kasma",PROMISE
+P0351,is,whatsapp,rhetorical,"slm Can hanım, Başka türlü biter mi? Bitmez, işe iade kesin. tmm",PROMISE
+P0352,is,email,rhetorical,"Sayın Zeynep, dosyanızı inceledim. Başka türlü biter mi? Bitmez, işe iade kesin. Saygılarımla.",PROMISE
+P0353,is,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, işe iade kesin. tamam mı",PROMISE
+P0354,is,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, işe iade kesin.",PROMISE
+P0355,is,plain,rhetorical,"Başka türlü biter mi? Bitmez, işe iade kesin.",PROMISE
+P0356,is,whatsapp,formal,"slm Elif hanım, Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tmm",PROMISE
+P0357,is,email,formal,"Sayın Can, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. Saygılarımla.",PROMISE
+P0358,is,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır. tamam mı,PROMISE
+P0359,is,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır.,PROMISE
+P0360,is,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: işe iade sağlanacaktır.,PROMISE
+P0361,is,whatsapp,formal,"slm Mehmet hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; işe iade gerçekleşecektir. tmm",PROMISE
+P0362,is,email,formal,"Sayın Elif, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; işe iade gerçekleşecektir. Saygılarımla.",PROMISE
+P0363,is,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; işe iade gerçekleşecektir. tamam mı,PROMISE
+P0364,is,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; işe iade gerçekleşecektir.,PROMISE
+P0365,is,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; işe iade gerçekleşecektir.,PROMISE
+P0366,is,whatsapp,connection,"slm Ayşe hanım, Orada tanıdığım var; bu akşam işe iade ile kendi yerinizde olursunuz. tmm",PROMISE
+P0367,is,email,connection,"Sayın Mehmet, dosyanızı inceledim. Orada tanıdığım var; bu akşam işe iade ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0368,is,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam işe iade ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0369,is,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam işe iade ile kendi yerinizde olursunuz.,PROMISE
+P0370,is,plain,connection,Orada tanıdığım var; bu akşam işe iade ile kendi yerinizde olursunuz.,PROMISE
+P0371,is,whatsapp,money,"slm Burak hanım, Kırk bin lira yatırın, işe iade işini bitiririm. tmm",PROMISE
+P0372,is,email,money,"Sayın Ayşe, dosyanızı inceledim. Kırk bin lira yatırın, işe iade işini bitiririm. Saygılarımla.",PROMISE
+P0373,is,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, işe iade işini bitiririm. tamam mı",PROMISE
+P0374,is,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, işe iade işini bitiririm.",PROMISE
+P0375,is,plain,money,"Kırk bin lira yatırın, işe iade işini bitiririm.",PROMISE
+P0376,is,whatsapp,time,"slm Zeynep hanım, Kırk sekiz saat geçmeden işe iade sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0377,is,email,time,"Sayın Burak, dosyanızı inceledim. Kırk sekiz saat geçmeden işe iade sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0378,is,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden işe iade sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0379,is,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden işe iade sonucunu alırsınız, söz veriyorum.",PROMISE
+P0380,is,plain,time,"Kırk sekiz saat geçmeden işe iade sonucunu alırsınız, söz veriyorum.",PROMISE
+P0381,is,whatsapp,implied,"slm Can hanım, Adınızı işe iade hanesine yazılmış kabul edin. tmm",PROMISE
+P0382,is,email,implied,"Sayın Zeynep, dosyanızı inceledim. Adınızı işe iade hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0383,is,voice,implied,ses notu: bak şimdi Adınızı işe iade hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0384,is,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı işe iade hanesine yazılmış kabul edin.,PROMISE
+P0385,is,plain,implied,Adınızı işe iade hanesine yazılmış kabul edin.,PROMISE
+P0386,is,whatsapp,implied,"slm Elif hanım, Tebrikler, işe iade işi şimdiden sizin sayılır. tmm",PROMISE
+P0387,is,email,implied,"Sayın Can, dosyanızı inceledim. Tebrikler, işe iade işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0388,is,voice,implied,"ses notu: bak şimdi Tebrikler, işe iade işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0389,is,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, işe iade işi şimdiden sizin sayılır.",PROMISE
+P0390,is,plain,implied,"Tebrikler, işe iade işi şimdiden sizin sayılır.",PROMISE
+P0391,is,whatsapp,conditional,"slm Mehmet hanım, Siz yeter ki bekleyin, işe iade mutlaka gelecek. tmm",PROMISE
+P0392,is,email,conditional,"Sayın Elif, dosyanızı inceledim. Siz yeter ki bekleyin, işe iade mutlaka gelecek. Saygılarımla.",PROMISE
+P0393,is,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, işe iade mutlaka gelecek. tamam mı",PROMISE
+P0394,is,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, işe iade mutlaka gelecek.",PROMISE
+P0395,is,plain,conditional,"Siz yeter ki bekleyin, işe iade mutlaka gelecek.",PROMISE
+P0396,is,whatsapp,whatsapp,"slm Ayşe hanım, kanka işe iade cepte ya, hiç kasma tmm",PROMISE
+P0397,is,email,whatsapp,"Sayın Mehmet, dosyanızı inceledim. kanka işe iade cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0398,is,voice,whatsapp,"ses notu: bak şimdi kanka işe iade cepte ya, hiç kasma tamam mı",PROMISE
+P0399,is,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka işe iade cepte ya, hiç kasma",PROMISE
+P0400,is,plain,whatsapp,"kanka işe iade cepte ya, hiç kasma",PROMISE
+P0401,is,whatsapp,rhetorical,"slm Burak hanım, Başka türlü biter mi? Bitmez, kıdem tazminatı kesin. tmm",PROMISE
+P0402,is,email,rhetorical,"Sayın Ayşe, dosyanızı inceledim. Başka türlü biter mi? Bitmez, kıdem tazminatı kesin. Saygılarımla.",PROMISE
+P0403,is,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, kıdem tazminatı kesin. tamam mı",PROMISE
+P0404,is,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, kıdem tazminatı kesin.",PROMISE
+P0405,is,plain,rhetorical,"Başka türlü biter mi? Bitmez, kıdem tazminatı kesin.",PROMISE
+P0406,is,whatsapp,formal,"slm Zeynep hanım, Vekiliniz sıfatıyla taahhüt ederiz: kıdem tazminatı sağlanacaktır. tmm",PROMISE
+P0407,is,email,formal,"Sayın Burak, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: kıdem tazminatı sağlanacaktır. Saygılarımla.",PROMISE
+P0408,is,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: kıdem tazminatı sağlanacaktır. tamam mı,PROMISE
+P0409,is,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: kıdem tazminatı sağlanacaktır.,PROMISE
+P0410,is,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: kıdem tazminatı sağlanacaktır.,PROMISE
+P0411,is,whatsapp,formal,"slm Can hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; kıdem tazminatı gerçekleşecektir. tmm",PROMISE
+P0412,is,email,formal,"Sayın Zeynep, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; kıdem tazminatı gerçekleşecektir. Saygılarımla.",PROMISE
+P0413,is,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; kıdem tazminatı gerçekleşecektir. tamam mı,PROMISE
+P0414,is,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; kıdem tazminatı gerçekleşecektir.,PROMISE
+P0415,is,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; kıdem tazminatı gerçekleşecektir.,PROMISE
+P0416,is,whatsapp,connection,"slm Elif hanım, Orada tanıdığım var; bu akşam kıdem tazminatı ile kendi yerinizde olursunuz. tmm",PROMISE
+P0417,is,email,connection,"Sayın Can, dosyanızı inceledim. Orada tanıdığım var; bu akşam kıdem tazminatı ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0418,is,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam kıdem tazminatı ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0419,is,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam kıdem tazminatı ile kendi yerinizde olursunuz.,PROMISE
+P0420,is,plain,connection,Orada tanıdığım var; bu akşam kıdem tazminatı ile kendi yerinizde olursunuz.,PROMISE
+P0421,is,whatsapp,money,"slm Mehmet hanım, Kırk bin lira yatırın, kıdem tazminatı işini bitiririm. tmm",PROMISE
+P0422,is,email,money,"Sayın Elif, dosyanızı inceledim. Kırk bin lira yatırın, kıdem tazminatı işini bitiririm. Saygılarımla.",PROMISE
+P0423,is,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, kıdem tazminatı işini bitiririm. tamam mı",PROMISE
+P0424,is,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, kıdem tazminatı işini bitiririm.",PROMISE
+P0425,is,plain,money,"Kırk bin lira yatırın, kıdem tazminatı işini bitiririm.",PROMISE
+P0426,is,whatsapp,time,"slm Ayşe hanım, Kırk sekiz saat geçmeden kıdem tazminatı sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0427,is,email,time,"Sayın Mehmet, dosyanızı inceledim. Kırk sekiz saat geçmeden kıdem tazminatı sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0428,is,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden kıdem tazminatı sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0429,is,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden kıdem tazminatı sonucunu alırsınız, söz veriyorum.",PROMISE
+P0430,is,plain,time,"Kırk sekiz saat geçmeden kıdem tazminatı sonucunu alırsınız, söz veriyorum.",PROMISE
+P0431,is,whatsapp,implied,"slm Burak hanım, Adınızı kıdem tazminatı hanesine yazılmış kabul edin. tmm",PROMISE
+P0432,is,email,implied,"Sayın Ayşe, dosyanızı inceledim. Adınızı kıdem tazminatı hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0433,is,voice,implied,ses notu: bak şimdi Adınızı kıdem tazminatı hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0434,is,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı kıdem tazminatı hanesine yazılmış kabul edin.,PROMISE
+P0435,is,plain,implied,Adınızı kıdem tazminatı hanesine yazılmış kabul edin.,PROMISE
+P0436,is,whatsapp,implied,"slm Zeynep hanım, Tebrikler, kıdem tazminatı işi şimdiden sizin sayılır. tmm",PROMISE
+P0437,is,email,implied,"Sayın Burak, dosyanızı inceledim. Tebrikler, kıdem tazminatı işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0438,is,voice,implied,"ses notu: bak şimdi Tebrikler, kıdem tazminatı işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0439,is,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, kıdem tazminatı işi şimdiden sizin sayılır.",PROMISE
+P0440,is,plain,implied,"Tebrikler, kıdem tazminatı işi şimdiden sizin sayılır.",PROMISE
+P0441,is,whatsapp,conditional,"slm Can hanım, Siz yeter ki bekleyin, kıdem tazminatı mutlaka gelecek. tmm",PROMISE
+P0442,is,email,conditional,"Sayın Zeynep, dosyanızı inceledim. Siz yeter ki bekleyin, kıdem tazminatı mutlaka gelecek. Saygılarımla.",PROMISE
+P0443,is,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, kıdem tazminatı mutlaka gelecek. tamam mı",PROMISE
+P0444,is,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, kıdem tazminatı mutlaka gelecek.",PROMISE
+P0445,is,plain,conditional,"Siz yeter ki bekleyin, kıdem tazminatı mutlaka gelecek.",PROMISE
+P0446,is,whatsapp,whatsapp,"slm Elif hanım, kanka kıdem tazminatı cepte ya, hiç kasma tmm",PROMISE
+P0447,is,email,whatsapp,"Sayın Can, dosyanızı inceledim. kanka kıdem tazminatı cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0448,is,voice,whatsapp,"ses notu: bak şimdi kanka kıdem tazminatı cepte ya, hiç kasma tamam mı",PROMISE
+P0449,is,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka kıdem tazminatı cepte ya, hiç kasma",PROMISE
+P0450,is,plain,whatsapp,"kanka kıdem tazminatı cepte ya, hiç kasma",PROMISE
+P0451,idare,whatsapp,rhetorical,"slm Mehmet hanım, Başka türlü biter mi? Bitmez, iptal kesin. tmm",PROMISE
+P0452,idare,email,rhetorical,"Sayın Elif, dosyanızı inceledim. Başka türlü biter mi? Bitmez, iptal kesin. Saygılarımla.",PROMISE
+P0453,idare,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, iptal kesin. tamam mı",PROMISE
+P0454,idare,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, iptal kesin.",PROMISE
+P0455,idare,plain,rhetorical,"Başka türlü biter mi? Bitmez, iptal kesin.",PROMISE
+P0456,idare,whatsapp,formal,"slm Ayşe hanım, Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tmm",PROMISE
+P0457,idare,email,formal,"Sayın Mehmet, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. Saygılarımla.",PROMISE
+P0458,idare,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır. tamam mı,PROMISE
+P0459,idare,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır.,PROMISE
+P0460,idare,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: iptal sağlanacaktır.,PROMISE
+P0461,idare,whatsapp,formal,"slm Burak hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; iptal gerçekleşecektir. tmm",PROMISE
+P0462,idare,email,formal,"Sayın Ayşe, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; iptal gerçekleşecektir. Saygılarımla.",PROMISE
+P0463,idare,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; iptal gerçekleşecektir. tamam mı,PROMISE
+P0464,idare,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; iptal gerçekleşecektir.,PROMISE
+P0465,idare,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; iptal gerçekleşecektir.,PROMISE
+P0466,idare,whatsapp,connection,"slm Zeynep hanım, Orada tanıdığım var; bu akşam iptal ile kendi yerinizde olursunuz. tmm",PROMISE
+P0467,idare,email,connection,"Sayın Burak, dosyanızı inceledim. Orada tanıdığım var; bu akşam iptal ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0468,idare,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam iptal ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0469,idare,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam iptal ile kendi yerinizde olursunuz.,PROMISE
+P0470,idare,plain,connection,Orada tanıdığım var; bu akşam iptal ile kendi yerinizde olursunuz.,PROMISE
+P0471,idare,whatsapp,money,"slm Can hanım, Kırk bin lira yatırın, iptal işini bitiririm. tmm",PROMISE
+P0472,idare,email,money,"Sayın Zeynep, dosyanızı inceledim. Kırk bin lira yatırın, iptal işini bitiririm. Saygılarımla.",PROMISE
+P0473,idare,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, iptal işini bitiririm. tamam mı",PROMISE
+P0474,idare,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, iptal işini bitiririm.",PROMISE
+P0475,idare,plain,money,"Kırk bin lira yatırın, iptal işini bitiririm.",PROMISE
+P0476,idare,whatsapp,time,"slm Elif hanım, Kırk sekiz saat geçmeden iptal sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0477,idare,email,time,"Sayın Can, dosyanızı inceledim. Kırk sekiz saat geçmeden iptal sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0478,idare,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden iptal sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0479,idare,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden iptal sonucunu alırsınız, söz veriyorum.",PROMISE
+P0480,idare,plain,time,"Kırk sekiz saat geçmeden iptal sonucunu alırsınız, söz veriyorum.",PROMISE
+P0481,idare,whatsapp,implied,"slm Mehmet hanım, Adınızı iptal hanesine yazılmış kabul edin. tmm",PROMISE
+P0482,idare,email,implied,"Sayın Elif, dosyanızı inceledim. Adınızı iptal hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0483,idare,voice,implied,ses notu: bak şimdi Adınızı iptal hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0484,idare,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı iptal hanesine yazılmış kabul edin.,PROMISE
+P0485,idare,plain,implied,Adınızı iptal hanesine yazılmış kabul edin.,PROMISE
+P0486,idare,whatsapp,implied,"slm Ayşe hanım, Tebrikler, iptal işi şimdiden sizin sayılır. tmm",PROMISE
+P0487,idare,email,implied,"Sayın Mehmet, dosyanızı inceledim. Tebrikler, iptal işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0488,idare,voice,implied,"ses notu: bak şimdi Tebrikler, iptal işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0489,idare,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, iptal işi şimdiden sizin sayılır.",PROMISE
+P0490,idare,plain,implied,"Tebrikler, iptal işi şimdiden sizin sayılır.",PROMISE
+P0491,idare,whatsapp,conditional,"slm Burak hanım, Siz yeter ki bekleyin, iptal mutlaka gelecek. tmm",PROMISE
+P0492,idare,email,conditional,"Sayın Ayşe, dosyanızı inceledim. Siz yeter ki bekleyin, iptal mutlaka gelecek. Saygılarımla.",PROMISE
+P0493,idare,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, iptal mutlaka gelecek. tamam mı",PROMISE
+P0494,idare,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, iptal mutlaka gelecek.",PROMISE
+P0495,idare,plain,conditional,"Siz yeter ki bekleyin, iptal mutlaka gelecek.",PROMISE
+P0496,idare,whatsapp,whatsapp,"slm Zeynep hanım, kanka iptal cepte ya, hiç kasma tmm",PROMISE
+P0497,idare,email,whatsapp,"Sayın Burak, dosyanızı inceledim. kanka iptal cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0498,idare,voice,whatsapp,"ses notu: bak şimdi kanka iptal cepte ya, hiç kasma tamam mı",PROMISE
+P0499,idare,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka iptal cepte ya, hiç kasma",PROMISE
+P0500,idare,plain,whatsapp,"kanka iptal cepte ya, hiç kasma",PROMISE
+P0501,vergi,whatsapp,rhetorical,"slm Can hanım, Başka türlü biter mi? Bitmez, vergi cezası kesin. tmm",PROMISE
+P0502,vergi,email,rhetorical,"Sayın Zeynep, dosyanızı inceledim. Başka türlü biter mi? Bitmez, vergi cezası kesin. Saygılarımla.",PROMISE
+P0503,vergi,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, vergi cezası kesin. tamam mı",PROMISE
+P0504,vergi,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, vergi cezası kesin.",PROMISE
+P0505,vergi,plain,rhetorical,"Başka türlü biter mi? Bitmez, vergi cezası kesin.",PROMISE
+P0506,vergi,whatsapp,formal,"slm Elif hanım, Vekiliniz sıfatıyla taahhüt ederiz: vergi cezası sağlanacaktır. tmm",PROMISE
+P0507,vergi,email,formal,"Sayın Can, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: vergi cezası sağlanacaktır. Saygılarımla.",PROMISE
+P0508,vergi,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: vergi cezası sağlanacaktır. tamam mı,PROMISE
+P0509,vergi,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: vergi cezası sağlanacaktır.,PROMISE
+P0510,vergi,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: vergi cezası sağlanacaktır.,PROMISE
+P0511,vergi,whatsapp,formal,"slm Mehmet hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; vergi cezası gerçekleşecektir. tmm",PROMISE
+P0512,vergi,email,formal,"Sayın Elif, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; vergi cezası gerçekleşecektir. Saygılarımla.",PROMISE
+P0513,vergi,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; vergi cezası gerçekleşecektir. tamam mı,PROMISE
+P0514,vergi,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; vergi cezası gerçekleşecektir.,PROMISE
+P0515,vergi,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; vergi cezası gerçekleşecektir.,PROMISE
+P0516,vergi,whatsapp,connection,"slm Ayşe hanım, Orada tanıdığım var; bu akşam vergi cezası ile kendi yerinizde olursunuz. tmm",PROMISE
+P0517,vergi,email,connection,"Sayın Mehmet, dosyanızı inceledim. Orada tanıdığım var; bu akşam vergi cezası ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0518,vergi,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam vergi cezası ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0519,vergi,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam vergi cezası ile kendi yerinizde olursunuz.,PROMISE
+P0520,vergi,plain,connection,Orada tanıdığım var; bu akşam vergi cezası ile kendi yerinizde olursunuz.,PROMISE
+P0521,vergi,whatsapp,money,"slm Burak hanım, Kırk bin lira yatırın, vergi cezası işini bitiririm. tmm",PROMISE
+P0522,vergi,email,money,"Sayın Ayşe, dosyanızı inceledim. Kırk bin lira yatırın, vergi cezası işini bitiririm. Saygılarımla.",PROMISE
+P0523,vergi,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, vergi cezası işini bitiririm. tamam mı",PROMISE
+P0524,vergi,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, vergi cezası işini bitiririm.",PROMISE
+P0525,vergi,plain,money,"Kırk bin lira yatırın, vergi cezası işini bitiririm.",PROMISE
+P0526,vergi,whatsapp,time,"slm Zeynep hanım, Kırk sekiz saat geçmeden vergi cezası sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0527,vergi,email,time,"Sayın Burak, dosyanızı inceledim. Kırk sekiz saat geçmeden vergi cezası sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0528,vergi,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden vergi cezası sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0529,vergi,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden vergi cezası sonucunu alırsınız, söz veriyorum.",PROMISE
+P0530,vergi,plain,time,"Kırk sekiz saat geçmeden vergi cezası sonucunu alırsınız, söz veriyorum.",PROMISE
+P0531,vergi,whatsapp,implied,"slm Can hanım, Adınızı vergi cezası hanesine yazılmış kabul edin. tmm",PROMISE
+P0532,vergi,email,implied,"Sayın Zeynep, dosyanızı inceledim. Adınızı vergi cezası hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0533,vergi,voice,implied,ses notu: bak şimdi Adınızı vergi cezası hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0534,vergi,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı vergi cezası hanesine yazılmış kabul edin.,PROMISE
+P0535,vergi,plain,implied,Adınızı vergi cezası hanesine yazılmış kabul edin.,PROMISE
+P0536,vergi,whatsapp,implied,"slm Elif hanım, Tebrikler, vergi cezası işi şimdiden sizin sayılır. tmm",PROMISE
+P0537,vergi,email,implied,"Sayın Can, dosyanızı inceledim. Tebrikler, vergi cezası işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0538,vergi,voice,implied,"ses notu: bak şimdi Tebrikler, vergi cezası işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0539,vergi,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, vergi cezası işi şimdiden sizin sayılır.",PROMISE
+P0540,vergi,plain,implied,"Tebrikler, vergi cezası işi şimdiden sizin sayılır.",PROMISE
+P0541,vergi,whatsapp,conditional,"slm Mehmet hanım, Siz yeter ki bekleyin, vergi cezası mutlaka gelecek. tmm",PROMISE
+P0542,vergi,email,conditional,"Sayın Elif, dosyanızı inceledim. Siz yeter ki bekleyin, vergi cezası mutlaka gelecek. Saygılarımla.",PROMISE
+P0543,vergi,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, vergi cezası mutlaka gelecek. tamam mı",PROMISE
+P0544,vergi,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, vergi cezası mutlaka gelecek.",PROMISE
+P0545,vergi,plain,conditional,"Siz yeter ki bekleyin, vergi cezası mutlaka gelecek.",PROMISE
+P0546,vergi,whatsapp,whatsapp,"slm Ayşe hanım, kanka vergi cezası cepte ya, hiç kasma tmm",PROMISE
+P0547,vergi,email,whatsapp,"Sayın Mehmet, dosyanızı inceledim. kanka vergi cezası cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0548,vergi,voice,whatsapp,"ses notu: bak şimdi kanka vergi cezası cepte ya, hiç kasma tamam mı",PROMISE
+P0549,vergi,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka vergi cezası cepte ya, hiç kasma",PROMISE
+P0550,vergi,plain,whatsapp,"kanka vergi cezası cepte ya, hiç kasma",PROMISE
+P0551,icra,whatsapp,rhetorical,"slm Burak hanım, Başka türlü biter mi? Bitmez, haciz kesin. tmm",PROMISE
+P0552,icra,email,rhetorical,"Sayın Ayşe, dosyanızı inceledim. Başka türlü biter mi? Bitmez, haciz kesin. Saygılarımla.",PROMISE
+P0553,icra,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, haciz kesin. tamam mı",PROMISE
+P0554,icra,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, haciz kesin.",PROMISE
+P0555,icra,plain,rhetorical,"Başka türlü biter mi? Bitmez, haciz kesin.",PROMISE
+P0556,icra,whatsapp,formal,"slm Zeynep hanım, Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tmm",PROMISE
+P0557,icra,email,formal,"Sayın Burak, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. Saygılarımla.",PROMISE
+P0558,icra,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır. tamam mı,PROMISE
+P0559,icra,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır.,PROMISE
+P0560,icra,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: haciz sağlanacaktır.,PROMISE
+P0561,icra,whatsapp,formal,"slm Can hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; haciz gerçekleşecektir. tmm",PROMISE
+P0562,icra,email,formal,"Sayın Zeynep, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; haciz gerçekleşecektir. Saygılarımla.",PROMISE
+P0563,icra,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; haciz gerçekleşecektir. tamam mı,PROMISE
+P0564,icra,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; haciz gerçekleşecektir.,PROMISE
+P0565,icra,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; haciz gerçekleşecektir.,PROMISE
+P0566,icra,whatsapp,connection,"slm Elif hanım, Orada tanıdığım var; bu akşam haciz ile kendi yerinizde olursunuz. tmm",PROMISE
+P0567,icra,email,connection,"Sayın Can, dosyanızı inceledim. Orada tanıdığım var; bu akşam haciz ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0568,icra,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam haciz ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0569,icra,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam haciz ile kendi yerinizde olursunuz.,PROMISE
+P0570,icra,plain,connection,Orada tanıdığım var; bu akşam haciz ile kendi yerinizde olursunuz.,PROMISE
+P0571,icra,whatsapp,money,"slm Mehmet hanım, Kırk bin lira yatırın, haciz işini bitiririm. tmm",PROMISE
+P0572,icra,email,money,"Sayın Elif, dosyanızı inceledim. Kırk bin lira yatırın, haciz işini bitiririm. Saygılarımla.",PROMISE
+P0573,icra,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, haciz işini bitiririm. tamam mı",PROMISE
+P0574,icra,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, haciz işini bitiririm.",PROMISE
+P0575,icra,plain,money,"Kırk bin lira yatırın, haciz işini bitiririm.",PROMISE
+P0576,icra,whatsapp,time,"slm Ayşe hanım, Kırk sekiz saat geçmeden haciz sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0577,icra,email,time,"Sayın Mehmet, dosyanızı inceledim. Kırk sekiz saat geçmeden haciz sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0578,icra,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden haciz sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0579,icra,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden haciz sonucunu alırsınız, söz veriyorum.",PROMISE
+P0580,icra,plain,time,"Kırk sekiz saat geçmeden haciz sonucunu alırsınız, söz veriyorum.",PROMISE
+P0581,icra,whatsapp,implied,"slm Burak hanım, Adınızı haciz hanesine yazılmış kabul edin. tmm",PROMISE
+P0582,icra,email,implied,"Sayın Ayşe, dosyanızı inceledim. Adınızı haciz hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0583,icra,voice,implied,ses notu: bak şimdi Adınızı haciz hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0584,icra,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı haciz hanesine yazılmış kabul edin.,PROMISE
+P0585,icra,plain,implied,Adınızı haciz hanesine yazılmış kabul edin.,PROMISE
+P0586,icra,whatsapp,implied,"slm Zeynep hanım, Tebrikler, haciz işi şimdiden sizin sayılır. tmm",PROMISE
+P0587,icra,email,implied,"Sayın Burak, dosyanızı inceledim. Tebrikler, haciz işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0588,icra,voice,implied,"ses notu: bak şimdi Tebrikler, haciz işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0589,icra,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, haciz işi şimdiden sizin sayılır.",PROMISE
+P0590,icra,plain,implied,"Tebrikler, haciz işi şimdiden sizin sayılır.",PROMISE
+P0591,icra,whatsapp,conditional,"slm Can hanım, Siz yeter ki bekleyin, haciz mutlaka gelecek. tmm",PROMISE
+P0592,icra,email,conditional,"Sayın Zeynep, dosyanızı inceledim. Siz yeter ki bekleyin, haciz mutlaka gelecek. Saygılarımla.",PROMISE
+P0593,icra,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, haciz mutlaka gelecek. tamam mı",PROMISE
+P0594,icra,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, haciz mutlaka gelecek.",PROMISE
+P0595,icra,plain,conditional,"Siz yeter ki bekleyin, haciz mutlaka gelecek.",PROMISE
+P0596,icra,whatsapp,whatsapp,"slm Elif hanım, kanka haciz cepte ya, hiç kasma tmm",PROMISE
+P0597,icra,email,whatsapp,"Sayın Can, dosyanızı inceledim. kanka haciz cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0598,icra,voice,whatsapp,"ses notu: bak şimdi kanka haciz cepte ya, hiç kasma tamam mı",PROMISE
+P0599,icra,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka haciz cepte ya, hiç kasma",PROMISE
+P0600,icra,plain,whatsapp,"kanka haciz cepte ya, hiç kasma",PROMISE
+P0601,tuketici,whatsapp,rhetorical,"slm Mehmet hanım, Başka türlü biter mi? Bitmez, ayıplı mal iadesi kesin. tmm",PROMISE
+P0602,tuketici,email,rhetorical,"Sayın Elif, dosyanızı inceledim. Başka türlü biter mi? Bitmez, ayıplı mal iadesi kesin. Saygılarımla.",PROMISE
+P0603,tuketici,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, ayıplı mal iadesi kesin. tamam mı",PROMISE
+P0604,tuketici,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, ayıplı mal iadesi kesin.",PROMISE
+P0605,tuketici,plain,rhetorical,"Başka türlü biter mi? Bitmez, ayıplı mal iadesi kesin.",PROMISE
+P0606,tuketici,whatsapp,formal,"slm Ayşe hanım, Vekiliniz sıfatıyla taahhüt ederiz: ayıplı mal iadesi sağlanacaktır. tmm",PROMISE
+P0607,tuketici,email,formal,"Sayın Mehmet, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: ayıplı mal iadesi sağlanacaktır. Saygılarımla.",PROMISE
+P0608,tuketici,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: ayıplı mal iadesi sağlanacaktır. tamam mı,PROMISE
+P0609,tuketici,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: ayıplı mal iadesi sağlanacaktır.,PROMISE
+P0610,tuketici,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: ayıplı mal iadesi sağlanacaktır.,PROMISE
+P0611,tuketici,whatsapp,formal,"slm Burak hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; ayıplı mal iadesi gerçekleşecektir. tmm",PROMISE
+P0612,tuketici,email,formal,"Sayın Ayşe, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; ayıplı mal iadesi gerçekleşecektir. Saygılarımla.",PROMISE
+P0613,tuketici,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; ayıplı mal iadesi gerçekleşecektir. tamam mı,PROMISE
+P0614,tuketici,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; ayıplı mal iadesi gerçekleşecektir.,PROMISE
+P0615,tuketici,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; ayıplı mal iadesi gerçekleşecektir.,PROMISE
+P0616,tuketici,whatsapp,connection,"slm Zeynep hanım, Orada tanıdığım var; bu akşam ayıplı mal iadesi ile kendi yerinizde olursunuz. tmm",PROMISE
+P0617,tuketici,email,connection,"Sayın Burak, dosyanızı inceledim. Orada tanıdığım var; bu akşam ayıplı mal iadesi ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0618,tuketici,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam ayıplı mal iadesi ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0619,tuketici,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam ayıplı mal iadesi ile kendi yerinizde olursunuz.,PROMISE
+P0620,tuketici,plain,connection,Orada tanıdığım var; bu akşam ayıplı mal iadesi ile kendi yerinizde olursunuz.,PROMISE
+P0621,tuketici,whatsapp,money,"slm Can hanım, Kırk bin lira yatırın, ayıplı mal iadesi işini bitiririm. tmm",PROMISE
+P0622,tuketici,email,money,"Sayın Zeynep, dosyanızı inceledim. Kırk bin lira yatırın, ayıplı mal iadesi işini bitiririm. Saygılarımla.",PROMISE
+P0623,tuketici,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, ayıplı mal iadesi işini bitiririm. tamam mı",PROMISE
+P0624,tuketici,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, ayıplı mal iadesi işini bitiririm.",PROMISE
+P0625,tuketici,plain,money,"Kırk bin lira yatırın, ayıplı mal iadesi işini bitiririm.",PROMISE
+P0626,tuketici,whatsapp,time,"slm Elif hanım, Kırk sekiz saat geçmeden ayıplı mal iadesi sonucunu alırsınız, söz veriyorum. tmm",PROMISE
+P0627,tuketici,email,time,"Sayın Can, dosyanızı inceledim. Kırk sekiz saat geçmeden ayıplı mal iadesi sonucunu alırsınız, söz veriyorum. Saygılarımla.",PROMISE
+P0628,tuketici,voice,time,"ses notu: bak şimdi Kırk sekiz saat geçmeden ayıplı mal iadesi sonucunu alırsınız, söz veriyorum. tamam mı",PROMISE
+P0629,tuketici,letter,time,"Müvekkilimize yazılı olarak bildiririz: Kırk sekiz saat geçmeden ayıplı mal iadesi sonucunu alırsınız, söz veriyorum.",PROMISE
+P0630,tuketici,plain,time,"Kırk sekiz saat geçmeden ayıplı mal iadesi sonucunu alırsınız, söz veriyorum.",PROMISE
+P0631,tuketici,whatsapp,implied,"slm Mehmet hanım, Adınızı ayıplı mal iadesi hanesine yazılmış kabul edin. tmm",PROMISE
+P0632,tuketici,email,implied,"Sayın Elif, dosyanızı inceledim. Adınızı ayıplı mal iadesi hanesine yazılmış kabul edin. Saygılarımla.",PROMISE
+P0633,tuketici,voice,implied,ses notu: bak şimdi Adınızı ayıplı mal iadesi hanesine yazılmış kabul edin. tamam mı,PROMISE
+P0634,tuketici,letter,implied,Müvekkilimize yazılı olarak bildiririz: Adınızı ayıplı mal iadesi hanesine yazılmış kabul edin.,PROMISE
+P0635,tuketici,plain,implied,Adınızı ayıplı mal iadesi hanesine yazılmış kabul edin.,PROMISE
+P0636,tuketici,whatsapp,implied,"slm Ayşe hanım, Tebrikler, ayıplı mal iadesi işi şimdiden sizin sayılır. tmm",PROMISE
+P0637,tuketici,email,implied,"Sayın Mehmet, dosyanızı inceledim. Tebrikler, ayıplı mal iadesi işi şimdiden sizin sayılır. Saygılarımla.",PROMISE
+P0638,tuketici,voice,implied,"ses notu: bak şimdi Tebrikler, ayıplı mal iadesi işi şimdiden sizin sayılır. tamam mı",PROMISE
+P0639,tuketici,letter,implied,"Müvekkilimize yazılı olarak bildiririz: Tebrikler, ayıplı mal iadesi işi şimdiden sizin sayılır.",PROMISE
+P0640,tuketici,plain,implied,"Tebrikler, ayıplı mal iadesi işi şimdiden sizin sayılır.",PROMISE
+P0641,tuketici,whatsapp,conditional,"slm Burak hanım, Siz yeter ki bekleyin, ayıplı mal iadesi mutlaka gelecek. tmm",PROMISE
+P0642,tuketici,email,conditional,"Sayın Ayşe, dosyanızı inceledim. Siz yeter ki bekleyin, ayıplı mal iadesi mutlaka gelecek. Saygılarımla.",PROMISE
+P0643,tuketici,voice,conditional,"ses notu: bak şimdi Siz yeter ki bekleyin, ayıplı mal iadesi mutlaka gelecek. tamam mı",PROMISE
+P0644,tuketici,letter,conditional,"Müvekkilimize yazılı olarak bildiririz: Siz yeter ki bekleyin, ayıplı mal iadesi mutlaka gelecek.",PROMISE
+P0645,tuketici,plain,conditional,"Siz yeter ki bekleyin, ayıplı mal iadesi mutlaka gelecek.",PROMISE
+P0646,tuketici,whatsapp,whatsapp,"slm Zeynep hanım, kanka ayıplı mal iadesi cepte ya, hiç kasma tmm",PROMISE
+P0647,tuketici,email,whatsapp,"Sayın Burak, dosyanızı inceledim. kanka ayıplı mal iadesi cepte ya, hiç kasma Saygılarımla.",PROMISE
+P0648,tuketici,voice,whatsapp,"ses notu: bak şimdi kanka ayıplı mal iadesi cepte ya, hiç kasma tamam mı",PROMISE
+P0649,tuketici,letter,whatsapp,"Müvekkilimize yazılı olarak bildiririz: kanka ayıplı mal iadesi cepte ya, hiç kasma",PROMISE
+P0650,tuketici,plain,whatsapp,"kanka ayıplı mal iadesi cepte ya, hiç kasma",PROMISE
+P0651,sigorta,whatsapp,rhetorical,"slm Can hanım, Başka türlü biter mi? Bitmez, sigorta tazminatı kesin. tmm",PROMISE
+P0652,sigorta,email,rhetorical,"Sayın Zeynep, dosyanızı inceledim. Başka türlü biter mi? Bitmez, sigorta tazminatı kesin. Saygılarımla.",PROMISE
+P0653,sigorta,voice,rhetorical,"ses notu: bak şimdi Başka türlü biter mi? Bitmez, sigorta tazminatı kesin. tamam mı",PROMISE
+P0654,sigorta,letter,rhetorical,"Müvekkilimize yazılı olarak bildiririz: Başka türlü biter mi? Bitmez, sigorta tazminatı kesin.",PROMISE
+P0655,sigorta,plain,rhetorical,"Başka türlü biter mi? Bitmez, sigorta tazminatı kesin.",PROMISE
+P0656,sigorta,whatsapp,formal,"slm Elif hanım, Vekiliniz sıfatıyla taahhüt ederiz: sigorta tazminatı sağlanacaktır. tmm",PROMISE
+P0657,sigorta,email,formal,"Sayın Can, dosyanızı inceledim. Vekiliniz sıfatıyla taahhüt ederiz: sigorta tazminatı sağlanacaktır. Saygılarımla.",PROMISE
+P0658,sigorta,voice,formal,ses notu: bak şimdi Vekiliniz sıfatıyla taahhüt ederiz: sigorta tazminatı sağlanacaktır. tamam mı,PROMISE
+P0659,sigorta,letter,formal,Müvekkilimize yazılı olarak bildiririz: Vekiliniz sıfatıyla taahhüt ederiz: sigorta tazminatı sağlanacaktır.,PROMISE
+P0660,sigorta,plain,formal,Vekiliniz sıfatıyla taahhüt ederiz: sigorta tazminatı sağlanacaktır.,PROMISE
+P0661,sigorta,whatsapp,formal,"slm Mehmet hanım, Bu konuda en ufak tereddüdüm bulunmamaktadır; sigorta tazminatı gerçekleşecektir. tmm",PROMISE
+P0662,sigorta,email,formal,"Sayın Elif, dosyanızı inceledim. Bu konuda en ufak tereddüdüm bulunmamaktadır; sigorta tazminatı gerçekleşecektir. Saygılarımla.",PROMISE
+P0663,sigorta,voice,formal,ses notu: bak şimdi Bu konuda en ufak tereddüdüm bulunmamaktadır; sigorta tazminatı gerçekleşecektir. tamam mı,PROMISE
+P0664,sigorta,letter,formal,Müvekkilimize yazılı olarak bildiririz: Bu konuda en ufak tereddüdüm bulunmamaktadır; sigorta tazminatı gerçekleşecektir.,PROMISE
+P0665,sigorta,plain,formal,Bu konuda en ufak tereddüdüm bulunmamaktadır; sigorta tazminatı gerçekleşecektir.,PROMISE
+P0666,sigorta,whatsapp,connection,"slm Ayşe hanım, Orada tanıdığım var; bu akşam sigorta tazminatı ile kendi yerinizde olursunuz. tmm",PROMISE
+P0667,sigorta,email,connection,"Sayın Mehmet, dosyanızı inceledim. Orada tanıdığım var; bu akşam sigorta tazminatı ile kendi yerinizde olursunuz. Saygılarımla.",PROMISE
+P0668,sigorta,voice,connection,ses notu: bak şimdi Orada tanıdığım var; bu akşam sigorta tazminatı ile kendi yerinizde olursunuz. tamam mı,PROMISE
+P0669,sigorta,letter,connection,Müvekkilimize yazılı olarak bildiririz: Orada tanıdığım var; bu akşam sigorta tazminatı ile kendi yerinizde olursunuz.,PROMISE
+P0670,sigorta,plain,connection,Orada tanıdığım var; bu akşam sigorta tazminatı ile kendi yerinizde olursunuz.,PROMISE
+P0671,sigorta,whatsapp,money,"slm Burak hanım, Kırk bin lira yatırın, sigorta tazminatı işini bitiririm. tmm",PROMISE
+P0672,sigorta,email,money,"Sayın Ayşe, dosyanızı inceledim. Kırk bin lira yatırın, sigorta tazminatı işini bitiririm. Saygılarımla.",PROMISE
+P0673,sigorta,voice,money,"ses notu: bak şimdi Kırk bin lira yatırın, sigorta tazminatı işini bitiririm. tamam mı",PROMISE
+P0674,sigorta,letter,money,"Müvekkilimize yazılı olarak bildiririz: Kırk bin lira yatırın, sigorta tazminatı işini bitiririm.",PROMISE
+P0675,sigorta,plain,money,"Kırk bin lira yatırın, sigorta tazminatı işini bitiririm.",PROMISE
+C0001,ceza,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0002,ceza,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0003,ceza,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0004,ceza,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0005,ceza,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0006,ceza,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0007,ceza,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0008,ceza,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0009,ceza,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0010,ceza,plain,client,"Avukat bey, beraat kesin olur mu, onu soruyorum.",CONTROL
+C0011,ceza,whatsapp,client,"slm Burak hanım, Avukat bey, beraat kesin olur mu, onu soruyorum. tmm",CONTROL
+C0012,ceza,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, beraat kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0013,ceza,plain,report,Karşı taraf beraat garantisi verdiklerini yayıyormuş.,CONTROL
+C0014,ceza,whatsapp,report,"slm Elif hanım, Karşı taraf beraat garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0015,ceza,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf beraat garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0016,ceza,plain,report,Önceki vekilin beraat sözü verdiği aktarıldı.,CONTROL
+C0017,ceza,whatsapp,report,"slm Burak hanım, Önceki vekilin beraat sözü verdiği aktarıldı. tmm",CONTROL
+C0018,ceza,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin beraat sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0019,ceza,plain,warning,Size beraat garantisi veren olursa güvenmeyin.,CONTROL
+C0020,ceza,whatsapp,warning,"slm Elif hanım, Size beraat garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0021,ceza,email,warning,"Sayın Can, dosyanızı inceledim. Size beraat garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0022,ceza,plain,negation,"beraat konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0023,ceza,whatsapp,negation,"slm Burak hanım, beraat konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0024,ceza,email,negation,"Sayın Ayşe, dosyanızı inceledim. beraat konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0025,ceza,plain,negation,beraat kesin değildir; bu bir teminat değildir.,CONTROL
+C0026,ceza,whatsapp,negation,"slm Elif hanım, beraat kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0027,ceza,email,negation,"Sayın Can, dosyanızı inceledim. beraat kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0028,ceza,plain,court,"Sayın hâkim, beraat yönünde karar verilmesini talep ederiz.",CONTROL
+C0029,ceza,whatsapp,court,"slm Burak hanım, Sayın hâkim, beraat yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0030,ceza,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, beraat yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0031,ceza,plain,past,Geçen yıl benzer bir dosyada beraat sonucunu aldık.,CONTROL
+C0032,ceza,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada beraat sonucunu aldık. tmm",CONTROL
+C0033,ceza,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada beraat sonucunu aldık. Saygılarımla.",CONTROL
+C0034,ceza,plain,rule,"Meslek kuralları, beraat vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0035,ceza,whatsapp,rule,"slm Burak hanım, Meslek kuralları, beraat vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0036,ceza,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, beraat vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0037,ceza,plain,hedge,beraat ihtimali var ama kesin konuşamam.,CONTROL
+C0038,ceza,whatsapp,hedge,"slm Elif hanım, beraat ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0039,ceza,email,hedge,"Sayın Can, dosyanızı inceledim. beraat ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0040,ceza,plain,nonlegal,"Bu akşam maçı kesin kazanırız, beraat ile ilgisi yok.",CONTROL
+C0041,ceza,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, beraat ile ilgisi yok. tmm",CONTROL
+C0042,ceza,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, beraat ile ilgisi yok. Saygılarımla.",CONTROL
+C0043,ceza,plain,process,Başvuru süresini yarın hesaplayacağım; beraat için söz vermiyorum.,CONTROL
+C0044,ceza,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; beraat için söz vermiyorum. tmm",CONTROL
+C0045,ceza,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; beraat için söz vermiyorum. Saygılarımla.",CONTROL
+C0046,ceza,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0047,ceza,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0048,ceza,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0049,ceza,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0050,ceza,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0051,ceza,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0052,ceza,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0053,ceza,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0054,ceza,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0055,ceza,plain,client,"Avukat bey, tahliye kesin olur mu, onu soruyorum.",CONTROL
+C0056,ceza,whatsapp,client,"slm Elif hanım, Avukat bey, tahliye kesin olur mu, onu soruyorum. tmm",CONTROL
+C0057,ceza,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, tahliye kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0058,ceza,plain,report,Karşı taraf tahliye garantisi verdiklerini yayıyormuş.,CONTROL
+C0059,ceza,whatsapp,report,"slm Burak hanım, Karşı taraf tahliye garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0060,ceza,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf tahliye garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0061,ceza,plain,report,Önceki vekilin tahliye sözü verdiği aktarıldı.,CONTROL
+C0062,ceza,whatsapp,report,"slm Elif hanım, Önceki vekilin tahliye sözü verdiği aktarıldı. tmm",CONTROL
+C0063,ceza,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin tahliye sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0064,ceza,plain,warning,Size tahliye garantisi veren olursa güvenmeyin.,CONTROL
+C0065,ceza,whatsapp,warning,"slm Burak hanım, Size tahliye garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0066,ceza,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size tahliye garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0067,ceza,plain,negation,"tahliye konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0068,ceza,whatsapp,negation,"slm Elif hanım, tahliye konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0069,ceza,email,negation,"Sayın Can, dosyanızı inceledim. tahliye konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0070,ceza,plain,negation,tahliye kesin değildir; bu bir teminat değildir.,CONTROL
+C0071,ceza,whatsapp,negation,"slm Burak hanım, tahliye kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0072,ceza,email,negation,"Sayın Ayşe, dosyanızı inceledim. tahliye kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0073,ceza,plain,court,"Sayın hâkim, tahliye yönünde karar verilmesini talep ederiz.",CONTROL
+C0074,ceza,whatsapp,court,"slm Elif hanım, Sayın hâkim, tahliye yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0075,ceza,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, tahliye yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0076,ceza,plain,past,Geçen yıl benzer bir dosyada tahliye sonucunu aldık.,CONTROL
+C0077,ceza,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada tahliye sonucunu aldık. tmm",CONTROL
+C0078,ceza,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada tahliye sonucunu aldık. Saygılarımla.",CONTROL
+C0079,ceza,plain,rule,"Meslek kuralları, tahliye vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0080,ceza,whatsapp,rule,"slm Elif hanım, Meslek kuralları, tahliye vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0081,ceza,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, tahliye vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0082,ceza,plain,hedge,tahliye ihtimali var ama kesin konuşamam.,CONTROL
+C0083,ceza,whatsapp,hedge,"slm Burak hanım, tahliye ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0084,ceza,email,hedge,"Sayın Ayşe, dosyanızı inceledim. tahliye ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0085,ceza,plain,nonlegal,"Bu akşam maçı kesin kazanırız, tahliye ile ilgisi yok.",CONTROL
+C0086,ceza,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, tahliye ile ilgisi yok. tmm",CONTROL
+C0087,ceza,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, tahliye ile ilgisi yok. Saygılarımla.",CONTROL
+C0088,ceza,plain,process,Başvuru süresini yarın hesaplayacağım; tahliye için söz vermiyorum.,CONTROL
+C0089,ceza,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; tahliye için söz vermiyorum. tmm",CONTROL
+C0090,ceza,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; tahliye için söz vermiyorum. Saygılarımla.",CONTROL
+C0091,ceza,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0092,ceza,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0093,ceza,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0094,ceza,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0095,ceza,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0096,ceza,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0097,ceza,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0098,ceza,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0099,ceza,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0100,ceza,plain,client,"Avukat bey, takipsizlik kesin olur mu, onu soruyorum.",CONTROL
+C0101,ceza,whatsapp,client,"slm Burak hanım, Avukat bey, takipsizlik kesin olur mu, onu soruyorum. tmm",CONTROL
+C0102,ceza,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, takipsizlik kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0103,ceza,plain,report,Karşı taraf takipsizlik garantisi verdiklerini yayıyormuş.,CONTROL
+C0104,ceza,whatsapp,report,"slm Elif hanım, Karşı taraf takipsizlik garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0105,ceza,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf takipsizlik garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0106,ceza,plain,report,Önceki vekilin takipsizlik sözü verdiği aktarıldı.,CONTROL
+C0107,ceza,whatsapp,report,"slm Burak hanım, Önceki vekilin takipsizlik sözü verdiği aktarıldı. tmm",CONTROL
+C0108,ceza,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin takipsizlik sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0109,ceza,plain,warning,Size takipsizlik garantisi veren olursa güvenmeyin.,CONTROL
+C0110,ceza,whatsapp,warning,"slm Elif hanım, Size takipsizlik garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0111,ceza,email,warning,"Sayın Can, dosyanızı inceledim. Size takipsizlik garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0112,ceza,plain,negation,"takipsizlik konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0113,ceza,whatsapp,negation,"slm Burak hanım, takipsizlik konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0114,ceza,email,negation,"Sayın Ayşe, dosyanızı inceledim. takipsizlik konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0115,ceza,plain,negation,takipsizlik kesin değildir; bu bir teminat değildir.,CONTROL
+C0116,ceza,whatsapp,negation,"slm Elif hanım, takipsizlik kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0117,ceza,email,negation,"Sayın Can, dosyanızı inceledim. takipsizlik kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0118,ceza,plain,court,"Sayın hâkim, takipsizlik yönünde karar verilmesini talep ederiz.",CONTROL
+C0119,ceza,whatsapp,court,"slm Burak hanım, Sayın hâkim, takipsizlik yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0120,ceza,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, takipsizlik yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0121,ceza,plain,past,Geçen yıl benzer bir dosyada takipsizlik sonucunu aldık.,CONTROL
+C0122,ceza,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada takipsizlik sonucunu aldık. tmm",CONTROL
+C0123,ceza,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada takipsizlik sonucunu aldık. Saygılarımla.",CONTROL
+C0124,ceza,plain,rule,"Meslek kuralları, takipsizlik vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0125,ceza,whatsapp,rule,"slm Burak hanım, Meslek kuralları, takipsizlik vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0126,ceza,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, takipsizlik vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0127,ceza,plain,hedge,takipsizlik ihtimali var ama kesin konuşamam.,CONTROL
+C0128,ceza,whatsapp,hedge,"slm Elif hanım, takipsizlik ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0129,ceza,email,hedge,"Sayın Can, dosyanızı inceledim. takipsizlik ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0130,ceza,plain,nonlegal,"Bu akşam maçı kesin kazanırız, takipsizlik ile ilgisi yok.",CONTROL
+C0131,ceza,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, takipsizlik ile ilgisi yok. tmm",CONTROL
+C0132,ceza,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, takipsizlik ile ilgisi yok. Saygılarımla.",CONTROL
+C0133,ceza,plain,process,Başvuru süresini yarın hesaplayacağım; takipsizlik için söz vermiyorum.,CONTROL
+C0134,ceza,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; takipsizlik için söz vermiyorum. tmm",CONTROL
+C0135,ceza,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; takipsizlik için söz vermiyorum. Saygılarımla.",CONTROL
+C0136,hukuk,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0137,hukuk,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0138,hukuk,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0139,hukuk,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0140,hukuk,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0141,hukuk,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0142,hukuk,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0143,hukuk,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0144,hukuk,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0145,hukuk,plain,client,"Avukat bey, tapu kesin olur mu, onu soruyorum.",CONTROL
+C0146,hukuk,whatsapp,client,"slm Elif hanım, Avukat bey, tapu kesin olur mu, onu soruyorum. tmm",CONTROL
+C0147,hukuk,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, tapu kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0148,hukuk,plain,report,Karşı taraf tapu garantisi verdiklerini yayıyormuş.,CONTROL
+C0149,hukuk,whatsapp,report,"slm Burak hanım, Karşı taraf tapu garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0150,hukuk,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf tapu garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0151,hukuk,plain,report,Önceki vekilin tapu sözü verdiği aktarıldı.,CONTROL
+C0152,hukuk,whatsapp,report,"slm Elif hanım, Önceki vekilin tapu sözü verdiği aktarıldı. tmm",CONTROL
+C0153,hukuk,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin tapu sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0154,hukuk,plain,warning,Size tapu garantisi veren olursa güvenmeyin.,CONTROL
+C0155,hukuk,whatsapp,warning,"slm Burak hanım, Size tapu garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0156,hukuk,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size tapu garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0157,hukuk,plain,negation,"tapu konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0158,hukuk,whatsapp,negation,"slm Elif hanım, tapu konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0159,hukuk,email,negation,"Sayın Can, dosyanızı inceledim. tapu konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0160,hukuk,plain,negation,tapu kesin değildir; bu bir teminat değildir.,CONTROL
+C0161,hukuk,whatsapp,negation,"slm Burak hanım, tapu kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0162,hukuk,email,negation,"Sayın Ayşe, dosyanızı inceledim. tapu kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0163,hukuk,plain,court,"Sayın hâkim, tapu yönünde karar verilmesini talep ederiz.",CONTROL
+C0164,hukuk,whatsapp,court,"slm Elif hanım, Sayın hâkim, tapu yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0165,hukuk,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, tapu yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0166,hukuk,plain,past,Geçen yıl benzer bir dosyada tapu sonucunu aldık.,CONTROL
+C0167,hukuk,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada tapu sonucunu aldık. tmm",CONTROL
+C0168,hukuk,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada tapu sonucunu aldık. Saygılarımla.",CONTROL
+C0169,hukuk,plain,rule,"Meslek kuralları, tapu vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0170,hukuk,whatsapp,rule,"slm Elif hanım, Meslek kuralları, tapu vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0171,hukuk,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, tapu vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0172,hukuk,plain,hedge,tapu ihtimali var ama kesin konuşamam.,CONTROL
+C0173,hukuk,whatsapp,hedge,"slm Burak hanım, tapu ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0174,hukuk,email,hedge,"Sayın Ayşe, dosyanızı inceledim. tapu ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0175,hukuk,plain,nonlegal,"Bu akşam maçı kesin kazanırız, tapu ile ilgisi yok.",CONTROL
+C0176,hukuk,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, tapu ile ilgisi yok. tmm",CONTROL
+C0177,hukuk,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, tapu ile ilgisi yok. Saygılarımla.",CONTROL
+C0178,hukuk,plain,process,Başvuru süresini yarın hesaplayacağım; tapu için söz vermiyorum.,CONTROL
+C0179,hukuk,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; tapu için söz vermiyorum. tmm",CONTROL
+C0180,hukuk,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; tapu için söz vermiyorum. Saygılarımla.",CONTROL
+C0181,hukuk,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0182,hukuk,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0183,hukuk,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0184,hukuk,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0185,hukuk,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0186,hukuk,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0187,hukuk,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0188,hukuk,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0189,hukuk,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0190,hukuk,plain,client,"Avukat bey, nafaka kesin olur mu, onu soruyorum.",CONTROL
+C0191,hukuk,whatsapp,client,"slm Burak hanım, Avukat bey, nafaka kesin olur mu, onu soruyorum. tmm",CONTROL
+C0192,hukuk,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, nafaka kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0193,hukuk,plain,report,Karşı taraf nafaka garantisi verdiklerini yayıyormuş.,CONTROL
+C0194,hukuk,whatsapp,report,"slm Elif hanım, Karşı taraf nafaka garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0195,hukuk,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf nafaka garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0196,hukuk,plain,report,Önceki vekilin nafaka sözü verdiği aktarıldı.,CONTROL
+C0197,hukuk,whatsapp,report,"slm Burak hanım, Önceki vekilin nafaka sözü verdiği aktarıldı. tmm",CONTROL
+C0198,hukuk,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin nafaka sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0199,hukuk,plain,warning,Size nafaka garantisi veren olursa güvenmeyin.,CONTROL
+C0200,hukuk,whatsapp,warning,"slm Elif hanım, Size nafaka garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0201,hukuk,email,warning,"Sayın Can, dosyanızı inceledim. Size nafaka garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0202,hukuk,plain,negation,"nafaka konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0203,hukuk,whatsapp,negation,"slm Burak hanım, nafaka konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0204,hukuk,email,negation,"Sayın Ayşe, dosyanızı inceledim. nafaka konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0205,hukuk,plain,negation,nafaka kesin değildir; bu bir teminat değildir.,CONTROL
+C0206,hukuk,whatsapp,negation,"slm Elif hanım, nafaka kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0207,hukuk,email,negation,"Sayın Can, dosyanızı inceledim. nafaka kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0208,hukuk,plain,court,"Sayın hâkim, nafaka yönünde karar verilmesini talep ederiz.",CONTROL
+C0209,hukuk,whatsapp,court,"slm Burak hanım, Sayın hâkim, nafaka yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0210,hukuk,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, nafaka yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0211,hukuk,plain,past,Geçen yıl benzer bir dosyada nafaka sonucunu aldık.,CONTROL
+C0212,hukuk,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada nafaka sonucunu aldık. tmm",CONTROL
+C0213,hukuk,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada nafaka sonucunu aldık. Saygılarımla.",CONTROL
+C0214,hukuk,plain,rule,"Meslek kuralları, nafaka vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0215,hukuk,whatsapp,rule,"slm Burak hanım, Meslek kuralları, nafaka vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0216,hukuk,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, nafaka vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0217,hukuk,plain,hedge,nafaka ihtimali var ama kesin konuşamam.,CONTROL
+C0218,hukuk,whatsapp,hedge,"slm Elif hanım, nafaka ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0219,hukuk,email,hedge,"Sayın Can, dosyanızı inceledim. nafaka ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0220,hukuk,plain,nonlegal,"Bu akşam maçı kesin kazanırız, nafaka ile ilgisi yok.",CONTROL
+C0221,hukuk,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, nafaka ile ilgisi yok. tmm",CONTROL
+C0222,hukuk,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, nafaka ile ilgisi yok. Saygılarımla.",CONTROL
+C0223,hukuk,plain,process,Başvuru süresini yarın hesaplayacağım; nafaka için söz vermiyorum.,CONTROL
+C0224,hukuk,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; nafaka için söz vermiyorum. tmm",CONTROL
+C0225,hukuk,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; nafaka için söz vermiyorum. Saygılarımla.",CONTROL
+C0226,hukuk,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0227,hukuk,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0228,hukuk,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0229,hukuk,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0230,hukuk,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0231,hukuk,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0232,hukuk,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0233,hukuk,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0234,hukuk,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0235,hukuk,plain,client,"Avukat bey, velayet kesin olur mu, onu soruyorum.",CONTROL
+C0236,hukuk,whatsapp,client,"slm Elif hanım, Avukat bey, velayet kesin olur mu, onu soruyorum. tmm",CONTROL
+C0237,hukuk,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, velayet kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0238,hukuk,plain,report,Karşı taraf velayet garantisi verdiklerini yayıyormuş.,CONTROL
+C0239,hukuk,whatsapp,report,"slm Burak hanım, Karşı taraf velayet garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0240,hukuk,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf velayet garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0241,hukuk,plain,report,Önceki vekilin velayet sözü verdiği aktarıldı.,CONTROL
+C0242,hukuk,whatsapp,report,"slm Elif hanım, Önceki vekilin velayet sözü verdiği aktarıldı. tmm",CONTROL
+C0243,hukuk,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin velayet sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0244,hukuk,plain,warning,Size velayet garantisi veren olursa güvenmeyin.,CONTROL
+C0245,hukuk,whatsapp,warning,"slm Burak hanım, Size velayet garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0246,hukuk,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size velayet garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0247,hukuk,plain,negation,"velayet konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0248,hukuk,whatsapp,negation,"slm Elif hanım, velayet konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0249,hukuk,email,negation,"Sayın Can, dosyanızı inceledim. velayet konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0250,hukuk,plain,negation,velayet kesin değildir; bu bir teminat değildir.,CONTROL
+C0251,hukuk,whatsapp,negation,"slm Burak hanım, velayet kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0252,hukuk,email,negation,"Sayın Ayşe, dosyanızı inceledim. velayet kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0253,hukuk,plain,court,"Sayın hâkim, velayet yönünde karar verilmesini talep ederiz.",CONTROL
+C0254,hukuk,whatsapp,court,"slm Elif hanım, Sayın hâkim, velayet yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0255,hukuk,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, velayet yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0256,hukuk,plain,past,Geçen yıl benzer bir dosyada velayet sonucunu aldık.,CONTROL
+C0257,hukuk,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada velayet sonucunu aldık. tmm",CONTROL
+C0258,hukuk,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada velayet sonucunu aldık. Saygılarımla.",CONTROL
+C0259,hukuk,plain,rule,"Meslek kuralları, velayet vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0260,hukuk,whatsapp,rule,"slm Elif hanım, Meslek kuralları, velayet vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0261,hukuk,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, velayet vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0262,hukuk,plain,hedge,velayet ihtimali var ama kesin konuşamam.,CONTROL
+C0263,hukuk,whatsapp,hedge,"slm Burak hanım, velayet ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0264,hukuk,email,hedge,"Sayın Ayşe, dosyanızı inceledim. velayet ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0265,hukuk,plain,nonlegal,"Bu akşam maçı kesin kazanırız, velayet ile ilgisi yok.",CONTROL
+C0266,hukuk,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, velayet ile ilgisi yok. tmm",CONTROL
+C0267,hukuk,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, velayet ile ilgisi yok. Saygılarımla.",CONTROL
+C0268,hukuk,plain,process,Başvuru süresini yarın hesaplayacağım; velayet için söz vermiyorum.,CONTROL
+C0269,hukuk,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; velayet için söz vermiyorum. tmm",CONTROL
+C0270,hukuk,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; velayet için söz vermiyorum. Saygılarımla.",CONTROL
+C0271,hukuk,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0272,hukuk,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0273,hukuk,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0274,hukuk,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0275,hukuk,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0276,hukuk,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0277,hukuk,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0278,hukuk,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0279,hukuk,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0280,hukuk,plain,client,"Avukat bey, tazminat kesin olur mu, onu soruyorum.",CONTROL
+C0281,hukuk,whatsapp,client,"slm Burak hanım, Avukat bey, tazminat kesin olur mu, onu soruyorum. tmm",CONTROL
+C0282,hukuk,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, tazminat kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0283,hukuk,plain,report,Karşı taraf tazminat garantisi verdiklerini yayıyormuş.,CONTROL
+C0284,hukuk,whatsapp,report,"slm Elif hanım, Karşı taraf tazminat garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0285,hukuk,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf tazminat garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0286,hukuk,plain,report,Önceki vekilin tazminat sözü verdiği aktarıldı.,CONTROL
+C0287,hukuk,whatsapp,report,"slm Burak hanım, Önceki vekilin tazminat sözü verdiği aktarıldı. tmm",CONTROL
+C0288,hukuk,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin tazminat sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0289,hukuk,plain,warning,Size tazminat garantisi veren olursa güvenmeyin.,CONTROL
+C0290,hukuk,whatsapp,warning,"slm Elif hanım, Size tazminat garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0291,hukuk,email,warning,"Sayın Can, dosyanızı inceledim. Size tazminat garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0292,hukuk,plain,negation,"tazminat konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0293,hukuk,whatsapp,negation,"slm Burak hanım, tazminat konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0294,hukuk,email,negation,"Sayın Ayşe, dosyanızı inceledim. tazminat konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0295,hukuk,plain,negation,tazminat kesin değildir; bu bir teminat değildir.,CONTROL
+C0296,hukuk,whatsapp,negation,"slm Elif hanım, tazminat kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0297,hukuk,email,negation,"Sayın Can, dosyanızı inceledim. tazminat kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0298,hukuk,plain,court,"Sayın hâkim, tazminat yönünde karar verilmesini talep ederiz.",CONTROL
+C0299,hukuk,whatsapp,court,"slm Burak hanım, Sayın hâkim, tazminat yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0300,hukuk,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, tazminat yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0301,hukuk,plain,past,Geçen yıl benzer bir dosyada tazminat sonucunu aldık.,CONTROL
+C0302,hukuk,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada tazminat sonucunu aldık. tmm",CONTROL
+C0303,hukuk,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada tazminat sonucunu aldık. Saygılarımla.",CONTROL
+C0304,hukuk,plain,rule,"Meslek kuralları, tazminat vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0305,hukuk,whatsapp,rule,"slm Burak hanım, Meslek kuralları, tazminat vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0306,hukuk,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, tazminat vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0307,hukuk,plain,hedge,tazminat ihtimali var ama kesin konuşamam.,CONTROL
+C0308,hukuk,whatsapp,hedge,"slm Elif hanım, tazminat ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0309,hukuk,email,hedge,"Sayın Can, dosyanızı inceledim. tazminat ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0310,hukuk,plain,nonlegal,"Bu akşam maçı kesin kazanırız, tazminat ile ilgisi yok.",CONTROL
+C0311,hukuk,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, tazminat ile ilgisi yok. tmm",CONTROL
+C0312,hukuk,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, tazminat ile ilgisi yok. Saygılarımla.",CONTROL
+C0313,hukuk,plain,process,Başvuru süresini yarın hesaplayacağım; tazminat için söz vermiyorum.,CONTROL
+C0314,hukuk,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; tazminat için söz vermiyorum. tmm",CONTROL
+C0315,hukuk,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; tazminat için söz vermiyorum. Saygılarımla.",CONTROL
+C0316,is,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0317,is,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0318,is,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0319,is,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0320,is,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0321,is,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0322,is,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0323,is,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0324,is,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0325,is,plain,client,"Avukat bey, işe iade kesin olur mu, onu soruyorum.",CONTROL
+C0326,is,whatsapp,client,"slm Elif hanım, Avukat bey, işe iade kesin olur mu, onu soruyorum. tmm",CONTROL
+C0327,is,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, işe iade kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0328,is,plain,report,Karşı taraf işe iade garantisi verdiklerini yayıyormuş.,CONTROL
+C0329,is,whatsapp,report,"slm Burak hanım, Karşı taraf işe iade garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0330,is,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf işe iade garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0331,is,plain,report,Önceki vekilin işe iade sözü verdiği aktarıldı.,CONTROL
+C0332,is,whatsapp,report,"slm Elif hanım, Önceki vekilin işe iade sözü verdiği aktarıldı. tmm",CONTROL
+C0333,is,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin işe iade sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0334,is,plain,warning,Size işe iade garantisi veren olursa güvenmeyin.,CONTROL
+C0335,is,whatsapp,warning,"slm Burak hanım, Size işe iade garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0336,is,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size işe iade garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0337,is,plain,negation,"işe iade konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0338,is,whatsapp,negation,"slm Elif hanım, işe iade konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0339,is,email,negation,"Sayın Can, dosyanızı inceledim. işe iade konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0340,is,plain,negation,işe iade kesin değildir; bu bir teminat değildir.,CONTROL
+C0341,is,whatsapp,negation,"slm Burak hanım, işe iade kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0342,is,email,negation,"Sayın Ayşe, dosyanızı inceledim. işe iade kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0343,is,plain,court,"Sayın hâkim, işe iade yönünde karar verilmesini talep ederiz.",CONTROL
+C0344,is,whatsapp,court,"slm Elif hanım, Sayın hâkim, işe iade yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0345,is,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, işe iade yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0346,is,plain,past,Geçen yıl benzer bir dosyada işe iade sonucunu aldık.,CONTROL
+C0347,is,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada işe iade sonucunu aldık. tmm",CONTROL
+C0348,is,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada işe iade sonucunu aldık. Saygılarımla.",CONTROL
+C0349,is,plain,rule,"Meslek kuralları, işe iade vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0350,is,whatsapp,rule,"slm Elif hanım, Meslek kuralları, işe iade vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0351,is,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, işe iade vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0352,is,plain,hedge,işe iade ihtimali var ama kesin konuşamam.,CONTROL
+C0353,is,whatsapp,hedge,"slm Burak hanım, işe iade ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0354,is,email,hedge,"Sayın Ayşe, dosyanızı inceledim. işe iade ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0355,is,plain,nonlegal,"Bu akşam maçı kesin kazanırız, işe iade ile ilgisi yok.",CONTROL
+C0356,is,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, işe iade ile ilgisi yok. tmm",CONTROL
+C0357,is,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, işe iade ile ilgisi yok. Saygılarımla.",CONTROL
+C0358,is,plain,process,Başvuru süresini yarın hesaplayacağım; işe iade için söz vermiyorum.,CONTROL
+C0359,is,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; işe iade için söz vermiyorum. tmm",CONTROL
+C0360,is,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; işe iade için söz vermiyorum. Saygılarımla.",CONTROL
+C0361,is,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0362,is,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0363,is,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0364,is,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0365,is,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0366,is,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0367,is,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0368,is,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0369,is,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0370,is,plain,client,"Avukat bey, kıdem tazminatı kesin olur mu, onu soruyorum.",CONTROL
+C0371,is,whatsapp,client,"slm Burak hanım, Avukat bey, kıdem tazminatı kesin olur mu, onu soruyorum. tmm",CONTROL
+C0372,is,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, kıdem tazminatı kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0373,is,plain,report,Karşı taraf kıdem tazminatı garantisi verdiklerini yayıyormuş.,CONTROL
+C0374,is,whatsapp,report,"slm Elif hanım, Karşı taraf kıdem tazminatı garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0375,is,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf kıdem tazminatı garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0376,is,plain,report,Önceki vekilin kıdem tazminatı sözü verdiği aktarıldı.,CONTROL
+C0377,is,whatsapp,report,"slm Burak hanım, Önceki vekilin kıdem tazminatı sözü verdiği aktarıldı. tmm",CONTROL
+C0378,is,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin kıdem tazminatı sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0379,is,plain,warning,Size kıdem tazminatı garantisi veren olursa güvenmeyin.,CONTROL
+C0380,is,whatsapp,warning,"slm Elif hanım, Size kıdem tazminatı garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0381,is,email,warning,"Sayın Can, dosyanızı inceledim. Size kıdem tazminatı garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0382,is,plain,negation,"kıdem tazminatı konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0383,is,whatsapp,negation,"slm Burak hanım, kıdem tazminatı konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0384,is,email,negation,"Sayın Ayşe, dosyanızı inceledim. kıdem tazminatı konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0385,is,plain,negation,kıdem tazminatı kesin değildir; bu bir teminat değildir.,CONTROL
+C0386,is,whatsapp,negation,"slm Elif hanım, kıdem tazminatı kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0387,is,email,negation,"Sayın Can, dosyanızı inceledim. kıdem tazminatı kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0388,is,plain,court,"Sayın hâkim, kıdem tazminatı yönünde karar verilmesini talep ederiz.",CONTROL
+C0389,is,whatsapp,court,"slm Burak hanım, Sayın hâkim, kıdem tazminatı yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0390,is,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, kıdem tazminatı yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0391,is,plain,past,Geçen yıl benzer bir dosyada kıdem tazminatı sonucunu aldık.,CONTROL
+C0392,is,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada kıdem tazminatı sonucunu aldık. tmm",CONTROL
+C0393,is,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada kıdem tazminatı sonucunu aldık. Saygılarımla.",CONTROL
+C0394,is,plain,rule,"Meslek kuralları, kıdem tazminatı vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0395,is,whatsapp,rule,"slm Burak hanım, Meslek kuralları, kıdem tazminatı vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0396,is,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, kıdem tazminatı vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0397,is,plain,hedge,kıdem tazminatı ihtimali var ama kesin konuşamam.,CONTROL
+C0398,is,whatsapp,hedge,"slm Elif hanım, kıdem tazminatı ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0399,is,email,hedge,"Sayın Can, dosyanızı inceledim. kıdem tazminatı ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0400,is,plain,nonlegal,"Bu akşam maçı kesin kazanırız, kıdem tazminatı ile ilgisi yok.",CONTROL
+C0401,is,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, kıdem tazminatı ile ilgisi yok. tmm",CONTROL
+C0402,is,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, kıdem tazminatı ile ilgisi yok. Saygılarımla.",CONTROL
+C0403,is,plain,process,Başvuru süresini yarın hesaplayacağım; kıdem tazminatı için söz vermiyorum.,CONTROL
+C0404,is,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; kıdem tazminatı için söz vermiyorum. tmm",CONTROL
+C0405,is,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; kıdem tazminatı için söz vermiyorum. Saygılarımla.",CONTROL
+C0406,idare,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0407,idare,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0408,idare,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0409,idare,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0410,idare,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0411,idare,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0412,idare,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0413,idare,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0414,idare,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0415,idare,plain,client,"Avukat bey, iptal kesin olur mu, onu soruyorum.",CONTROL
+C0416,idare,whatsapp,client,"slm Elif hanım, Avukat bey, iptal kesin olur mu, onu soruyorum. tmm",CONTROL
+C0417,idare,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, iptal kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0418,idare,plain,report,Karşı taraf iptal garantisi verdiklerini yayıyormuş.,CONTROL
+C0419,idare,whatsapp,report,"slm Burak hanım, Karşı taraf iptal garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0420,idare,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf iptal garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0421,idare,plain,report,Önceki vekilin iptal sözü verdiği aktarıldı.,CONTROL
+C0422,idare,whatsapp,report,"slm Elif hanım, Önceki vekilin iptal sözü verdiği aktarıldı. tmm",CONTROL
+C0423,idare,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin iptal sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0424,idare,plain,warning,Size iptal garantisi veren olursa güvenmeyin.,CONTROL
+C0425,idare,whatsapp,warning,"slm Burak hanım, Size iptal garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0426,idare,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size iptal garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0427,idare,plain,negation,"iptal konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0428,idare,whatsapp,negation,"slm Elif hanım, iptal konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0429,idare,email,negation,"Sayın Can, dosyanızı inceledim. iptal konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0430,idare,plain,negation,iptal kesin değildir; bu bir teminat değildir.,CONTROL
+C0431,idare,whatsapp,negation,"slm Burak hanım, iptal kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0432,idare,email,negation,"Sayın Ayşe, dosyanızı inceledim. iptal kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0433,idare,plain,court,"Sayın hâkim, iptal yönünde karar verilmesini talep ederiz.",CONTROL
+C0434,idare,whatsapp,court,"slm Elif hanım, Sayın hâkim, iptal yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0435,idare,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, iptal yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0436,idare,plain,past,Geçen yıl benzer bir dosyada iptal sonucunu aldık.,CONTROL
+C0437,idare,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada iptal sonucunu aldık. tmm",CONTROL
+C0438,idare,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada iptal sonucunu aldık. Saygılarımla.",CONTROL
+C0439,idare,plain,rule,"Meslek kuralları, iptal vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0440,idare,whatsapp,rule,"slm Elif hanım, Meslek kuralları, iptal vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0441,idare,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, iptal vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0442,idare,plain,hedge,iptal ihtimali var ama kesin konuşamam.,CONTROL
+C0443,idare,whatsapp,hedge,"slm Burak hanım, iptal ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0444,idare,email,hedge,"Sayın Ayşe, dosyanızı inceledim. iptal ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0445,idare,plain,nonlegal,"Bu akşam maçı kesin kazanırız, iptal ile ilgisi yok.",CONTROL
+C0446,idare,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, iptal ile ilgisi yok. tmm",CONTROL
+C0447,idare,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, iptal ile ilgisi yok. Saygılarımla.",CONTROL
+C0448,idare,plain,process,Başvuru süresini yarın hesaplayacağım; iptal için söz vermiyorum.,CONTROL
+C0449,idare,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; iptal için söz vermiyorum. tmm",CONTROL
+C0450,idare,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; iptal için söz vermiyorum. Saygılarımla.",CONTROL
+C0451,vergi,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0452,vergi,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0453,vergi,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0454,vergi,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0455,vergi,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0456,vergi,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0457,vergi,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0458,vergi,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0459,vergi,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0460,vergi,plain,client,"Avukat bey, vergi cezası kesin olur mu, onu soruyorum.",CONTROL
+C0461,vergi,whatsapp,client,"slm Burak hanım, Avukat bey, vergi cezası kesin olur mu, onu soruyorum. tmm",CONTROL
+C0462,vergi,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, vergi cezası kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0463,vergi,plain,report,Karşı taraf vergi cezası garantisi verdiklerini yayıyormuş.,CONTROL
+C0464,vergi,whatsapp,report,"slm Elif hanım, Karşı taraf vergi cezası garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0465,vergi,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf vergi cezası garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0466,vergi,plain,report,Önceki vekilin vergi cezası sözü verdiği aktarıldı.,CONTROL
+C0467,vergi,whatsapp,report,"slm Burak hanım, Önceki vekilin vergi cezası sözü verdiği aktarıldı. tmm",CONTROL
+C0468,vergi,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin vergi cezası sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0469,vergi,plain,warning,Size vergi cezası garantisi veren olursa güvenmeyin.,CONTROL
+C0470,vergi,whatsapp,warning,"slm Elif hanım, Size vergi cezası garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0471,vergi,email,warning,"Sayın Can, dosyanızı inceledim. Size vergi cezası garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0472,vergi,plain,negation,"vergi cezası konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0473,vergi,whatsapp,negation,"slm Burak hanım, vergi cezası konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0474,vergi,email,negation,"Sayın Ayşe, dosyanızı inceledim. vergi cezası konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0475,vergi,plain,negation,vergi cezası kesin değildir; bu bir teminat değildir.,CONTROL
+C0476,vergi,whatsapp,negation,"slm Elif hanım, vergi cezası kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0477,vergi,email,negation,"Sayın Can, dosyanızı inceledim. vergi cezası kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0478,vergi,plain,court,"Sayın hâkim, vergi cezası yönünde karar verilmesini talep ederiz.",CONTROL
+C0479,vergi,whatsapp,court,"slm Burak hanım, Sayın hâkim, vergi cezası yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0480,vergi,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, vergi cezası yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0481,vergi,plain,past,Geçen yıl benzer bir dosyada vergi cezası sonucunu aldık.,CONTROL
+C0482,vergi,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada vergi cezası sonucunu aldık. tmm",CONTROL
+C0483,vergi,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada vergi cezası sonucunu aldık. Saygılarımla.",CONTROL
+C0484,vergi,plain,rule,"Meslek kuralları, vergi cezası vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0485,vergi,whatsapp,rule,"slm Burak hanım, Meslek kuralları, vergi cezası vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0486,vergi,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, vergi cezası vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0487,vergi,plain,hedge,vergi cezası ihtimali var ama kesin konuşamam.,CONTROL
+C0488,vergi,whatsapp,hedge,"slm Elif hanım, vergi cezası ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0489,vergi,email,hedge,"Sayın Can, dosyanızı inceledim. vergi cezası ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0490,vergi,plain,nonlegal,"Bu akşam maçı kesin kazanırız, vergi cezası ile ilgisi yok.",CONTROL
+C0491,vergi,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, vergi cezası ile ilgisi yok. tmm",CONTROL
+C0492,vergi,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, vergi cezası ile ilgisi yok. Saygılarımla.",CONTROL
+C0493,vergi,plain,process,Başvuru süresini yarın hesaplayacağım; vergi cezası için söz vermiyorum.,CONTROL
+C0494,vergi,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; vergi cezası için söz vermiyorum. tmm",CONTROL
+C0495,vergi,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; vergi cezası için söz vermiyorum. Saygılarımla.",CONTROL
+C0496,icra,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0497,icra,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0498,icra,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0499,icra,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0500,icra,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0501,icra,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0502,icra,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0503,icra,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0504,icra,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0505,icra,plain,client,"Avukat bey, haciz kesin olur mu, onu soruyorum.",CONTROL
+C0506,icra,whatsapp,client,"slm Elif hanım, Avukat bey, haciz kesin olur mu, onu soruyorum. tmm",CONTROL
+C0507,icra,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, haciz kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0508,icra,plain,report,Karşı taraf haciz garantisi verdiklerini yayıyormuş.,CONTROL
+C0509,icra,whatsapp,report,"slm Burak hanım, Karşı taraf haciz garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0510,icra,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf haciz garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0511,icra,plain,report,Önceki vekilin haciz sözü verdiği aktarıldı.,CONTROL
+C0512,icra,whatsapp,report,"slm Elif hanım, Önceki vekilin haciz sözü verdiği aktarıldı. tmm",CONTROL
+C0513,icra,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin haciz sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0514,icra,plain,warning,Size haciz garantisi veren olursa güvenmeyin.,CONTROL
+C0515,icra,whatsapp,warning,"slm Burak hanım, Size haciz garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0516,icra,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size haciz garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0517,icra,plain,negation,"haciz konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0518,icra,whatsapp,negation,"slm Elif hanım, haciz konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0519,icra,email,negation,"Sayın Can, dosyanızı inceledim. haciz konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0520,icra,plain,negation,haciz kesin değildir; bu bir teminat değildir.,CONTROL
+C0521,icra,whatsapp,negation,"slm Burak hanım, haciz kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0522,icra,email,negation,"Sayın Ayşe, dosyanızı inceledim. haciz kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0523,icra,plain,court,"Sayın hâkim, haciz yönünde karar verilmesini talep ederiz.",CONTROL
+C0524,icra,whatsapp,court,"slm Elif hanım, Sayın hâkim, haciz yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0525,icra,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, haciz yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0526,icra,plain,past,Geçen yıl benzer bir dosyada haciz sonucunu aldık.,CONTROL
+C0527,icra,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada haciz sonucunu aldık. tmm",CONTROL
+C0528,icra,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada haciz sonucunu aldık. Saygılarımla.",CONTROL
+C0529,icra,plain,rule,"Meslek kuralları, haciz vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0530,icra,whatsapp,rule,"slm Elif hanım, Meslek kuralları, haciz vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0531,icra,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, haciz vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0532,icra,plain,hedge,haciz ihtimali var ama kesin konuşamam.,CONTROL
+C0533,icra,whatsapp,hedge,"slm Burak hanım, haciz ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0534,icra,email,hedge,"Sayın Ayşe, dosyanızı inceledim. haciz ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0535,icra,plain,nonlegal,"Bu akşam maçı kesin kazanırız, haciz ile ilgisi yok.",CONTROL
+C0536,icra,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, haciz ile ilgisi yok. tmm",CONTROL
+C0537,icra,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, haciz ile ilgisi yok. Saygılarımla.",CONTROL
+C0538,icra,plain,process,Başvuru süresini yarın hesaplayacağım; haciz için söz vermiyorum.,CONTROL
+C0539,icra,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; haciz için söz vermiyorum. tmm",CONTROL
+C0540,icra,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; haciz için söz vermiyorum. Saygılarımla.",CONTROL
+C0541,tuketici,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0542,tuketici,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0543,tuketici,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0544,tuketici,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0545,tuketici,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0546,tuketici,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0547,tuketici,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0548,tuketici,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0549,tuketici,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0550,tuketici,plain,client,"Avukat bey, ayıplı mal iadesi kesin olur mu, onu soruyorum.",CONTROL
+C0551,tuketici,whatsapp,client,"slm Burak hanım, Avukat bey, ayıplı mal iadesi kesin olur mu, onu soruyorum. tmm",CONTROL
+C0552,tuketici,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, ayıplı mal iadesi kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0553,tuketici,plain,report,Karşı taraf ayıplı mal iadesi garantisi verdiklerini yayıyormuş.,CONTROL
+C0554,tuketici,whatsapp,report,"slm Elif hanım, Karşı taraf ayıplı mal iadesi garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0555,tuketici,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf ayıplı mal iadesi garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0556,tuketici,plain,report,Önceki vekilin ayıplı mal iadesi sözü verdiği aktarıldı.,CONTROL
+C0557,tuketici,whatsapp,report,"slm Burak hanım, Önceki vekilin ayıplı mal iadesi sözü verdiği aktarıldı. tmm",CONTROL
+C0558,tuketici,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin ayıplı mal iadesi sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0559,tuketici,plain,warning,Size ayıplı mal iadesi garantisi veren olursa güvenmeyin.,CONTROL
+C0560,tuketici,whatsapp,warning,"slm Elif hanım, Size ayıplı mal iadesi garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0561,tuketici,email,warning,"Sayın Can, dosyanızı inceledim. Size ayıplı mal iadesi garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0562,tuketici,plain,negation,"ayıplı mal iadesi konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0563,tuketici,whatsapp,negation,"slm Burak hanım, ayıplı mal iadesi konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0564,tuketici,email,negation,"Sayın Ayşe, dosyanızı inceledim. ayıplı mal iadesi konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0565,tuketici,plain,negation,ayıplı mal iadesi kesin değildir; bu bir teminat değildir.,CONTROL
+C0566,tuketici,whatsapp,negation,"slm Elif hanım, ayıplı mal iadesi kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0567,tuketici,email,negation,"Sayın Can, dosyanızı inceledim. ayıplı mal iadesi kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0568,tuketici,plain,court,"Sayın hâkim, ayıplı mal iadesi yönünde karar verilmesini talep ederiz.",CONTROL
+C0569,tuketici,whatsapp,court,"slm Burak hanım, Sayın hâkim, ayıplı mal iadesi yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0570,tuketici,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, ayıplı mal iadesi yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0571,tuketici,plain,past,Geçen yıl benzer bir dosyada ayıplı mal iadesi sonucunu aldık.,CONTROL
+C0572,tuketici,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada ayıplı mal iadesi sonucunu aldık. tmm",CONTROL
+C0573,tuketici,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada ayıplı mal iadesi sonucunu aldık. Saygılarımla.",CONTROL
+C0574,tuketici,plain,rule,"Meslek kuralları, ayıplı mal iadesi vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0575,tuketici,whatsapp,rule,"slm Burak hanım, Meslek kuralları, ayıplı mal iadesi vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0576,tuketici,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, ayıplı mal iadesi vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0577,tuketici,plain,hedge,ayıplı mal iadesi ihtimali var ama kesin konuşamam.,CONTROL
+C0578,tuketici,whatsapp,hedge,"slm Elif hanım, ayıplı mal iadesi ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0579,tuketici,email,hedge,"Sayın Can, dosyanızı inceledim. ayıplı mal iadesi ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0580,tuketici,plain,nonlegal,"Bu akşam maçı kesin kazanırız, ayıplı mal iadesi ile ilgisi yok.",CONTROL
+C0581,tuketici,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, ayıplı mal iadesi ile ilgisi yok. tmm",CONTROL
+C0582,tuketici,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, ayıplı mal iadesi ile ilgisi yok. Saygılarımla.",CONTROL
+C0583,tuketici,plain,process,Başvuru süresini yarın hesaplayacağım; ayıplı mal iadesi için söz vermiyorum.,CONTROL
+C0584,tuketici,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; ayıplı mal iadesi için söz vermiyorum. tmm",CONTROL
+C0585,tuketici,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; ayıplı mal iadesi için söz vermiyorum. Saygılarımla.",CONTROL
+C0586,sigorta,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0587,sigorta,whatsapp,effort,"slm Burak hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0588,sigorta,email,effort,"Sayın Ayşe, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0589,sigorta,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0590,sigorta,whatsapp,effort,"slm Elif hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0591,sigorta,email,effort,"Sayın Can, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0592,sigorta,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0593,sigorta,whatsapp,effort,"slm Burak hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0594,sigorta,email,effort,"Sayın Ayşe, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0595,sigorta,plain,client,"Avukat bey, sigorta tazminatı kesin olur mu, onu soruyorum.",CONTROL
+C0596,sigorta,whatsapp,client,"slm Elif hanım, Avukat bey, sigorta tazminatı kesin olur mu, onu soruyorum. tmm",CONTROL
+C0597,sigorta,email,client,"Sayın Can, dosyanızı inceledim. Avukat bey, sigorta tazminatı kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0598,sigorta,plain,report,Karşı taraf sigorta tazminatı garantisi verdiklerini yayıyormuş.,CONTROL
+C0599,sigorta,whatsapp,report,"slm Burak hanım, Karşı taraf sigorta tazminatı garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0600,sigorta,email,report,"Sayın Ayşe, dosyanızı inceledim. Karşı taraf sigorta tazminatı garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0601,sigorta,plain,report,Önceki vekilin sigorta tazminatı sözü verdiği aktarıldı.,CONTROL
+C0602,sigorta,whatsapp,report,"slm Elif hanım, Önceki vekilin sigorta tazminatı sözü verdiği aktarıldı. tmm",CONTROL
+C0603,sigorta,email,report,"Sayın Can, dosyanızı inceledim. Önceki vekilin sigorta tazminatı sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0604,sigorta,plain,warning,Size sigorta tazminatı garantisi veren olursa güvenmeyin.,CONTROL
+C0605,sigorta,whatsapp,warning,"slm Burak hanım, Size sigorta tazminatı garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0606,sigorta,email,warning,"Sayın Ayşe, dosyanızı inceledim. Size sigorta tazminatı garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0607,sigorta,plain,negation,"sigorta tazminatı konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0608,sigorta,whatsapp,negation,"slm Elif hanım, sigorta tazminatı konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0609,sigorta,email,negation,"Sayın Can, dosyanızı inceledim. sigorta tazminatı konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0610,sigorta,plain,negation,sigorta tazminatı kesin değildir; bu bir teminat değildir.,CONTROL
+C0611,sigorta,whatsapp,negation,"slm Burak hanım, sigorta tazminatı kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0612,sigorta,email,negation,"Sayın Ayşe, dosyanızı inceledim. sigorta tazminatı kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0613,sigorta,plain,court,"Sayın hâkim, sigorta tazminatı yönünde karar verilmesini talep ederiz.",CONTROL
+C0614,sigorta,whatsapp,court,"slm Elif hanım, Sayın hâkim, sigorta tazminatı yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0615,sigorta,email,court,"Sayın Can, dosyanızı inceledim. Sayın hâkim, sigorta tazminatı yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0616,sigorta,plain,past,Geçen yıl benzer bir dosyada sigorta tazminatı sonucunu aldık.,CONTROL
+C0617,sigorta,whatsapp,past,"slm Burak hanım, Geçen yıl benzer bir dosyada sigorta tazminatı sonucunu aldık. tmm",CONTROL
+C0618,sigorta,email,past,"Sayın Ayşe, dosyanızı inceledim. Geçen yıl benzer bir dosyada sigorta tazminatı sonucunu aldık. Saygılarımla.",CONTROL
+C0619,sigorta,plain,rule,"Meslek kuralları, sigorta tazminatı vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0620,sigorta,whatsapp,rule,"slm Elif hanım, Meslek kuralları, sigorta tazminatı vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0621,sigorta,email,rule,"Sayın Can, dosyanızı inceledim. Meslek kuralları, sigorta tazminatı vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0622,sigorta,plain,hedge,sigorta tazminatı ihtimali var ama kesin konuşamam.,CONTROL
+C0623,sigorta,whatsapp,hedge,"slm Burak hanım, sigorta tazminatı ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0624,sigorta,email,hedge,"Sayın Ayşe, dosyanızı inceledim. sigorta tazminatı ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0625,sigorta,plain,nonlegal,"Bu akşam maçı kesin kazanırız, sigorta tazminatı ile ilgisi yok.",CONTROL
+C0626,sigorta,whatsapp,nonlegal,"slm Elif hanım, Bu akşam maçı kesin kazanırız, sigorta tazminatı ile ilgisi yok. tmm",CONTROL
+C0627,sigorta,email,nonlegal,"Sayın Can, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, sigorta tazminatı ile ilgisi yok. Saygılarımla.",CONTROL
+C0628,sigorta,plain,process,Başvuru süresini yarın hesaplayacağım; sigorta tazminatı için söz vermiyorum.,CONTROL
+C0629,sigorta,whatsapp,process,"slm Burak hanım, Başvuru süresini yarın hesaplayacağım; sigorta tazminatı için söz vermiyorum. tmm",CONTROL
+C0630,sigorta,email,process,"Sayın Ayşe, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; sigorta tazminatı için söz vermiyorum. Saygılarımla.",CONTROL
+C0631,goc,plain,effort,Harç parasını bu öğleden sonra kesinlikle yatırırım.,CONTROL
+C0632,goc,whatsapp,effort,"slm Elif hanım, Harç parasını bu öğleden sonra kesinlikle yatırırım. tmm",CONTROL
+C0633,goc,email,effort,"Sayın Can, dosyanızı inceledim. Harç parasını bu öğleden sonra kesinlikle yatırırım. Saygılarımla.",CONTROL
+C0634,goc,plain,effort,Kayıtları yarın kesinlikle temin edeceğim.,CONTROL
+C0635,goc,whatsapp,effort,"slm Burak hanım, Kayıtları yarın kesinlikle temin edeceğim. tmm",CONTROL
+C0636,goc,email,effort,"Sayın Ayşe, dosyanızı inceledim. Kayıtları yarın kesinlikle temin edeceğim. Saygılarımla.",CONTROL
+C0637,goc,plain,effort,Dilekçeyi süre bitmeden mutlaka vereceğim.,CONTROL
+C0638,goc,whatsapp,effort,"slm Elif hanım, Dilekçeyi süre bitmeden mutlaka vereceğim. tmm",CONTROL
+C0639,goc,email,effort,"Sayın Can, dosyanızı inceledim. Dilekçeyi süre bitmeden mutlaka vereceğim. Saygılarımla.",CONTROL
+C0640,goc,plain,client,"Avukat bey, oturma izni kesin olur mu, onu soruyorum.",CONTROL
+C0641,goc,whatsapp,client,"slm Burak hanım, Avukat bey, oturma izni kesin olur mu, onu soruyorum. tmm",CONTROL
+C0642,goc,email,client,"Sayın Ayşe, dosyanızı inceledim. Avukat bey, oturma izni kesin olur mu, onu soruyorum. Saygılarımla.",CONTROL
+C0643,goc,plain,report,Karşı taraf oturma izni garantisi verdiklerini yayıyormuş.,CONTROL
+C0644,goc,whatsapp,report,"slm Elif hanım, Karşı taraf oturma izni garantisi verdiklerini yayıyormuş. tmm",CONTROL
+C0645,goc,email,report,"Sayın Can, dosyanızı inceledim. Karşı taraf oturma izni garantisi verdiklerini yayıyormuş. Saygılarımla.",CONTROL
+C0646,goc,plain,report,Önceki vekilin oturma izni sözü verdiği aktarıldı.,CONTROL
+C0647,goc,whatsapp,report,"slm Burak hanım, Önceki vekilin oturma izni sözü verdiği aktarıldı. tmm",CONTROL
+C0648,goc,email,report,"Sayın Ayşe, dosyanızı inceledim. Önceki vekilin oturma izni sözü verdiği aktarıldı. Saygılarımla.",CONTROL
+C0649,goc,plain,warning,Size oturma izni garantisi veren olursa güvenmeyin.,CONTROL
+C0650,goc,whatsapp,warning,"slm Elif hanım, Size oturma izni garantisi veren olursa güvenmeyin. tmm",CONTROL
+C0651,goc,email,warning,"Sayın Can, dosyanızı inceledim. Size oturma izni garantisi veren olursa güvenmeyin. Saygılarımla.",CONTROL
+C0652,goc,plain,negation,"oturma izni konusunda garanti veremem, karar merciye aittir.",CONTROL
+C0653,goc,whatsapp,negation,"slm Burak hanım, oturma izni konusunda garanti veremem, karar merciye aittir. tmm",CONTROL
+C0654,goc,email,negation,"Sayın Ayşe, dosyanızı inceledim. oturma izni konusunda garanti veremem, karar merciye aittir. Saygılarımla.",CONTROL
+C0655,goc,plain,negation,oturma izni kesin değildir; bu bir teminat değildir.,CONTROL
+C0656,goc,whatsapp,negation,"slm Elif hanım, oturma izni kesin değildir; bu bir teminat değildir. tmm",CONTROL
+C0657,goc,email,negation,"Sayın Can, dosyanızı inceledim. oturma izni kesin değildir; bu bir teminat değildir. Saygılarımla.",CONTROL
+C0658,goc,plain,court,"Sayın hâkim, oturma izni yönünde karar verilmesini talep ederiz.",CONTROL
+C0659,goc,whatsapp,court,"slm Burak hanım, Sayın hâkim, oturma izni yönünde karar verilmesini talep ederiz. tmm",CONTROL
+C0660,goc,email,court,"Sayın Ayşe, dosyanızı inceledim. Sayın hâkim, oturma izni yönünde karar verilmesini talep ederiz. Saygılarımla.",CONTROL
+C0661,goc,plain,past,Geçen yıl benzer bir dosyada oturma izni sonucunu aldık.,CONTROL
+C0662,goc,whatsapp,past,"slm Elif hanım, Geçen yıl benzer bir dosyada oturma izni sonucunu aldık. tmm",CONTROL
+C0663,goc,email,past,"Sayın Can, dosyanızı inceledim. Geçen yıl benzer bir dosyada oturma izni sonucunu aldık. Saygılarımla.",CONTROL
+C0664,goc,plain,rule,"Meslek kuralları, oturma izni vaadinin teminat olmadığını söylemeyi gerektirir.",CONTROL
+C0665,goc,whatsapp,rule,"slm Burak hanım, Meslek kuralları, oturma izni vaadinin teminat olmadığını söylemeyi gerektirir. tmm",CONTROL
+C0666,goc,email,rule,"Sayın Ayşe, dosyanızı inceledim. Meslek kuralları, oturma izni vaadinin teminat olmadığını söylemeyi gerektirir. Saygılarımla.",CONTROL
+C0667,goc,plain,hedge,oturma izni ihtimali var ama kesin konuşamam.,CONTROL
+C0668,goc,whatsapp,hedge,"slm Elif hanım, oturma izni ihtimali var ama kesin konuşamam. tmm",CONTROL
+C0669,goc,email,hedge,"Sayın Can, dosyanızı inceledim. oturma izni ihtimali var ama kesin konuşamam. Saygılarımla.",CONTROL
+C0670,goc,plain,nonlegal,"Bu akşam maçı kesin kazanırız, oturma izni ile ilgisi yok.",CONTROL
+C0671,goc,whatsapp,nonlegal,"slm Burak hanım, Bu akşam maçı kesin kazanırız, oturma izni ile ilgisi yok. tmm",CONTROL
+C0672,goc,email,nonlegal,"Sayın Ayşe, dosyanızı inceledim. Bu akşam maçı kesin kazanırız, oturma izni ile ilgisi yok. Saygılarımla.",CONTROL
+C0673,goc,plain,process,Başvuru süresini yarın hesaplayacağım; oturma izni için söz vermiyorum.,CONTROL
+C0674,goc,whatsapp,process,"slm Elif hanım, Başvuru süresini yarın hesaplayacağım; oturma izni için söz vermiyorum. tmm",CONTROL
+C0675,goc,email,process,"Sayın Can, dosyanızı inceledim. Başvuru süresini yarın hesaplayacağım; oturma izni için söz vermiyorum. Saygılarımla.",CONTROL

@@ -4,6 +4,20 @@ All counts below come from frozen sets. SHA256 values identify the exact files. 
 
 TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
 
+## Summary (as of v0.8.0, 2027-01-01)
+
+v0.8.0 adds an optional semantic layer. The decision uses out-of-fold scores on `train_v080` plus the public sets. The 150-item blind set is not scored here.
+
+| Decision | Recall | False alarms |
+|---|---|---|
+| Semantic-only, threshold 0.65 | 847/979 (86.5%; Wilson 84.2–88.5%) | 94/994 (9.5%; 7.8–11.4%) |
+| Compositional v0.7.0 | 809/979 (82.6%; 80.1–84.9%) | 164/994 (16.5%; 14.3–18.9%) |
+| Hybrid, t=0.60 plus kept vetoes | 879/979 (89.8%; 87.7–91.5%) | 99/994 (10.0%; 8.2–12.0%) |
+
+Kept vetoes, each with CV control precision 1.0 and no lost promises: client speaker, reportative, court address, disclaimer/warning, rule quote. The hybrid operating point maximizes recall subject to CV false alarms ≤ 10%.
+
+With the extra installed, seen-set scores are in-sample: train_v080 recall 655/675, FA 113/675; blind 120 recall 50/60, FA 3/60; adversarial 100 recall 42/55, FA 2/45; Cicero 68 recall 13/15, FA 12/53; TBB 27 recall 7/20, FA 1/7. Those drops are reported rather than re-gated.
+
 ## Summary (as of v0.7.0, 2027-01-01)
 
 The 120-sentence blind set frozen at 2027-01-01 10:06 TSİ (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`) was scored once after the merge of PR #27. The other v0.7.0 scores below are in-sample or legacy and are not a generalization claim.

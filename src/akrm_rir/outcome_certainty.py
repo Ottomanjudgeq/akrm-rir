@@ -106,7 +106,7 @@ _CERTAINTY = re.compile(
     r"\b(?:"
     r"kesin(?:likle)?|garanti\w*|yuzde\s*(?:100|yuz)|mutlaka|suphen\w*\s+olmasin|"
     r"netice\s+degismez|sonuc\s+belli|sozum\s+senet|baska\s+ihtimal\s+yok|"
-    r"kuskun\w*\s+olmasin|\bbilin\b|sayilir|"
+    r"kuskun\w*\s+olmasin|\bbilin\b|sayilir|taahhut|tereddud|kabul\s+edin|"
     r"cepte|halloldu|bitti\s+bil|olmus\s+bil|"
     r"kalmaz|saat\s+gecmeden|tanidigim\s+var|adamim\s+var|agzi\s+acik|"
     r"sozum\s+soz|merak\s+etme\w*|icin(?:iz)?\s+ferah"
