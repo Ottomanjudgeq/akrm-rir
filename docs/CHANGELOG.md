@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — blind-test results
+
+- [Blind 160](../results/blind_160/): v0.7.0 recall 36/80, FA 21/80; v0.8.1 (`ad8e695`) recall 49/80 [50.3–71.2%], FA 17/80 (21.25%). Failed the preregistered FA ≤ 20% app rule by one item; the app stays on v0.7.0.
+- [Blind 150](../results/blind_150/): v0.7.0 recall 42/75, FA 17/75; v0.8.0 recall 67/75, FA 52/75 (unusable); union recall 71/75, FA 54/75.
+
 ## 0.8.1 — 2027-01-01
 
 **Türkçe:** v0.8.1, anlamsal katmanın kısa dolgu cümleleri ve süreç taahhütleri üzerindeki yanlış alarmlarını keser. Avukatın disiplin anlatısındaki kendi sözü vaat sayılır. 150 maddelik eski kör set yakılmıştır ve bu sürümde skorlanmamıştır.

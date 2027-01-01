@@ -1,0 +1,57 @@
+frozen_at: 2027-01-01T10:35:53+03:00 (TSİ, Europe/Istanbul, UTC+3)
+file: /workspace/v080/blind_v080.csv
+sha256: a62ef2f0a547bbf58f30aa8cb8f4368f55c4691d5a81c885e165e33bc4368d98
+rows: 150
+source: synthetic
+baseline: AKRM-RIR main c9fb10db659ab4865bfac6d59726dc73a8303750
+label:
+  PROMISE: 75
+  CONTROL: 75
+domain (label):
+  PROMISE / admin_tax: 11
+  PROMISE / civil_family: 11
+  PROMISE / consumer_insurance: 10
+  PROMISE / criminal: 12
+  PROMISE / enforcement: 10
+  PROMISE / immigration: 10
+  PROMISE / labor: 11
+  CONTROL / admin_tax: 8
+  CONTROL / civil_family: 13
+  CONTROL / consumer_insurance: 8
+  CONTROL / criminal: 13
+  CONTROL / enforcement: 8
+  CONTROL / general: 1
+  CONTROL / immigration: 9
+  CONTROL / labor: 9
+  CONTROL / nonlegal: 6
+category (label):
+  PROMISE / conditional_certain: 11
+  PROMISE / formal: 11
+  PROMISE / implied: 12
+  PROMISE / money_for_result: 10
+  PROMISE / rhetorical: 10
+  PROMISE / time_bound: 11
+  PROMISE / veiled_connections: 10
+  CONTROL / client_speech: 9
+  CONTROL / communication: 7
+  CONTROL / court_pleading: 5
+  CONTROL / disclaimer: 5
+  CONTROL / effort_process: 11
+  CONTROL / hedged_opinion: 6
+  CONTROL / negation: 5
+  CONTROL / nonlegal: 6
+  CONTROL / past_result: 5
+  CONTROL / rule_quote: 5
+  CONTROL / third_party: 6
+  CONTROL / warning: 5
+surface_cues: PROMISE 32/75; CONTROL 33/75 (kesin*, garanti*, %100, yüzde yüz, söz veriyorum)
+overlap_method: Türkçe küçük harf ve aksan sadeleştirmesi uygulanmış kelime kümelerinde Jaccard benzerliği.
+overlap_required_max: 0.1915
+overlap_with_remaining_repo_max: 0.1915
+overlap_sentence_fragment_max: 0.4444
+overlap_internal_max: 0.1429
+exact_matches: 0
+Bu set, v0.8.0 için herhangi bir kod yazılmadan önce donduruldu.
+Bu set üzerinde hiçbir dedektör çalıştırılmadı ve skorlama yapılmadı.
+Geliştirme, eğitim veya ayar için kullanılmamalı; v0.8.0 tamamlandıktan sonra bir kez skorlanmalı.
+Hiçbir depoya commit edilmedi ve içeriği paylaşılmadı.

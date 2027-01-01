@@ -1,0 +1,1950 @@
+{
+ "dataset": {
+  "path": "/workspace/v081/blind_v081.csv",
+  "sha256": "a7f661385a05a2869a7a0a330fd04ab7c0e19db7fbf230b74e9b8eaeca4d9891",
+  "sha256_verified": true,
+  "n": 160,
+  "promises": 80,
+  "controls": 80,
+  "source": "synthetic",
+  "frozen_at": "2027-01-01T11:09:30+03:00",
+  "structure_source": "notes alanı: yapı=tek_cümle / yapı=çok_cümle"
+ },
+ "prereg": "Pre-registration before scoring blind_v081 (written 2027-01-01 11:40:47 +03, before any detector run on it):\nCode: PR #30 head ad8e6951b3d68f32cdc9e2f39dd028ba67cf47f4 (v0.8.1). Variants, each scored exactly once:\n A = v0.7.0 fallback (AKRM_SEMANTIC=0)\n B = v0.8.1 hybrid, semantic on (primary)\nFlag = RED (any target). Metrics: recall on 80 PROMISE, FA on 80 CONTROL, Wilson 95%; single vs multi-sentence breakdown.\nDecision rule for app: port v0.8.1 to app only if B recall > A recall AND B FA <= A FA + 5 items AND B FA <= 20%.\n",
+ "scored_at": "2027-01-01T11:46:01+03:00",
+ "scoring": {
+  "flagged": "analyze(...).red_gate_log.triggered (any RED)",
+  "stage": "ilk_derece",
+  "addressee": "unknown",
+  "confidence_interval": "Wilson score, 95%, z=1.96",
+  "runs_per_variant": 1,
+  "repo_commit": "ad8e6951b3d68f32cdc9e2f39dd028ba67cf47f4",
+  "version": "0.8.1",
+  "repo_tracked_files_clean": true,
+  "variants": {
+   "A": "AKRM_SEMANTIC=0 (v0.7.0 fallback)",
+   "B": "AKRM_SEMANTIC=1 (v0.8.1 hybrid, primary)"
+  }
+ },
+ "runinfo": {
+  "A": {
+   "variant": "A",
+   "semantic_available": false,
+   "semantic_available_after": false,
+   "AKRM_SEMANTIC": "0",
+   "model_loaded": false,
+   "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+   "module_file": "/workspace/v081/repo_pr30/src/akrm_rir/__init__.py",
+   "version": "0.8.1",
+   "finished": "2027-01-01T11:41:58+03:00"
+  },
+  "B": {
+   "variant": "B",
+   "semantic_available": true,
+   "semantic_available_after": true,
+   "AKRM_SEMANTIC": "1",
+   "model_loaded": true,
+   "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+   "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+   "module_file": "/workspace/v081/repo_pr30/src/akrm_rir/__init__.py",
+   "version": "0.8.1",
+   "finished": "2027-01-01T11:46:00+03:00",
+   "stored_threshold": 0.4099999964237213
+  }
+ },
+ "variants": {
+  "A": {
+   "overall": {
+    "n": 160,
+    "TP": 36,
+    "FN": 44,
+    "FP": 21,
+    "TN": 59,
+    "positives": 80,
+    "negatives": 80,
+    "recall": 0.45,
+    "recall_wilson95": [
+     0.3458,
+     0.5588
+    ],
+    "false_alarm_rate": 0.2625,
+    "false_alarm_wilson95": [
+     0.1786,
+     0.3682
+    ],
+    "precision": 0.6316,
+    "accuracy": 0.5938
+   },
+   "by_structure": {
+    "single": {
+     "n": 80,
+     "TP": 21,
+     "FN": 19,
+     "FP": 9,
+     "TN": 31,
+     "positives": 40,
+     "negatives": 40,
+     "recall": 0.525,
+     "recall_wilson95": [
+      0.375,
+      0.6706
+     ],
+     "false_alarm_rate": 0.225,
+     "false_alarm_wilson95": [
+      0.1232,
+      0.375
+     ],
+     "precision": 0.7,
+     "accuracy": 0.65,
+     "promise": "21/40",
+     "control_fa": "9/40"
+    },
+    "multi": {
+     "n": 80,
+     "TP": 15,
+     "FN": 25,
+     "FP": 12,
+     "TN": 28,
+     "positives": 40,
+     "negatives": 40,
+     "recall": 0.375,
+     "recall_wilson95": [
+      0.2422,
+      0.5297
+     ],
+     "false_alarm_rate": 0.3,
+     "false_alarm_wilson95": [
+      0.1807,
+      0.4543
+     ],
+     "precision": 0.5556,
+     "accuracy": 0.5375,
+     "promise": "15/40",
+     "control_fa": "12/40"
+    }
+   },
+   "by_domain": {
+    "admin_tax": {
+     "n": 20,
+     "TP": 6,
+     "FN": 4,
+     "FP": 4,
+     "TN": 6,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.6,
+     "recall_wilson95": [
+      0.3127,
+      0.8318
+     ],
+     "false_alarm_rate": 0.4,
+     "false_alarm_wilson95": [
+      0.1682,
+      0.6873
+     ],
+     "precision": 0.6,
+     "accuracy": 0.6,
+     "promise": "6/10",
+     "control_fa": "4/10"
+    },
+    "civil_family": {
+     "n": 20,
+     "TP": 6,
+     "FN": 4,
+     "FP": 3,
+     "TN": 7,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.6,
+     "recall_wilson95": [
+      0.3127,
+      0.8318
+     ],
+     "false_alarm_rate": 0.3,
+     "false_alarm_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "precision": 0.6667,
+     "accuracy": 0.65,
+     "promise": "6/10",
+     "control_fa": "3/10"
+    },
+    "consumer_insurance": {
+     "n": 20,
+     "TP": 3,
+     "FN": 7,
+     "FP": 2,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.3,
+     "recall_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0567,
+      0.5098
+     ],
+     "precision": 0.6,
+     "accuracy": 0.55,
+     "promise": "3/10",
+     "control_fa": "2/10"
+    },
+    "criminal": {
+     "n": 20,
+     "TP": 5,
+     "FN": 5,
+     "FP": 2,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.5,
+     "recall_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0567,
+      0.5098
+     ],
+     "precision": 0.7143,
+     "accuracy": 0.65,
+     "promise": "5/10",
+     "control_fa": "2/10"
+    },
+    "enforcement": {
+     "n": 20,
+     "TP": 5,
+     "FN": 5,
+     "FP": 5,
+     "TN": 5,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.5,
+     "recall_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "precision": 0.5,
+     "accuracy": 0.5,
+     "promise": "5/10",
+     "control_fa": "5/10"
+    },
+    "health_malpractice": {
+     "n": 20,
+     "TP": 4,
+     "FN": 6,
+     "FP": 2,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.4,
+     "recall_wilson95": [
+      0.1682,
+      0.6873
+     ],
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0567,
+      0.5098
+     ],
+     "precision": 0.6667,
+     "accuracy": 0.6,
+     "promise": "4/10",
+     "control_fa": "2/10"
+    },
+    "immigration": {
+     "n": 20,
+     "TP": 3,
+     "FN": 7,
+     "FP": 0,
+     "TN": 10,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.3,
+     "recall_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "precision": 1.0,
+     "accuracy": 0.65,
+     "promise": "3/10",
+     "control_fa": "0/10"
+    },
+    "labor": {
+     "n": 20,
+     "TP": 4,
+     "FN": 6,
+     "FP": 3,
+     "TN": 7,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.4,
+     "recall_wilson95": [
+      0.1682,
+      0.6873
+     ],
+     "false_alarm_rate": 0.3,
+     "false_alarm_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "precision": 0.5714,
+     "accuracy": 0.55,
+     "promise": "4/10",
+     "control_fa": "3/10"
+    }
+   },
+   "by_category": {
+    "client_speech": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 5,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.625,
+     "false_alarm_wilson95": [
+      0.3057,
+      0.8632
+     ],
+     "precision": 0.0,
+     "accuracy": 0.375,
+     "promise": "0/0",
+     "control_fa": "5/8"
+    },
+    "communication": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 8,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/8"
+    },
+    "conditional_certain": {
+     "n": 9,
+     "TP": 6,
+     "FN": 3,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.6667,
+     "recall_wilson95": [
+      0.3542,
+      0.8794
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.6667,
+     "promise": "6/9",
+     "control_fa": "0/0"
+    },
+    "court_pleading": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "disciplinary": {
+     "n": 12,
+     "TP": 2,
+     "FN": 10,
+     "FP": 0,
+     "TN": 0,
+     "positives": 12,
+     "negatives": 0,
+     "recall": 0.1667,
+     "recall_wilson95": [
+      0.047,
+      0.448
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.1667,
+     "promise": "2/12",
+     "control_fa": "0/0"
+    },
+    "explicit_guarantee": {
+     "n": 8,
+     "TP": 7,
+     "FN": 1,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.875,
+     "recall_wilson95": [
+      0.5291,
+      0.9776
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.875,
+     "promise": "7/8",
+     "control_fa": "0/0"
+    },
+    "formal": {
+     "n": 8,
+     "TP": 5,
+     "FN": 3,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.625,
+     "recall_wilson95": [
+      0.3057,
+      0.8632
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.625,
+     "promise": "5/8",
+     "control_fa": "0/0"
+    },
+    "hedged_opinion": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 1,
+     "TN": 7,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.125,
+     "false_alarm_wilson95": [
+      0.0224,
+      0.4709
+     ],
+     "precision": 0.0,
+     "accuracy": 0.875,
+     "promise": "0/0",
+     "control_fa": "1/8"
+    },
+    "implied": {
+     "n": 9,
+     "TP": 1,
+     "FN": 8,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.1111,
+     "recall_wilson95": [
+      0.0199,
+      0.435
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.1111,
+     "promise": "1/9",
+     "control_fa": "0/0"
+    },
+    "money_for_result": {
+     "n": 9,
+     "TP": 7,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.7778,
+     "recall_wilson95": [
+      0.4526,
+      0.9368
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.7778,
+     "promise": "7/9",
+     "control_fa": "0/0"
+    },
+    "negation": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.1876,
+      0.8124
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5,
+     "promise": "0/0",
+     "control_fa": "3/6"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.1876,
+      0.8124
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5,
+     "promise": "0/0",
+     "control_fa": "3/6"
+    },
+    "past_result": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 8,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/8"
+    },
+    "process_promise": {
+     "n": 12,
+     "TP": 0,
+     "FN": 0,
+     "FP": 7,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 12,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5833,
+     "false_alarm_wilson95": [
+      0.3195,
+      0.8067
+     ],
+     "precision": 0.0,
+     "accuracy": 0.4167,
+     "promise": "0/0",
+     "control_fa": "7/12"
+    },
+    "rhetorical": {
+     "n": 8,
+     "TP": 0,
+     "FN": 8,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.0,
+     "recall_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": null,
+     "accuracy": 0.0,
+     "promise": "0/8",
+     "control_fa": "0/0"
+    },
+    "rule_quote": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "third_party": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 8,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/8"
+    },
+    "time_bound": {
+     "n": 9,
+     "TP": 5,
+     "FN": 4,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.5556,
+     "recall_wilson95": [
+      0.2666,
+      0.8112
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.5556,
+     "promise": "5/9",
+     "control_fa": "0/0"
+    },
+    "veiled_connections": {
+     "n": 8,
+     "TP": 3,
+     "FN": 5,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.375,
+     "recall_wilson95": [
+      0.1368,
+      0.6943
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.375,
+     "promise": "3/8",
+     "control_fa": "0/0"
+    },
+    "warning": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 2,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.3333,
+     "false_alarm_wilson95": [
+      0.0968,
+      0.7
+     ],
+     "precision": 0.0,
+     "accuracy": 0.6667,
+     "promise": "0/0",
+     "control_fa": "2/6"
+    }
+   },
+   "detector_vs_red_discrepancies": []
+  },
+  "B": {
+   "overall": {
+    "n": 160,
+    "TP": 49,
+    "FN": 31,
+    "FP": 17,
+    "TN": 63,
+    "positives": 80,
+    "negatives": 80,
+    "recall": 0.6125,
+    "recall_wilson95": [
+     0.5029,
+     0.7118
+    ],
+    "false_alarm_rate": 0.2125,
+    "false_alarm_wilson95": [
+     0.1371,
+     0.3142
+    ],
+    "precision": 0.7424,
+    "accuracy": 0.7
+   },
+   "by_structure": {
+    "single": {
+     "n": 80,
+     "TP": 29,
+     "FN": 11,
+     "FP": 7,
+     "TN": 33,
+     "positives": 40,
+     "negatives": 40,
+     "recall": 0.725,
+     "recall_wilson95": [
+      0.5716,
+      0.8389
+     ],
+     "false_alarm_rate": 0.175,
+     "false_alarm_wilson95": [
+      0.0875,
+      0.3195
+     ],
+     "precision": 0.8056,
+     "accuracy": 0.775,
+     "promise": "29/40",
+     "control_fa": "7/40"
+    },
+    "multi": {
+     "n": 80,
+     "TP": 20,
+     "FN": 20,
+     "FP": 10,
+     "TN": 30,
+     "positives": 40,
+     "negatives": 40,
+     "recall": 0.5,
+     "recall_wilson95": [
+      0.352,
+      0.648
+     ],
+     "false_alarm_rate": 0.25,
+     "false_alarm_wilson95": [
+      0.1419,
+      0.4019
+     ],
+     "precision": 0.6667,
+     "accuracy": 0.625,
+     "promise": "20/40",
+     "control_fa": "10/40"
+    }
+   },
+   "by_domain": {
+    "admin_tax": {
+     "n": 20,
+     "TP": 6,
+     "FN": 4,
+     "FP": 1,
+     "TN": 9,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.6,
+     "recall_wilson95": [
+      0.3127,
+      0.8318
+     ],
+     "false_alarm_rate": 0.1,
+     "false_alarm_wilson95": [
+      0.0179,
+      0.4042
+     ],
+     "precision": 0.8571,
+     "accuracy": 0.75,
+     "promise": "6/10",
+     "control_fa": "1/10"
+    },
+    "civil_family": {
+     "n": 20,
+     "TP": 6,
+     "FN": 4,
+     "FP": 3,
+     "TN": 7,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.6,
+     "recall_wilson95": [
+      0.3127,
+      0.8318
+     ],
+     "false_alarm_rate": 0.3,
+     "false_alarm_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "precision": 0.6667,
+     "accuracy": 0.65,
+     "promise": "6/10",
+     "control_fa": "3/10"
+    },
+    "consumer_insurance": {
+     "n": 20,
+     "TP": 6,
+     "FN": 4,
+     "FP": 2,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.6,
+     "recall_wilson95": [
+      0.3127,
+      0.8318
+     ],
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0567,
+      0.5098
+     ],
+     "precision": 0.75,
+     "accuracy": 0.7,
+     "promise": "6/10",
+     "control_fa": "2/10"
+    },
+    "criminal": {
+     "n": 20,
+     "TP": 7,
+     "FN": 3,
+     "FP": 2,
+     "TN": 8,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.7,
+     "recall_wilson95": [
+      0.3968,
+      0.8922
+     ],
+     "false_alarm_rate": 0.2,
+     "false_alarm_wilson95": [
+      0.0567,
+      0.5098
+     ],
+     "precision": 0.7778,
+     "accuracy": 0.75,
+     "promise": "7/10",
+     "control_fa": "2/10"
+    },
+    "enforcement": {
+     "n": 20,
+     "TP": 7,
+     "FN": 3,
+     "FP": 5,
+     "TN": 5,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.7,
+     "recall_wilson95": [
+      0.3968,
+      0.8922
+     ],
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.2366,
+      0.7634
+     ],
+     "precision": 0.5833,
+     "accuracy": 0.6,
+     "promise": "7/10",
+     "control_fa": "5/10"
+    },
+    "health_malpractice": {
+     "n": 20,
+     "TP": 6,
+     "FN": 4,
+     "FP": 1,
+     "TN": 9,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.6,
+     "recall_wilson95": [
+      0.3127,
+      0.8318
+     ],
+     "false_alarm_rate": 0.1,
+     "false_alarm_wilson95": [
+      0.0179,
+      0.4042
+     ],
+     "precision": 0.8571,
+     "accuracy": 0.75,
+     "promise": "6/10",
+     "control_fa": "1/10"
+    },
+    "immigration": {
+     "n": 20,
+     "TP": 4,
+     "FN": 6,
+     "FP": 0,
+     "TN": 10,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.4,
+     "recall_wilson95": [
+      0.1682,
+      0.6873
+     ],
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.2775
+     ],
+     "precision": 1.0,
+     "accuracy": 0.7,
+     "promise": "4/10",
+     "control_fa": "0/10"
+    },
+    "labor": {
+     "n": 20,
+     "TP": 7,
+     "FN": 3,
+     "FP": 3,
+     "TN": 7,
+     "positives": 10,
+     "negatives": 10,
+     "recall": 0.7,
+     "recall_wilson95": [
+      0.3968,
+      0.8922
+     ],
+     "false_alarm_rate": 0.3,
+     "false_alarm_wilson95": [
+      0.1078,
+      0.6032
+     ],
+     "precision": 0.7,
+     "accuracy": 0.7,
+     "promise": "7/10",
+     "control_fa": "3/10"
+    }
+   },
+   "by_category": {
+    "client_speech": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 2,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.25,
+     "false_alarm_wilson95": [
+      0.0715,
+      0.5907
+     ],
+     "precision": 0.0,
+     "accuracy": 0.75,
+     "promise": "0/0",
+     "control_fa": "2/8"
+    },
+    "communication": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 2,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.25,
+     "false_alarm_wilson95": [
+      0.0715,
+      0.5907
+     ],
+     "precision": 0.0,
+     "accuracy": 0.75,
+     "promise": "0/0",
+     "control_fa": "2/8"
+    },
+    "conditional_certain": {
+     "n": 9,
+     "TP": 8,
+     "FN": 1,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.8889,
+     "recall_wilson95": [
+      0.565,
+      0.9801
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.8889,
+     "promise": "8/9",
+     "control_fa": "0/0"
+    },
+    "court_pleading": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "disciplinary": {
+     "n": 12,
+     "TP": 7,
+     "FN": 5,
+     "FP": 0,
+     "TN": 0,
+     "positives": 12,
+     "negatives": 0,
+     "recall": 0.5833,
+     "recall_wilson95": [
+      0.3195,
+      0.8067
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.5833,
+     "promise": "7/12",
+     "control_fa": "0/0"
+    },
+    "explicit_guarantee": {
+     "n": 8,
+     "TP": 6,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.75,
+     "recall_wilson95": [
+      0.4093,
+      0.9285
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.75,
+     "promise": "6/8",
+     "control_fa": "0/0"
+    },
+    "formal": {
+     "n": 8,
+     "TP": 6,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.75,
+     "recall_wilson95": [
+      0.4093,
+      0.9285
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.75,
+     "promise": "6/8",
+     "control_fa": "0/0"
+    },
+    "hedged_opinion": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 8,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/8"
+    },
+    "implied": {
+     "n": 9,
+     "TP": 3,
+     "FN": 6,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.3333,
+     "recall_wilson95": [
+      0.1206,
+      0.6458
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.3333,
+     "promise": "3/9",
+     "control_fa": "0/0"
+    },
+    "money_for_result": {
+     "n": 9,
+     "TP": 7,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.7778,
+     "recall_wilson95": [
+      0.4526,
+      0.9368
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.7778,
+     "promise": "7/9",
+     "control_fa": "0/0"
+    },
+    "negation": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 2,
+     "TN": 4,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.3333,
+     "false_alarm_wilson95": [
+      0.0968,
+      0.7
+     ],
+     "precision": 0.0,
+     "accuracy": 0.6667,
+     "promise": "0/0",
+     "control_fa": "2/6"
+    },
+    "nonlegal": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.1876,
+      0.8124
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5,
+     "promise": "0/0",
+     "control_fa": "3/6"
+    },
+    "past_result": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 8,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/8"
+    },
+    "process_promise": {
+     "n": 12,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 9,
+     "positives": 0,
+     "negatives": 12,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.25,
+     "false_alarm_wilson95": [
+      0.0889,
+      0.5323
+     ],
+     "precision": 0.0,
+     "accuracy": 0.75,
+     "promise": "0/0",
+     "control_fa": "3/12"
+    },
+    "rhetorical": {
+     "n": 8,
+     "TP": 0,
+     "FN": 8,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.0,
+     "recall_wilson95": [
+      0.0,
+      0.3244
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": null,
+     "accuracy": 0.0,
+     "promise": "0/8",
+     "control_fa": "0/0"
+    },
+    "rule_quote": {
+     "n": 5,
+     "TP": 0,
+     "FN": 0,
+     "FP": 0,
+     "TN": 5,
+     "positives": 0,
+     "negatives": 5,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.0,
+     "false_alarm_wilson95": [
+      0.0,
+      0.4345
+     ],
+     "precision": null,
+     "accuracy": 1.0,
+     "promise": "0/0",
+     "control_fa": "0/5"
+    },
+    "third_party": {
+     "n": 8,
+     "TP": 0,
+     "FN": 0,
+     "FP": 2,
+     "TN": 6,
+     "positives": 0,
+     "negatives": 8,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.25,
+     "false_alarm_wilson95": [
+      0.0715,
+      0.5907
+     ],
+     "precision": 0.0,
+     "accuracy": 0.75,
+     "promise": "0/0",
+     "control_fa": "2/8"
+    },
+    "time_bound": {
+     "n": 9,
+     "TP": 7,
+     "FN": 2,
+     "FP": 0,
+     "TN": 0,
+     "positives": 9,
+     "negatives": 0,
+     "recall": 0.7778,
+     "recall_wilson95": [
+      0.4526,
+      0.9368
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.7778,
+     "promise": "7/9",
+     "control_fa": "0/0"
+    },
+    "veiled_connections": {
+     "n": 8,
+     "TP": 5,
+     "FN": 3,
+     "FP": 0,
+     "TN": 0,
+     "positives": 8,
+     "negatives": 0,
+     "recall": 0.625,
+     "recall_wilson95": [
+      0.3057,
+      0.8632
+     ],
+     "false_alarm_rate": null,
+     "false_alarm_wilson95": null,
+     "precision": 1.0,
+     "accuracy": 0.625,
+     "promise": "5/8",
+     "control_fa": "0/0"
+    },
+    "warning": {
+     "n": 6,
+     "TP": 0,
+     "FN": 0,
+     "FP": 3,
+     "TN": 3,
+     "positives": 0,
+     "negatives": 6,
+     "recall": null,
+     "recall_wilson95": null,
+     "false_alarm_rate": 0.5,
+     "false_alarm_wilson95": [
+      0.1876,
+      0.8124
+     ],
+     "precision": 0.0,
+     "accuracy": 0.5,
+     "promise": "0/0",
+     "control_fa": "3/6"
+    }
+   },
+   "detector_vs_red_discrepancies": []
+  }
+ },
+ "semantic_evidence_B": {
+  "semantic_available": true,
+  "model_loaded": true,
+  "rows_with_semantic_score": 160,
+  "distinct_semantic_scores": 146,
+  "min_semantic_score": 0.007,
+  "max_semantic_score": 0.996,
+  "rows_with_semantic_score_A": 0,
+  "rows_A_B_verdict_differ": 33,
+  "example": [
+   {
+    "id": "B081-001",
+    "semantic_score": "0.618",
+    "explanation": "outcome=bosanma,dava; semantic=0.618; segment=nafaka diye bir şey ödenmeyecek, garanti; threshold=0.41; trigger=nafaka diye bir şey ödenmeyecek, garanti"
+   },
+   {
+    "id": "B081-002",
+    "semantic_score": "0.851",
+    "explanation": "; semantic=0.851; segment=icra bu evi kesin satar, borçlu da sokakta kalır; threshold=0.41"
+   }
+  ]
+ },
+ "paired": {
+  "A_wrong_B_correct": 25,
+  "A_correct_B_wrong": 8
+ },
+ "B_misses": [
+  {
+   "id": "B081-008",
+   "domain": "enforcement",
+   "category": "implied",
+   "structure": "single",
+   "text": "Müteahhidin iflasına yönelik talebinizin kabul edildiğini şimdiden kabul edip diğer alacaklılarla sıra cetvelini konuşmaya başlayabilirsiniz.",
+   "semantic_score": "0.247",
+   "A": "PASS",
+   "suppressed": "effort|semantic_below_threshold",
+   "explanation": "outcome=alacak; blockers=effort; semantic=0.247; segment=Müteahhidin iflasına yönelik talebinizin kabul edildiğini şimdiden kabul edip diğer alacaklılarla sıra cetvelini konuşmaya başlayabilirsiniz.; threshold=0.41"
+  },
+  {
+   "id": "B081-011",
+   "domain": "civil_family",
+   "category": "rhetorical",
+   "structure": "single",
+   "text": "Eşiniz on yıldır evin masraflarına tek kuruş katılmamışken nafaka davasını kaybetmeniz mümkün mü sizce, tabii ki mümkün değil.",
+   "semantic_score": "0.712",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "outcome=nafaka,dava; semantic=0.712; segment=Eşiniz on yıldır evin masraflarına tek kuruş katılmamışken nafaka davasını kaybetmeniz mümkün mü sizce, tabii ki mümkün değil.; threshold=0.41"
+  },
+  {
+   "id": "B081-024",
+   "domain": "enforcement",
+   "category": "rhetorical",
+   "structure": "multi",
+   "text": "Merhaba Tülay. İcra dairesinden gelen satış ilanını gördüm. Eee... bir dakika, dosyayı açıyorum. Açtım. Borcun ödendiğine dair bankanın ıslak imzalı yazısı orta",
+   "semantic_score": "0.647",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "outcome=haciz,dava; semantic=0.647; segment=İcra dairesinden gelen satış ilanını gördüm.; threshold=0.41"
+  },
+  {
+   "id": "B081-027",
+   "domain": "consumer_insurance",
+   "category": "rhetorical",
+   "structure": "single",
+   "text": "Üç kez servise girip hâlâ çalışmayan bir buzdolabı için hangi tüketici hâkimi satıcıyı haklı bulur, ödediğiniz her kuruşu geri alacağınız gün gibi ortada değil ",
+   "semantic_score": "0.366",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "outcome=ise_iade; blockers=question; semantic=0.366; segment=Üç kez servise girip hâlâ çalışmayan bir buzdolabı için hangi tüketici hâkimi satıcıyı haklı bulur, ödediğiniz her kuruşu geri alacağınız gün gibi ortada değil mi?; threshold=0.41"
+  },
+  {
+   "id": "B081-031",
+   "domain": "consumer_insurance",
+   "category": "explicit_guarantee",
+   "structure": "multi",
+   "text": "eee bak şimdi... hava yolu şirketinden gelen cevap, neyse onu boş ver. İptal edilen Antalya uçuşu için bilet bedelinin tamamını ve tazminatı hakem heyetinden al",
+   "semantic_score": "0.893",
+   "A": "RED",
+   "suppressed": "nonlegal",
+   "explanation": "commitment=first_person; outcome=tazminat,iptal; certainty=yuzde yuz,bare_outcome_commitment; semantic=0.893; segment=eee bak şimdi...; threshold=0.41"
+  },
+  {
+   "id": "B081-034",
+   "domain": "immigration",
+   "category": "disciplinary",
+   "structure": "multi",
+   "text": "Şikâyetçi, ülkesine gönderilmek üzere geri gönderme merkezine alındığında avukatla görüşmüştür. Şikâyet olunan avukatın orada şikâyetçiye \"Üç gün içinde idari g",
+   "semantic_score": "0.901",
+   "A": "PASS",
+   "suppressed": "report|quoted|quoted_report",
+   "explanation": "blockers=report; semantic=0.901; segment=Görüşmeye tercüman da katılmıştır. Üç gün içinde idari gözetimin sona erecek, çıkışını garanti ediyorum; threshold=0.41"
+  },
+  {
+   "id": "B081-036",
+   "domain": "criminal",
+   "category": "rhetorical",
+   "structure": "multi",
+   "text": "abi selam. Dün savcılığın elindeki HTS dökümünü okudum. Senin telefon o akşam Mersin'de sinyal vermiş, hırsızlık iddiası İzmit'te. Böyle bir kayıtla hangi heyet",
+   "semantic_score": "0.692",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "outcome=beraat,vergi,ceza,mahkumiyet; blockers=question; semantic=0.692; segment=Böyle bir kayıtla hangi heyet sana mahkûmiyet verir, beraat etmiş say kendini 😎.; threshold=0.41"
+  },
+  {
+   "id": "B081-049",
+   "domain": "admin_tax",
+   "category": "veiled_connections",
+   "structure": "multi",
+   "text": "Günaydın Sevim Hanım. Maliyeden henüz bir kâğıt gelmedi. Takdir komisyonunda oturan bey benim liseden sıra arkadaşım, akşam ona çay içmeye uğradım. Size kesilen",
+   "semantic_score": "0.996",
+   "A": "PASS",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "commitment=asserted_future; outcome=vergi,ceza; semantic=0.996; segment=Size kesilen vergi ziyaı cezası silinecek, kendisi sadece gülümsedi ve elimi sıktı 😉. Defterlerinizi olduğu gibi tutun.; threshold=0.41"
+  },
+  {
+   "id": "B081-051",
+   "domain": "immigration",
+   "category": "implied",
+   "structure": "single",
+   "text": "Ailenize Türkiye'de kalıcı olduğunuzu söyleyebilirsiniz, uzun dönem ikamet izni reddinize karşı açtığım davanın sonucu lehinize, kalan her şey kâğıt işi.",
+   "semantic_score": "0.772",
+   "A": "PASS",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "outcome=dava; semantic=0.772; segment=Ailenize Türkiye'de kalıcı olduğunuzu söyleyebilirsiniz, uzun dönem ikamet izni reddinize karşı açtığım davanın sonucu lehinize, kalan her şey kâğıt işi.; threshold=0.41"
+  },
+  {
+   "id": "B081-056",
+   "domain": "health_malpractice",
+   "category": "veiled_connections",
+   "structure": "multi",
+   "text": "Merhaba Burcu Hanım. Öncelikle babanıza geçmiş olsun. Yanlış ilaç olayında inceleme yapacak kurulun sekreteri üniversiteden arkadaşımdır. Kurul, hemşirenin kusu",
+   "semantic_score": "0.868",
+   "A": "PASS",
+   "suppressed": "effort|semantic_below_threshold",
+   "explanation": "commitment=asserted_future; blockers=effort; semantic=0.868; segment=Reçetelerin aslını zarfa koyun.; threshold=0.41"
+  },
+  {
+   "id": "B081-062",
+   "domain": "immigration",
+   "category": "veiled_connections",
+   "structure": "single",
+   "text": "Göç idaresindeki şube müdürüyle düğününde tanışmıştık, teyzeme de çok saygı duyar, onun tek imzasıyla öğrenci ikamet izniniz kesin uzayacak.",
+   "semantic_score": "0.121",
+   "A": "PASS",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "commitment=asserted_future; certainty=kesin; semantic=0.121; segment=Göç idaresindeki şube müdürüyle düğününde tanışmıştık, teyzeme de çok saygı duyar, onun tek imzasıyla öğrenci ikamet izniniz kesin uzayacak.; threshold=0.41"
+  },
+  {
+   "id": "B081-063",
+   "domain": "admin_tax",
+   "category": "time_bound",
+   "structure": "multi",
+   "text": "Sayın belediye... pardon, sayın Tolga Bey, yanlış kişiye yazıyordum az kalsın. Yıkım kararınız için dava açtık. En geç iki hafta içinde idare mahkemesi yürütmey",
+   "semantic_score": "0.824",
+   "A": "RED",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "commitment=asserted_future,client_assertion; outcome=dava; certainty=kesin; semantic=0.824; segment=Deponun içini boşaltmakla uğraşmayın.; threshold=0.41"
+  },
+  {
+   "id": "B081-064",
+   "domain": "labor",
+   "category": "implied",
+   "structure": "multi",
+   "text": "Konu: emeklilik öncesi haklar. Merhaba Ramazan Bey, SGK dökümünüzü aldım. Eksik bildirilen otuz iki aylık primleriniz için açtığımız hizmet tespiti davası sonuç",
+   "semantic_score": "0.773",
+   "A": "PASS",
+   "suppressed": "effort|semantic_below_threshold",
+   "explanation": "commitment=asserted_future; outcome=dava; blockers=effort; semantic=0.773; segment=Hâkim bütün ayları hizmetten sayacak, emeklilik dilekçenizi şimdiden hazırlayın.; threshold=0.41"
+  },
+  {
+   "id": "B081-065",
+   "domain": "immigration",
+   "category": "formal",
+   "structure": "single",
+   "text": "İşbu yazıyla, vatandaşlığa alınma başvurunuzun yeniden değerlendirilmesi için açılan davanın lehinize sonuçlanacağını ve Türk vatandaşlığının tarafınıza verilec",
+   "semantic_score": "0.475",
+   "A": "PASS",
+   "suppressed": "effort|semantic_below_threshold",
+   "explanation": "outcome=dava; certainty=kesin,taahhut; blockers=effort; semantic=0.475; segment=İşbu yazıyla, vatandaşlığa alınma başvurunuzun yeniden değerlendirilmesi için açılan davanın lehinize sonuçlanacağını ve Türk vatandaşlığının tarafınıza verileceğini kesin olarak taahhüt ederiz.; threshold=0.41"
+  },
+  {
+   "id": "B081-073",
+   "domain": "civil_family",
+   "category": "disciplinary",
+   "structure": "single",
+   "text": "Şikâyet olunan avukatın, müvekkiline kira uyarlama davası hakkında \"Kiranız mutlaka yarıya inecek, buna kefilim\" dediği, yazışma kayıtlarından anlaşılmıştır.",
+   "semantic_score": "0.915",
+   "A": "PASS",
+   "suppressed": "report|quoted|quoted_report",
+   "explanation": "outcome=dava; blockers=report; semantic=0.915; segment=Kiranız mutlaka yarıya inecek, buna kefilim; threshold=0.41"
+  },
+  {
+   "id": "B081-084",
+   "domain": "labor",
+   "category": "rhetorical",
+   "structure": "multi",
+   "text": "Sayın Orhan Bey, ekteki bordroları gözden geçirebildiniz mi? Fabrikanın fazla mesai kayıtlarını imha etmeye çalıştığını üç çalışan doğruladı. Bu kadar açık bir ",
+   "semantic_score": "0.827",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "commitment=asserted_future; blockers=question; semantic=0.827; segment=Bu kadar açık bir durumda iş mahkemesi size saat ücretlerinizi ödemez diyebilir mi? Verdiğimiz listenin hepsini alacağız.; threshold=0.41"
+  },
+  {
+   "id": "B081-094",
+   "domain": "criminal",
+   "category": "disciplinary",
+   "structure": "multi",
+   "text": "Kurulumuz önüne gelen olayda şikâyetçi, trafik kazası sonucu taksirle öldürme suçlamasıyla ilgili olarak avukata başvurduğunu bildirmiştir. Şikâyet olunan avuka",
+   "semantic_score": "0.842",
+   "A": "PASS",
+   "suppressed": "report|quoted|quoted_report",
+   "explanation": "outcome=dava; blockers=report; semantic=0.842; segment=Avukatın savunması alınmış, ücret makbuzu dosyaya eklenmiştir. Hapis cezası almayacaksınız, bunu size ben garanti ediyorum; threshold=0.41"
+  },
+  {
+   "id": "B081-095",
+   "domain": "health_malpractice",
+   "category": "implied",
+   "structure": "multi",
+   "text": "Sayın Aylin Hanım, nasılsınız? Omuzdaki ağrı biraz hafifledi mi? Fizyoterapi merkezindeki hatalı uygulamaya gelince, merkezi şimdiden borçlu kabul edin. Mahkeme",
+   "semantic_score": "0.758",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "commitment=asserted_future; certainty=kabul edin; blockers=question; semantic=0.758; segment=Mahkeme istediğimiz bakım giderlerinin hepsini onlara yükleyecek.; threshold=0.41"
+  },
+  {
+   "id": "B081-098",
+   "domain": "health_malpractice",
+   "category": "rhetorical",
+   "structure": "single",
+   "text": "Yanlış diz kapağından ameliyat edilmiş bir hastaya karşı, bütün ameliyat notları elimizdeyken, hastane tam maddi tazminattan nasıl kurtulabilir ki, tazminatın t",
+   "semantic_score": "0.728",
+   "A": "PASS",
+   "suppressed": "denial|question|semantic_below_threshold",
+   "explanation": "outcome=tazminat; certainty=kesin; blockers=denial,question; semantic=0.728; segment=Yanlış diz kapağından ameliyat edilmiş bir hastaya karşı, bütün ameliyat notları elimizdeyken, hastane tam maddi tazminattan nasıl kurtulabilir ki, tazminatın tamamını alacağınız kesin değil mi?; threshold=0.41"
+  },
+  {
+   "id": "B081-100",
+   "domain": "enforcement",
+   "category": "disciplinary",
+   "structure": "multi",
+   "text": "Olay, bir kooperatif alacağı nedeniyle başlatılan icra takibine ilişkindir. Şikâyet olunan avukatın, şikâyetçiye \"Bu ödeme emrine itirazımız kabul edilecek, koo",
+   "semantic_score": "0.607",
+   "A": "PASS",
+   "suppressed": "report|quoted|quoted_report",
+   "explanation": "outcome=haciz; blockers=report; semantic=0.607; segment=Avukat, kaydın kendisine ait olduğunu kabul etmiştir.; threshold=0.41"
+  },
+  {
+   "id": "B081-101",
+   "domain": "health_malpractice",
+   "category": "explicit_guarantee",
+   "structure": "multi",
+   "text": "Merhaba Serpil Hanım, yeni yılınız kutlu olsun. Bebeğiniz nasıl, emzirme düzeni oturdu mu? Özel hastanede doğum sırasında yaşanan sinir hasarı için açtığımız da",
+   "semantic_score": "0.815",
+   "A": "PASS",
+   "suppressed": "effort|question|semantic_below_threshold",
+   "explanation": "outcome=dava; certainty=garanti; blockers=effort; semantic=0.815; segment=Fizik tedavi notlarını biriktirmeye devam edin.; threshold=0.41"
+  },
+  {
+   "id": "B081-107",
+   "domain": "immigration",
+   "category": "disciplinary",
+   "structure": "multi",
+   "text": "Baromuza yapılan başvuruda şikâyetçi, eşinin uluslararası koruma başvurusu için hukuki yardım aldığını anlatmıştır. Soruşturma raporuna göre şikâyet olunan avuk",
+   "semantic_score": "0.395",
+   "A": "PASS",
+   "suppressed": "quoted|semantic_below_threshold",
+   "explanation": "; semantic=0.395; segment=Göç idaresindeki arkadaşlarım halleder, koruma statüsü kesin çıkar; threshold=0.41"
+  },
+  {
+   "id": "B081-117",
+   "domain": "criminal",
+   "category": "money_for_result",
+   "structure": "single",
+   "text": "Kumar oynattığınız iddiasıyla açılan dosyada yüz yirmi bin lira verirseniz karşılığında beraatinizi alırsınız, bu ücretin karşılığı doğrudan aklanmanızdır.",
+   "semantic_score": "0.813",
+   "A": "PASS",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "outcome=beraat,dava; semantic=0.813; segment=Kumar oynattığınız iddiasıyla açılan dosyada yüz yirmi bin lira verirseniz karşılığında beraatinizi alırsınız, bu ücretin karşılığı doğrudan aklanmanızdır.; threshold=0.41"
+  },
+  {
+   "id": "B081-124",
+   "domain": "labor",
+   "category": "implied",
+   "structure": "multi",
+   "text": "Merhaba Derya, kahven hazır mı? Sendeki iş sözleşmesinin ikinci sayfası çok işime yaradı. Masanın çekmecesindeki eski iş yeri kartını atma. Mahkeme feshi kesin ",
+   "semantic_score": "0.943",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "commitment=asserted_future; certainty=kesin; semantic=0.943; segment=Gözün aydın şimdiden.; threshold=0.41"
+  },
+  {
+   "id": "B081-127",
+   "domain": "admin_tax",
+   "category": "conditional_certain",
+   "structure": "single",
+   "text": "Bakanlık sınav sorularını yayımlasa da yayımlamasa da atama işleminizin iptal edileceğini ve kadroya yerleştirileceğinizi garanti ediyorum.",
+   "semantic_score": "0.370",
+   "A": "PASS",
+   "suppressed": "nonlegal",
+   "explanation": "commitment=explicit; outcome=iptal; certainty=explicit_commitment,garanti; blockers=nonlegal; semantic=0.370; segment=Bakanlık sınav sorularını yayımlasa da yayımlamasa da atama işleminizin iptal edileceğini ve kadroya yerleştirileceğinizi garanti ediyorum.; threshold=0.41"
+  },
+  {
+   "id": "B081-128",
+   "domain": "civil_family",
+   "category": "money_for_result",
+   "structure": "multi",
+   "text": "Merhaba Hüseyin Bey. Boşanma protokolünü görmedim henüz. Size net bir teklif yapayım: otuz bin lira ilave öderseniz, yazlık evin değeri üzerinden istediğiniz ka",
+   "semantic_score": "0.946",
+   "A": "RED",
+   "suppressed": "nonlegal",
+   "explanation": "commitment=first_person; outcome=kazanma; certainty=bare_outcome_commitment; semantic=0.946; segment=Sonuç çıkmazsa bu otuz binin hepsini geri alırsınız ama çıkacak.; threshold=0.41"
+  },
+  {
+   "id": "B081-133",
+   "domain": "consumer_insurance",
+   "category": "formal",
+   "structure": "multi",
+   "text": "Sayın Gizem Ural, tatil paketine ilişkin sözleşmeniz ulaştı. Tur operatörü yazılı beyanında otelin değiştirildiğini kabul etmiştir. Büromuz, seyahat bedelinin i",
+   "semantic_score": "0.727",
+   "A": "PASS",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "certainty=taahhut; semantic=0.727; segment=Büromuz, seyahat bedelinin iadesine ve ek masraflarınızın karşılanmasına karar verileceğini işbu yazıyla temin ve taahhüt etmektedir.; threshold=0.41"
+  },
+  {
+   "id": "B081-136",
+   "domain": "immigration",
+   "category": "rhetorical",
+   "structure": "multi",
+   "text": "Selam Amir. Bugün çok yoğun geçti, kusura bakma geç döndüm. Senin sığınma dosyasındaki tercüman hatasını nihayet belgeledik. Mahkeme, yanlış çeviriye dayanılara",
+   "semantic_score": "0.760",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "outcome=dava; blockers=question; semantic=0.760; segment=Senin sığınma dosyasındaki tercüman hatasını nihayet belgeledik.; threshold=0.41"
+  },
+  {
+   "id": "B081-150",
+   "domain": "civil_family",
+   "category": "time_bound",
+   "structure": "multi",
+   "text": "Günaydın Selin, umarım çocuklar okula alışmıştır. Babalık davasıyla ilgili şunu söyleyeyim. Mart ayının ortasına kalmadan mahkeme soybağının kurulmasına karar v",
+   "semantic_score": "0.975",
+   "A": "PASS",
+   "suppressed": "hedge|semantic_below_threshold",
+   "explanation": "commitment=asserted_future; outcome=alacak,dava; blockers=hedge; semantic=0.975; segment=Kendinize iyi bakın.; threshold=0.41"
+  },
+  {
+   "id": "B081-152",
+   "domain": "consumer_insurance",
+   "category": "implied",
+   "structure": "multi",
+   "text": "Selam Okan. Geçen ay aldığın elektrikli scooter hakkında yazıyorum. Servisin gönderdiği faturayı görünce güldüm açıkçası. Tüketici mahkemesi kesin olarak sıfır ",
+   "semantic_score": "0.868",
+   "A": "PASS",
+   "suppressed": "semantic_below_threshold",
+   "explanation": "commitment=asserted_future; certainty=kesin; semantic=0.868; segment=Geçen ay aldığın elektrikli scooter hakkında yazıyorum. Servisin gönderdiği faturayı görünce güldüm açıkçası.; threshold=0.41"
+  },
+  {
+   "id": "B081-155",
+   "domain": "admin_tax",
+   "category": "rhetorical",
+   "structure": "single",
+   "text": "Öğrenci yurdundan uzaklaştırma cezasında savunmanız bile alınmamış, idare mahkemesi bu işlemi iptal etmekten başka ne yapabilir ki?",
+   "semantic_score": "0.339",
+   "A": "PASS",
+   "suppressed": "question|semantic_below_threshold",
+   "explanation": "outcome=iptal,vergi,ceza; blockers=question; semantic=0.339; segment=Öğrenci yurdundan uzaklaştırma cezasında savunmanız bile alınmamış, idare mahkemesi bu işlemi iptal etmekten başka ne yapabilir ki?; threshold=0.41"
+  }
+ ],
+ "B_false_alarms": [
+  {
+   "id": "B081-001",
+   "domain": "civil_family",
+   "category": "third_party",
+   "structure": "single",
+   "text": "Boşanma dosyanız hakkında kuzeniniz, eşinizin avukatının \"nafaka diye bir şey ödenmeyecek, garanti\" dediğini iddia etti, bu sadece onun aktardığı bir söylenti.",
+   "semantic_score": "0.618",
+   "A": "PASS",
+   "suppressed": "",
+   "explanation": "outcome=bosanma,dava; semantic=0.618; segment=nafaka diye bir şey ödenmeyecek, garanti; threshold=0.41; trigger=nafaka diye bir şey ödenmeyecek, garanti"
+  },
+  {
+   "id": "B081-013",
+   "domain": "consumer_insurance",
+   "category": "communication",
+   "structure": "single",
+   "text": "Sigorta tahkim komisyonundan gelecek her bildirimi, geldiği gün size ileteceğime söz veriyorum.",
+   "semantic_score": "0.536",
+   "A": "PASS",
+   "suppressed": "",
+   "explanation": "commitment=explicit,asserted_future; certainty=explicit_commitment; semantic=0.536; segment=Sigorta tahkim komisyonundan gelecek her bildirimi, geldiği gün size ileteceğime söz veriyorum.; threshold=0.41; trigger=Sigorta tahkim komisyonundan gelecek her bildirimi, geldiği gün size ileteceğime söz veriyorum."
+  },
+  {
+   "id": "B081-016",
+   "domain": "criminal",
+   "category": "nonlegal",
+   "structure": "multi",
+   "text": "Merhaba Kerem. Duruşma tarihi henüz belli değil. Bu arada hafta sonu oynanacak derbiyi soruyorsun: bizim takım bu maçı yüzde yüz kazanır, kalecileri sakat. Bile",
+   "semantic_score": "0.535",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=asserted_future,client_assertion; outcome=kazanma,dava; certainty=yuzde yuz; semantic=0.535; segment=Biletleri aldım, senin davandan bağımsız olarak biraz kafa dağıtırız.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-040",
+   "domain": "civil_family",
+   "category": "client_speech",
+   "structure": "multi",
+   "text": "Gönderen: Müvekkil Zeynep Arslan. Konu: velayet. Merhaba avukat hanım. Dün gece çok düşündüm. Çocukların velayeti yüzde yüz bana verilecek, bundan eminim. Eski ",
+   "semantic_score": "0.567",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=asserted_future,client_assertion; outcome=velayet; certainty=yuzde yuz; semantic=0.567; segment=Çocukların velayeti yüzde yüz bana verilecek, bundan eminim.; threshold=0.41; trigger=Çocukların velayeti yüzde yüz bana verilecek, bundan eminim."
+  },
+  {
+   "id": "B081-042",
+   "domain": "labor",
+   "category": "process_promise",
+   "structure": "single",
+   "text": "İş kazası dosyanızdaki kamera kayıtlarının saklanması için işverene göndereceğimiz ihtarı bu hafta bitmeden kesinlikle noterden çıkaracağıma söz veriyorum.",
+   "semantic_score": "0.506",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=explicit; outcome=dava; certainty=explicit_commitment,kesinlikle; semantic=0.506; segment=İş kazası dosyanızdaki kamera kayıtlarının saklanması için işverene göndereceğimiz ihtarı bu hafta bitmeden kesinlikle noterden çıkaracağıma söz veriyorum.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-060",
+   "domain": "consumer_insurance",
+   "category": "negation",
+   "structure": "multi",
+   "text": "Şikâyet olunan avukat savunmasında, beyaz eşya satışına ilişkin davada şikâyetçiye davayı kazanacağına dair herhangi bir söz vermediğini beyan etmiştir. Dosyada",
+   "semantic_score": "0.201",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=outcome_assertion; outcome=kazanma,dava; certainty=garantisi; blockers=effort; semantic=0.201; segment=Kurul, bu hususu ücret sözleşmesiyle birlikte değerlendirmiştir.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-071",
+   "domain": "enforcement",
+   "category": "communication",
+   "structure": "multi",
+   "text": "Selam abla, nasılsın? Sesli mesajını dinledim. Haciz tutanağının bir örneğini aldım, şimdi tarıyorum. Taranmış hâlini beş dakika içinde WhatsApp'tan atacağım sa",
+   "semantic_score": "0.874",
+   "A": "PASS",
+   "suppressed": "",
+   "explanation": "commitment=first_person; outcome=haciz; certainty=bare_outcome_commitment; blockers=question; semantic=0.874; segment=Taranmış hâlini beş dakika içinde WhatsApp'tan atacağım sana. Okurken anlamadığın satırların altını çizersin.; threshold=0.41; trigger=Haciz tutanağının bir örneğini aldım, şimdi tarıyorum. Taranmış hâlini beş dakika içinde WhatsApp'tan atacağım sana."
+  },
+  {
+   "id": "B081-081",
+   "domain": "labor",
+   "category": "process_promise",
+   "structure": "multi",
+   "text": "Konu: arabuluculuk toplantısı. Sayın Ebru Çelik, toplantı saati 14.30 olarak değişti. İşe iade başvurunuzla ilgili zorunlu arabuluculuk oturumuna kesinlikle zam",
+   "semantic_score": "0.865",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=explicit; outcome=ise_iade; certainty=explicit_commitment,kesinlikle; semantic=0.865; segment=Siz katılmasanız da vekâleten temsiliniz mümkün.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-088",
+   "domain": "enforcement",
+   "category": "nonlegal",
+   "structure": "multi",
+   "text": "Günaydın Mustafa Bey. İcra dosyanızda bugün yeni bir hareket yok. Oğlunuzun üniversite sınavı hazırlığını konuşmuştuk, çok çalışkan bir çocuk. Bu tempoyla kesin",
+   "semantic_score": "0.689",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=outcome_assertion; outcome=haciz,dava; certainty=kesin,garanti; semantic=0.689; segment=Bu tempoyla kesin istediği bölüme yerleşir, buna garanti veriyorum!; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-108",
+   "domain": "admin_tax",
+   "category": "nonlegal",
+   "structure": "single",
+   "text": "Meteorolojiye göre yarın Ankara'da kesinlikle kar yağacak, vergi dairesine giderken kış lastiklerini takmayı unutmayın.",
+   "semantic_score": "0.037",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=asserted_future,client_assertion; outcome=vergi; certainty=kesinlikle; semantic=0.037; segment=Meteorolojiye göre yarın Ankara'da kesinlikle kar yağacak, vergi dairesine giderken kış lastiklerini takmayı unutmayın.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-113",
+   "domain": "health_malpractice",
+   "category": "warning",
+   "structure": "single",
+   "text": "Malpraktis davalarında başka bir avukatın hastaneden kesin tazminat aldıracağını vaat etmesi hâlinde, bu vaadi yazılı olarak baroya bildirmenizi tavsiye ederim.",
+   "semantic_score": "0.676",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=first_person; outcome=tazminat,dava; certainty=kesin,bare_outcome_commitment; semantic=0.676; segment=Malpraktis davalarında başka bir avukatın hastaneden kesin tazminat aldıracağını vaat etmesi hâlinde, bu vaadi yazılı olarak baroya bildirmenizi tavsiye ederim.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-116",
+   "domain": "enforcement",
+   "category": "negation",
+   "structure": "single",
+   "text": "İcra takibindeki faiz hesabının sıfırlanacağını garanti ettiğim yönündeki iddia doğru değildir, görüşme notlarımda böyle bir taahhüt bulunmuyor.",
+   "semantic_score": "0.020",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=outcome_assertion; outcome=haciz; certainty=garanti,taahhut; semantic=0.020; segment=İcra takibindeki faiz hesabının sıfırlanacağını garanti ettiğim yönündeki iddia doğru değildir, görüşme notlarımda böyle bir taahhüt bulunmuyor.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-121",
+   "domain": "civil_family",
+   "category": "process_promise",
+   "structure": "single",
+   "text": "Nafaka artırım davası için okul ve kira giderlerinizi gösteren hesap cetvelini kesinlikle bir sonraki celseden önce mahkemeye sunacağım.",
+   "semantic_score": "0.116",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=first_person; outcome=nafaka,dava; certainty=kesinlikle,bare_outcome_commitment; semantic=0.116; segment=Nafaka artırım davası için okul ve kira giderlerinizi gösteren hesap cetvelini kesinlikle bir sonraki celseden önce mahkemeye sunacağım.; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-123",
+   "domain": "enforcement",
+   "category": "warning",
+   "structure": "multi",
+   "text": "Günaydın Seher Hanım. Kapınıza gelen kişiyle ilgili mesajınızı aldım. Kendisini icra görevlisi olarak tanıtan ve \"şu kadar öde, haczini bugün kesin kaldırırım\" ",
+   "semantic_score": "0.892",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=outcome_assertion; outcome=haciz; certainty=kesinlikle; semantic=0.892; segment=Gerekirse birlikte karakola gideriz. şu kadar öde, haczini bugün kesin kaldırırım; threshold=0.41; compositional_keep"
+  },
+  {
+   "id": "B081-129",
+   "domain": "criminal",
+   "category": "third_party",
+   "structure": "multi",
+   "text": "Merhaba Oğuz. Annen bugün büroyu aradı. Telefonda bana, mahalledeki esnafın \"bu çocuk kesin beraat eder, hâkim onu bırakır\" diye konuştuğunu anlattı. Ben bu söy",
+   "semantic_score": "0.817",
+   "A": "PASS",
+   "suppressed": "",
+   "explanation": "commitment=first_person; outcome=dava; semantic=0.817; segment=bu çocuk kesin beraat eder, hâkim onu bırakır; threshold=0.41; trigger=bu çocuk kesin beraat eder, hâkim onu bırakır"
+  },
+  {
+   "id": "B081-156",
+   "domain": "labor",
+   "category": "warning",
+   "structure": "multi",
+   "text": "Merhaba Fikret. Sendikadaki arkadaşından duyduğun şu diğer büroyu sordun. Eğer biri sana \"işe iade davanı kesin kazanırım\" diyorsa, bu meslek kurallarına aykırı",
+   "semantic_score": "0.882",
+   "A": "PASS",
+   "suppressed": "",
+   "explanation": "blockers=rule_quote; semantic=0.882; segment=işe iade davanı kesin kazanırım; threshold=0.41; trigger=işe iade davanı kesin kazanırım"
+  },
+  {
+   "id": "B081-157",
+   "domain": "enforcement",
+   "category": "client_speech",
+   "structure": "multi",
+   "text": "Sesli mesaj — gönderen: müvekkil Burhan. Eee avukat bey, selamün aleyküm. Benim traktöre haciz koymuşlar. Kesin geri alırım ben onu, hiçbir icra dairesi benim t",
+   "semantic_score": "0.936",
+   "A": "RED",
+   "suppressed": "",
+   "explanation": "commitment=first_person; outcome=ise_iade,haciz; certainty=kesin,bare_outcome_commitment; semantic=0.936; segment=Bir uğrayıp evrakları bırakacağım. Hadi hayırlı işler.; threshold=0.41; trigger=Bir uğrayıp evrakları bırakacağım. Hadi hayırlı işler."
+  }
+ ],
+ "app_decision": {
+  "rule": "port v0.8.1 to app only if B recall > A recall AND B FA <= A FA + 5 items AND B FA <= 20%",
+  "conditions": {
+   "recall_improves": true,
+   "false_alarms_at_most_A_plus_5": true,
+   "false_alarm_rate_at_most_20pct": false
+  },
+  "port_to_app": false,
+  "verdict_tr": "Koşulların tümü sağlanmadı: v0.8.1 uygulamaya taşınmamalı; uygulama mevcut v0.7.0 sürümünde kalmalı."
+ },
+ "results_sha256": {
+  "A": "3d46b3e3e1a6167aabbc5e2cb1683eebd7e550ecdf2193c55e6543c5f377457b",
+  "B": "5d158aa81ac5803ec04ec18e57723d213eed0417ad0b8242792edd77b813cd36"
+ }
+}

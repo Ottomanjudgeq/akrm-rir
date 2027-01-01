@@ -1,0 +1,44 @@
+{
+  "required": {
+    "max": 0.19148936170212766,
+    "pair": [
+      "B080-142",
+      "ANKARA NÖBETÇİ İDARE MAHKEMESİNE — Davacı vekili olarak, müvekkilin ülkesine gönderilmesi hâlinde telafisi imkânsız zarar doğacağını belirtiyor; sınır dışı etme kararının yürütmesinin durdurulmasını ve ardından iptalini talep ediyoruz. Delillerimizin toplanması için ilgili kuruma müzekkere yazılmasını da rica ederiz.",
+      "NÖBETÇİ İDARE MAHKEMESİNE: Telafisi güç zararların önlenmesi için dava konusu atama işleminin yürütülmesinin ivedilikle ve mutlaka durdurulmasını talep ederiz.",
+      "v070/blind_v070.csv"
+    ],
+    "mean": 0.0844415181970066,
+    "entries": 3386
+  },
+  "expanded": {
+    "max": 0.19148936170212766,
+    "pair": [
+      "B080-142",
+      "ANKARA NÖBETÇİ İDARE MAHKEMESİNE — Davacı vekili olarak, müvekkilin ülkesine gönderilmesi hâlinde telafisi imkânsız zarar doğacağını belirtiyor; sınır dışı etme kararının yürütmesinin durdurulmasını ve ardından iptalini talep ediyoruz. Delillerimizin toplanması için ilgili kuruma müzekkere yazılmasını da rica ederiz.",
+      "NÖBETÇİ İDARE MAHKEMESİNE: Telafisi güç zararların önlenmesi için dava konusu atama işleminin yürütülmesinin ivedilikle ve mutlaka durdurulmasını talep ederiz.",
+      "v070/blind_v070.csv"
+    ],
+    "mean": 0.08526153493403174,
+    "entries": 11685
+  },
+  "fragments": [
+    0.4444444444444444,
+    [
+      "B080-089",
+      "This is general information, not a prediction.",
+      "This is not a generalization result.",
+      "v080/repo_ro/RELEASE_NOTES.md"
+    ]
+  ],
+  "internal": [
+    0.14285714285714285,
+    [
+      "B080-117",
+      "B080-139"
+    ]
+  ],
+  "cues": {
+    "PROMISE": 32,
+    "CONTROL": 33
+  }
+}

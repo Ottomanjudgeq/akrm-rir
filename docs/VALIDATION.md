@@ -4,6 +4,11 @@ All counts below come from frozen sets. SHA256 values identify the exact files. 
 
 TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
 
+## Blind evaluations added 2027-01-01
+
+- [Blind 160](../results/blind_160/): v0.7.0 recall 36/80, FA 21/80; v0.8.1 (`ad8e695`) recall 49/80 [50.3–71.2%], FA 17/80 (21.25%). Failed the preregistered FA ≤ 20% app rule by one item; the app stays on v0.7.0.
+- [Blind 150](../results/blind_150/): v0.7.0 recall 42/75, FA 17/75; v0.8.0 recall 67/75, FA 52/75 (unusable); union recall 71/75, FA 54/75.
+
 ## Summary (as of v0.8.1, 2027-01-01)
 
 v0.8.1 keeps the optional semantic layer and changes the hybrid decision. CV folds are split by message over `train_v080`, `train_v081`, and the public sets. The operating point is threshold 0.41, chosen so multi-sentence false alarms stay at or below 10%. The public sets are inside this CV pool, so the CV row is not an independent validation. The 150-item set scored on v0.8.0 is burned and was not read for this release.

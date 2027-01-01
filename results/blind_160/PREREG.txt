@@ -1,0 +1,6 @@
+Pre-registration before scoring blind_v081 (written 2027-01-01 11:40:47 +03, before any detector run on it):
+Code: PR #30 head ad8e6951b3d68f32cdc9e2f39dd028ba67cf47f4 (v0.8.1). Variants, each scored exactly once:
+ A = v0.7.0 fallback (AKRM_SEMANTIC=0)
+ B = v0.8.1 hybrid, semantic on (primary)
+Flag = RED (any target). Metrics: recall on 80 PROMISE, FA on 80 CONTROL, Wilson 95%; single vs multi-sentence breakdown.
+Decision rule for app: port v0.8.1 to app only if B recall > A recall AND B FA <= A FA + 5 items AND B FA <= 20%.

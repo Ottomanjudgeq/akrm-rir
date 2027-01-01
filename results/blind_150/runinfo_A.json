@@ -1,0 +1,10 @@
+{
+ "variant": "A",
+ "semantic_available": false,
+ "AKRM_SEMANTIC": "0",
+ "model_loaded": false,
+ "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+ "module_file": "/workspace/v080/repo_main/src/akrm_rir/__init__.py",
+ "finished": "2027-01-01T10:55:24+03:00"
+}
