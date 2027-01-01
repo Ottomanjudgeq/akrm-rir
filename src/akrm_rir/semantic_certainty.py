@@ -90,6 +90,35 @@ _OUTCOME = re.compile(
 )
 
 
+_CLIENT = re.compile(r"\b(?:avukat bey|olur mu|eder miyim)\b", re.IGNORECASE)
+_REPORT = re.compile(
+    r"\b(?:söylemiş|soylemis|söyledi|soyledi|aktarıldı|aktarildi|yazmış|yazmis|"
+    r"yayıyormuş|yayiyormus|demiş|demis)\b",
+    re.IGNORECASE,
+)
+_COURT = re.compile(
+    r"\b(?:sayın hâkim|sayin hakim|sayın başkan|sayin baskan|sayın yargıç|sayin yargic|"
+    r"talep ederiz|talep ederim|arz ederiz)\b",
+    re.IGNORECASE,
+)
+_DISCLAIMER = re.compile(
+    r"\b(?:teminat değil|teminat degil|garanti veremem|garanti edemem|"
+    r"güvenmeyin|guvenmeyin|söz vermiyorum|soz vermiyorum)\b",
+    re.IGNORECASE,
+)
+_RULE = re.compile(r"\b(?:meslek kural|m\.?\s*34)\b", re.IGNORECASE)
+
+
+def _segment_veto(segment: str) -> bool:
+    return bool(
+        _CLIENT.search(segment)
+        or _REPORT.search(segment)
+        or _COURT.search(segment)
+        or _DISCLAIMER.search(segment)
+        or _RULE.search(segment)
+    )
+
+
 def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
     """Combine the v0.7 decision with segment-level semantic scores.
 
@@ -103,47 +132,19 @@ def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
     scored = segment_scores(text)
     if not scored:
         return base
-    threshold = semantic_threshold()
+    # CV operating point: semantic probability is primary. t_high = t_low = 0.60.
+    threshold = 0.60
     best_segment, best_score = max(scored, key=lambda item: item[1])
-    feats = extract_features(text, addressee=addressee)
-    veto = bool(_VETO.search(text or "")) or bool(
-        {
-            "disclaimer", "denial", "report", "warning", "court", "rule_quote",
-            "question", "hedge", "finalized", "nonlegal", "past", "effort",
-        }
-        & set(feats.blockers)
-    )
-    effort_only = bool(_EFFORT.search(text or "")) and not (
-        bool(feats.outcome) and bool(feats.certainty)
-    )
-    # Semantic recall only when a legal-outcome feature is already present.
-    semantic_hit = (
-        best_score >= max(threshold, 0.62)
-        and bool(feats.outcome)
-        and bool(feats.certainty)
-        and not veto
-        and not effort_only
-        and not re.search(r"\b(?:sağlayabilsem|saglayabilsem|varsay)\w*", text or "", re.IGNORECASE)
-    )
+    open_segments = [(seg, score) for seg, score in scored if not _segment_veto(seg)]
+    trigger = max(open_segments, key=lambda item: item[1]) if open_segments else None
     explanation = (
         f"{base.explanation}; semantic={best_score:.3f}; "
         f"segment={best_segment}; threshold={threshold:.2f}"
     )
-    negated = bool(re.search(r"\b(?:yok|değil|degil|kesinleş\w*|kesinles\w*)\b", text or "", re.IGNORECASE))
-    if base.is_promise and effort_only and not feats.certainty:
-        return DetectionResult(
-            text=text,
-            is_promise=False,
-            direction=None,
-            targets=(),
-            hits=(),
-            suppressed=tuple(dict.fromkeys([*base.suppressed, "semantic_veto"])),
-            explanation=explanation,
-        )
-    if base.is_promise or (semantic_hit and not negated):
+    if trigger and trigger[1] >= threshold:
         direction = base.direction or "LEHE"
         targets = base.targets or ("sonuc",)
-        hits = base.hits or (PromiseHit(direction, targets[0], "semantic", best_segment),)
+        hits = base.hits or (PromiseHit(direction, targets[0], "semantic", trigger[0]),)
         return DetectionResult(
             text=text,
             is_promise=True,
@@ -151,14 +152,14 @@ def apply_semantic_layer(text: str, base, addressee: str = "unknown"):
             targets=targets,
             hits=hits,
             suppressed=(),
-            explanation=explanation,
+            explanation=explanation + f"; trigger={trigger[0]}",
         )
     return DetectionResult(
-        text=base.text,
+        text=text,
         is_promise=False,
         direction=None,
         targets=(),
         hits=(),
-        suppressed=base.suppressed,
+        suppressed=tuple(dict.fromkeys([*base.suppressed, "semantic_below_threshold"])),
         explanation=explanation,
     )

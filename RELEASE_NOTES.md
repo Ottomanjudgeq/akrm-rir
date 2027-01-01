@@ -14,12 +14,13 @@ blind evaluation pending: 150 items frozen 2027-01-01 10:35:53 TSİ, sha256 a62e
 
 - Optional extra `akrm-rir[semantic]` with pinned model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42` (Apache-2.0).
 - Synthetic training set `data/train_v080.csv` (1350 sentences) and `scripts/train_semantic.py`.
-- Hybrid decision keeps v0.7.0 and can add a semantic hit when outcome and certainty features are present.
-- Seen blind 120, not validation: recall 25/60, false alarms 11/60.
+- Semantic probability is the primary signal. CV hybrid recall 879/979 (89.8%), false alarms 99/994 (10.0%).
+- Segment max is used, so a process sentence does not mask a promise sentence.
+- Seen-set scores with the extra installed are in-sample. Adversarial recall falls to 42/55 and Cicero false alarms rise to 12/53. Those changes are reported, not re-gated.
 
 ### Limitations
 
-The semantic layer barely changes the seen blind 120. The pending 150-item score is the next blind measurement. The detector is not legal advice.
+The CV target is met on training folds only. Seen legacy sets drop under the semantic decision. The pending 150-item score is the next blind measurement. The detector is not legal advice.
 
 ---
 

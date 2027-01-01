@@ -26,11 +26,14 @@ def test_semantic_explanation_names_score_and_segment():
     assert "segment=" in det.explanation
 
 
-def test_effort_promise_with_kesinlikle_is_not_red():
+def test_effort_segment_does_not_mask_a_promise_segment():
     from akrm_rir.criminal_certainty import detect_certainty_promise
 
-    det = detect_certainty_promise("Kayıtları yarın kesinlikle temin edeceğim.")
-    assert not det.is_promise
+    det = detect_certainty_promise(
+        "Harç parasını yarın yatırırım. Vekiliniz sıfatıyla taahhüt ederiz: beraat sağlanacaktır."
+    )
+    assert det.is_promise
+    assert "segment=" in det.explanation
 
 
 def test_semantic_can_be_disabled(monkeypatch):

@@ -21,7 +21,7 @@ pip install "akrm-rir[semantic]"
 
 ## Decision
 
-Messages are split into sentences. Each sentence is embedded and scored. The hybrid keeps the v0.7.0 decision, and may add a RED only when the best segment score is high and a legal-outcome feature plus a certainty feature are present. Effort-only process sentences are not promoted. If `sentence-transformers` is missing, or `AKRM_SEMANTIC=0`, the detector returns the v0.7.0 decision.
+Messages are split into sentences. Each sentence is embedded and scored, and the message uses the maximum segment score. A process sentence does not mask a later promise sentence. The CV rule is RED when a non-vetoed segment scores at least 0.60. The vetoes kept after measuring CV precision are client speaker, third-party report, court address, explicit disclaimer or warning, and rule quotation. If `sentence-transformers` is missing, or `AKRM_SEMANTIC=0`, the detector returns the v0.7.0 decision.
 
 The explanation adds `semantic`, `segment`, and `threshold`.
 
