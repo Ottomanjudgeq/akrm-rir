@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — 2027-01-01
+
+**Türkçe:** v0.8.0 isteğe bağlı çevrimdışı anlamsal katman ekler. 150 maddelik kör set bu sürümde skorlanmamıştır.
+
+**English:** v0.8.0 adds an optional offline semantic layer. The 150-item blind set is not scored in this release.
+
+- blind evaluation pending: 150 items frozen 2027-01-01 10:35:53 TSİ, sha256 a62ef2f0a547bbf58f30aa8cb8f4368f55c4691d5a81c885e165e33bc4368d98
+- Package version is 0.8.0.
+
 ## 0.7.0 — 2027-01-01
 
 **Türkçe:** v0.7.0, kesinlik vaadini bileşimsel özelliklerle arar. Geliştirme seti örneklem içidir. Kör 60 eski bir satır olarak raporlanır. 120 cümlelik kör set birleştirmeden sonra bir kez skorlanacaktır.

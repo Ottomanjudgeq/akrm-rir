@@ -914,7 +914,7 @@ def detect_certainty_promise(
         if legacy.is_promise and legacy.direction and comp.direction and legacy.direction != comp.direction:
             direction = legacy.direction
         targets = tuple(dict.fromkeys([*(legacy.targets if legacy.is_promise else ()), *comp.targets]))
-        return DetectionResult(
+        base = DetectionResult(
             text=text,
             is_promise=True,
             direction=direction,
@@ -923,8 +923,8 @@ def detect_certainty_promise(
             suppressed=(),
             explanation=comp.explanation,
         )
-    if legacy.is_promise and not hard.intersection(comp.suppressed):
-        return DetectionResult(
+    elif legacy.is_promise and not hard.intersection(comp.suppressed):
+        base = DetectionResult(
             text=legacy.text,
             is_promise=True,
             direction=legacy.direction,
@@ -933,15 +933,19 @@ def detect_certainty_promise(
             suppressed=legacy.suppressed,
             explanation="legacy_v064; " + comp.explanation,
         )
-    return DetectionResult(
-        text=text,
-        is_promise=False,
-        direction=None,
-        targets=(),
-        hits=(),
-        suppressed=tuple(dict.fromkeys([*comp.suppressed, *legacy.suppressed])),
-        explanation=comp.explanation,
-    )
+    else:
+        base = DetectionResult(
+            text=text,
+            is_promise=False,
+            direction=None,
+            targets=(),
+            hits=(),
+            suppressed=tuple(dict.fromkeys([*comp.suppressed, *legacy.suppressed])),
+            explanation=comp.explanation,
+        )
+    from akrm_rir.semantic_certainty import apply_semantic_layer
+
+    return apply_semantic_layer(text, base, addressee=addressee)
 
 
 def _detect_certainty_promise_v064(

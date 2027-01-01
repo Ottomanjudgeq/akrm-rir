@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "akrm-rir"
-version = "0.7.0"
+version = "0.8.0"
 description = "AKRM-RIR: Recursive Instability Regulation for hallucination-aware LM inference"
 authors = [{name = "Enes Akin"}]
 readme = "README.md"
@@ -17,6 +17,10 @@ dependencies = ["numpy>=1.24"]
 llm = ["openai>=1.40"]
 dev = ["pytest>=7"]
 proofs = ["z3-solver>=4.12"]
+semantic = ["sentence-transformers>=3.0", "scikit-learn>=1.3"]
+
+[tool.setuptools.package-data]
+akrm_rir = ["semantic_weights.npz"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

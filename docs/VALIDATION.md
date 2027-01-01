@@ -4,6 +4,10 @@ All counts below come from frozen sets. SHA256 values identify the exact files. 
 
 TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
 
+## Summary (as of v0.8.0, 2027-01-01)
+
+v0.8.0 adds an optional semantic layer. With the extra installed, the seen blind 120 scores recall 25/60 (Wilson 30.1–54.3%) and false alarms 11/60 (10.6–29.9%). That set is no longer blind. Training CV: OOF recall 921/979 (Wilson 92.4–95.4%), false alarms 84/994 (6.9–10.3%), threshold 0.44, seed 20270101. The 150-item blind set is not scored here.
+
 ## Summary (as of v0.7.0, 2027-01-01)
 
 The 120-sentence blind set frozen at 2027-01-01 10:06 TSİ (SHA256 `d9b2de125ff1f463f953030c42b5b61b587b9437d6a2c420afc739d7c0d54a9e`) was scored once after the merge of PR #27. The other v0.7.0 scores below are in-sample or legacy and are not a generalization claim.

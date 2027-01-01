@@ -1,3 +1,28 @@
+# AKRM-RIR v0.8.0 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.8.0, çevrimdışı bir anlamsal katman ekler. Model ilk kullanımda indirilir; ek paket yoksa dedektör v0.7.0 davranışına döner.
+
+**English:** v0.8.0 adds an optional offline semantic layer. If the extra is not installed, the detector falls back to v0.7.0.
+
+blind evaluation pending: 150 items frozen 2027-01-01 10:35:53 TSİ, sha256 a62ef2f0a547bbf58f30aa8cb8f4368f55c4691d5a81c885e165e33bc4368d98
+
+## Changes since v0.7.0
+
+- Optional extra `akrm-rir[semantic]` with pinned model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42` (Apache-2.0).
+- Synthetic training set `data/train_v080.csv` (1350 sentences) and `scripts/train_semantic.py`.
+- Hybrid decision keeps v0.7.0 and can add a semantic hit when outcome and certainty features are present.
+- Seen blind 120, not validation: recall 25/60, false alarms 11/60.
+
+### Limitations
+
+The semantic layer barely changes the seen blind 120. The pending 150-item score is the next blind measurement. The detector is not legal advice.
+
+---
+
 # AKRM-RIR v0.7.0 — 2027-01-01
 
 **Date:** 2027-01-01
