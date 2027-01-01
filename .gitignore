@@ -33,3 +33,5 @@ results/*
 !results/criminal_certainty_bench.json
 !results/criminal_certainty_adversarial_eval.json
 !results/criminal_certainty_cicero_eval.json
+!results/tbb_discipline/
+!results/tbb_discipline/**

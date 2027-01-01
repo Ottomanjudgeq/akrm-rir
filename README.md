@@ -141,6 +141,23 @@ The vendored 6-stage helical machine lives under `vendor/akrm_helical/`. Stage 2
 
 **Research prototype:** [Criminal-case certainty promises](docs/criminal_certainty.md) detects Turkish promises of a certain outcome in criminal cases, either in favour of or against the client (`CERTAINTY_PROMISE`), and applies stage-dependent NSA-ε bounds with state factors. Following feedback from an academic specialising in criminal procedure, the stage chain separates the protective measures (yakalama, gözaltı, tutuklama, adli kontrol), adds the conditional special procedures (ön ödeme, uzlaştırma, seri muhakeme, basit yargılama), places objection (itiraz) after the decision it challenges and enforcement (infaz) last, and keeps public/media pressure only as an optional, unscored non-legal context note. It is an optional research prototype, not legal advice; it was evaluated only on synthetic data, and all numerical values are uncalibrated examples. A blind 100-sentence adversarial test at `4614457` scored recall 14/55 and 2/45 false alarms; after the detector revision that set is in-sample (55/55, 0/45) and is not validation. A separately frozen 44-sentence held-out set scored recall 11/22 and 0/22 false alarms at v0.6.1, and 12/22 and 0/22 at v0.6.2, without being used for tuning. Version 0.6.2 treats courtroom requests and assertions as advocacy rather than client promises. The Cicero 68 is in-sample after that revision (real false alarms 0/53, synthetic recall 15/15). A courtroom held-out 44 frozen before the revision scored advocacy false alarms 0/22 and promise recall 16/22. Version 0.6.3 adds general rules for unmarked commitments, reported promises, outcome-contingent fee refunds, and denied certainty speech. The NSA-ε web app runs this detector.
 
+## Validation / Test sonuçları
+
+Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.md). Chart: [`results/tbb_discipline/akrm_baro_once_sonra.jpg`](results/tbb_discipline/akrm_baro_once_sonra.jpg).
+
+| Test | Before | After | Role |
+|---|---|---|---|
+| Adversarial 100 | 14/55 recall, 2/45 FA | 55/55, 0/45 | in-sample after PR #20 |
+| Earlier held-out 44 | 11/22, FA 0/22 | 12/22, FA 0/22 | held-out |
+| Cicero 68 | real FA 2/53, synthetic 9/15 | 0/53, 15/15 | in-sample after PR #22 |
+| Courtroom held-out 44 | advocacy FA 2/22, recall 14/22 | FA 0/22, recall 16/22 | held-out, scored once |
+| TBB disciplinary 27 | v0.6.2: recall 4/20, FA 1/6 | v0.6.3: 18/20, FA 0/6 | calibration in-sample; held-out scored once |
+| TBB held-out 10 | 3/8, FA 0/2 | 7/8, FA 0/2 | held-out, not used for tuning |
+
+Offline suite: 284 tests. Z3: 4/4. Bench: 62/62, 0 FP. These are small-sample results, not a large-scale validation, and not legal advice. Remaining TBB misses: B015 and B016.
+
+![TBB disciplinary test, v0.6.2 versus v0.6.3](results/tbb_discipline/akrm_baro_once_sonra.jpg)
+
 ## Structure
 
 ```
@@ -164,6 +181,8 @@ docs/premise_correction_exit.md     third-exit rule for premise corrections
 docs/semantic_red_gate.md           meaning-based RED Gate rule, leaks, limits
 docs/nsa_epsilon/README.md         NSA-ε v0.2 conceptual proposal (uncalibrated coefficient)
 docs/criminal_certainty.md         criminal certainty-promise research prototype (synthetic data; not legal advice)
+docs/VALIDATION.md                 frozen-set scores, hashes, and caveats
+results/tbb_discipline/            TBB disciplinary frozen set, v0.6.2/v0.6.3 runs, and chart
 results/helical_proof_and_bench.json original Helical v0.1 24-item live bench
 vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)
 vendor/proofs/verify_z3.py          four Z3 SMT theorems
@@ -184,17 +203,19 @@ The version-specific DOI for v0.6.3 will be assigned by Zenodo after the GitHub 
 
 Previous software version (v0.6.2):
 
-> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
+> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25859150
 
-The version-specific DOI for v0.6.2 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
+The version-specific DOI for v0.6.2 is [10.5281/zenodo.25859150](https://doi.org/10.5281/zenodo.25859150).
 
 Previous software version (v0.6.1):
 
-> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
+> Akın, E. (2026). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25837354
 
-The version-specific DOI for v0.6.1 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
+The version-specific DOI for v0.6.1 is [10.5281/zenodo.25837354](https://doi.org/10.5281/zenodo.25837354).
 
 - All versions (concept DOI): [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983). This DOI always resolves to the latest release.
+- v0.6.2 (version DOI): [10.5281/zenodo.25859150](https://doi.org/10.5281/zenodo.25859150).
+- v0.6.1 (version DOI): [10.5281/zenodo.25837354](https://doi.org/10.5281/zenodo.25837354).
 - v0.6.0 (version DOI): [10.5281/zenodo.25823695](https://doi.org/10.5281/zenodo.25823695).
 - v0.5.0 (version DOI): [10.5281/zenodo.25779984](https://doi.org/10.5281/zenodo.25779984).
 
