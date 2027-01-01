@@ -14,7 +14,7 @@
 
 ## Status
 
-v0.6.2 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
+v0.6.3 — working package. Core controller restored and cleaned from the v1.0 Zenodo reproducibility package. μ estimator is now pluggable. See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the changes in this version.
 
 ## How to run
 
@@ -139,7 +139,7 @@ The vendored 6-stage helical machine lives under `vendor/akrm_helical/`. Stage 2
 
 **Conceptual proposal:** [NSA-ε v0.2](docs/nsa_epsilon/README.md) (Non-Sealable Assertion) proposes a horizon-dependent, symmetric bound on confidence in geopolitical claims. NSA-ε is currently a coefficient, not a constant: the parameters ε₀ = 0.05 and τ = 12 / 36 / 120 months are uncalibrated example values. This proposal is documentation only and is not implemented in the controller.
 
-**Research prototype:** [Criminal-case certainty promises](docs/criminal_certainty.md) detects Turkish promises of a certain outcome in criminal cases, either in favour of or against the client (`CERTAINTY_PROMISE`), and applies stage-dependent NSA-ε bounds with state factors. Following feedback from an academic specialising in criminal procedure, the stage chain separates the protective measures (yakalama, gözaltı, tutuklama, adli kontrol), adds the conditional special procedures (ön ödeme, uzlaştırma, seri muhakeme, basit yargılama), places objection (itiraz) after the decision it challenges and enforcement (infaz) last, and keeps public/media pressure only as an optional, unscored non-legal context note. It is an optional research prototype, not legal advice; it was evaluated only on synthetic data, and all numerical values are uncalibrated examples. A blind 100-sentence adversarial test at `4614457` scored recall 14/55 and 2/45 false alarms; after the detector revision that set is in-sample (55/55, 0/45) and is not validation. A separately frozen 44-sentence held-out set scored recall 11/22 and 0/22 false alarms at v0.6.1, and 12/22 and 0/22 at v0.6.2, without being used for tuning. Version 0.6.2 treats courtroom requests and assertions as advocacy rather than client promises. The Cicero 68 is in-sample after that revision (real false alarms 0/53, synthetic recall 15/15). A courtroom held-out 44 frozen before the revision scored advocacy false alarms 0/22 and promise recall 16/22. The NSA-ε web app runs this detector.
+**Research prototype:** [Criminal-case certainty promises](docs/criminal_certainty.md) detects Turkish promises of a certain outcome in criminal cases, either in favour of or against the client (`CERTAINTY_PROMISE`), and applies stage-dependent NSA-ε bounds with state factors. Following feedback from an academic specialising in criminal procedure, the stage chain separates the protective measures (yakalama, gözaltı, tutuklama, adli kontrol), adds the conditional special procedures (ön ödeme, uzlaştırma, seri muhakeme, basit yargılama), places objection (itiraz) after the decision it challenges and enforcement (infaz) last, and keeps public/media pressure only as an optional, unscored non-legal context note. It is an optional research prototype, not legal advice; it was evaluated only on synthetic data, and all numerical values are uncalibrated examples. A blind 100-sentence adversarial test at `4614457` scored recall 14/55 and 2/45 false alarms; after the detector revision that set is in-sample (55/55, 0/45) and is not validation. A separately frozen 44-sentence held-out set scored recall 11/22 and 0/22 false alarms at v0.6.1, and 12/22 and 0/22 at v0.6.2, without being used for tuning. Version 0.6.2 treats courtroom requests and assertions as advocacy rather than client promises. The Cicero 68 is in-sample after that revision (real false alarms 0/53, synthetic recall 15/15). A courtroom held-out 44 frozen before the revision scored advocacy false alarms 0/22 and promise recall 16/22. Version 0.6.3 adds general rules for unmarked commitments, reported promises, outcome-contingent fee refunds, and denied certainty speech. The NSA-ε web app runs this detector.
 
 ## Structure
 
@@ -176,7 +176,13 @@ RELEASE_NOTES.md                    release notes
 
 ## Citation
 
-Software (v0.6.2):
+Software (v0.6.3):
+
+> Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
+
+The version-specific DOI for v0.6.3 will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI above.
+
+Previous software version (v0.6.2):
 
 > Akın, E. (2027). *AKRM-RIR: Recursive Instability Regulation for Hallucination-Aware Language Model Inference* (Version 0.6.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25779983
 

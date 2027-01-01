@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.3 — 2027-01-01
+
+**Türkçe:** v0.6.3, TBB disiplin kararlarındaki işaretçisiz vaat, aktarım, ücret iadesi ve inkâr kapsamını genel kurallarla ele alır. TBB Meslek Kuralları m.34: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
+
+**English:** v0.6.3 adds general rules for unmarked first-person commitments, reported promise nouns, outcome-contingent fee refunds, and denied certainty speech. TBB Professional Rules art. 34: a lawyer may explain a legal opinion on the outcome, but must state that it is not a guarantee.
+
+- Calibration split only: 17 TBB rows in `tests/data/baro_calibration.csv`. The separate 10-row held-out set was not used.
+- Before: calibration PROMISE recall 1/12, CONTROL false alarm 1/4. After: PROMISE recall 11/12, CONTROL false alarm 0/4. B007 with inşallah stays PASS. B016 remains a context boundary (influence hint, not CERTAINTY_PROMISE).
+- Existing suite stays green: courtroom advocacy, hedges, adversarial 100, Cicero 68, bench 62/62. Package version is 0.6.3.
+
 ## 0.6.2 — 2027-01-01
 
 **Türkçe:** v0.6.2, mahkeme talebini müvekkile vaatten ayırır; Cicero 68 örneklem içidir, mahkeme held-out 44 ayardan önce dondurulmuştur.

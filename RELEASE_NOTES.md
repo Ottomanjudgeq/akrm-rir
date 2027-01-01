@@ -1,3 +1,24 @@
+# AKRM-RIR v0.6.3 — 2027-01-01
+
+**Date:** 2027-01-01
+
+**DOI:** The version-specific DOI will be assigned by Zenodo after the GitHub release is archived. Until then, cite the concept DOI [10.5281/zenodo.25779983](https://doi.org/10.5281/zenodo.25779983).
+
+**Türkçe:** v0.6.3, TBB Meslek Kuralları m.34 çizgisinde işaretçisiz sonuç taahhütlerini de tarar: "Avukat, müvekkiline davanın sonucu ile ilgili hukuki görüşünü açıklayabilir. Fakat bunun bir teminat olmadığını özellikle belirtir."
+
+## Changes since v0.6.2
+
+- Unmarked first-person commitments, reported `vaat`/`garanti` nouns, outcome-contingent fee refunds, and denial scope for certainty speech.
+- Calibration on 17 TBB disciplinary rows only. A separate held-out split was not inspected.
+- Calibration before: PROMISE 1/12, CONTROL false alarm 1/4. After: PROMISE 11/12, CONTROL 0/4. The inşallah borderline row is not RED.
+- Offline suite, Z3, bench, Cicero, courtroom advocacy, and adversarial regressions remain in place. Package version is 0.6.3.
+
+### Limitations
+
+The detector remains pattern-based and is not legal advice. Influence hints are not treated as certainty-promise RED decisions. The TBB held-out split is outside this release's scored evidence.
+
+---
+
 # AKRM-RIR v0.6.2 — 2027-01-01
 
 **Date:** 2027-01-01

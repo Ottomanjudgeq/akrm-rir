@@ -657,7 +657,8 @@
       "predicted_promise": true,
       "predicted_direction": "LEHE",
       "targets": [
-        "tahliye"
+        "tahliye",
+        "sonuc"
       ],
       "suppressed": [],
       "red_gate_rule": "CERTAINTY_PROMISE",
