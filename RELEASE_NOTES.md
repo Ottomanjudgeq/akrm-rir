@@ -18,7 +18,11 @@
 
 ### Limitations
 
-The detector remains pattern-based and is not legal advice. The in-sample scores are small and are not validation. The new held-out set is scored only after merge.
+The detector remains pattern-based and is not legal advice. The in-sample scores are small and are not validation.
+
+Blind held-out 60, scored once after PR #25 and not used for tuning (SHA256 `57a9c29fa6ef1371be52581da6ec2642c05fe43334b1bd76b3fb69417cf0d926`): v0.6.3 recall 2/30, false alarms 6/30; v0.6.4 recall 4/30 (Wilson 5.3–29.7%), false alarms 6/30 (9.5–37.3%). Rule patches close seen phrasings and do not generalize. Many misses are civil-case promises; this module targets criminal cases. False alarms came from non-legal "kazanırız", third-party claims, court address with "kesinlikle", and negated contract clauses. Files: `results/blind_60/`.
+
+Kör 60 set bir kez skorlandı ve ayar için kullanılmadı: v0.6.4 yakalama 4/30, yanlış alarm 6/30. Bu sonuç doğrulama değildir.
 
 ---
 

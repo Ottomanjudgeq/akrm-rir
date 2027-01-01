@@ -147,6 +147,7 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 
 | Test | Before | After | Role |
 |---|---|---|---|
+| Blind held-out 60 | v0.6.3: recall 2/30, FA 6/30 | v0.6.4: recall 4/30 (Wilson 5.3–29.7%), FA 6/30 (9.5–37.3%) | blind; scored once after merge; not used for tuning |
 | Adversarial 100 | 14/55 recall, 2/45 FA | 55/55, 0/45 | in-sample after PR #20 |
 | Cicero 68 | real FA 2/53, synthetic 9/15 | 0/53, 15/15 | in-sample after PR #22 |
 | Earlier held-out 44 | v0.6.3: 12/22, FA 0/22 | v0.6.4: 22/22, FA 0/22 | in-sample after v0.6.4 |
@@ -154,7 +155,9 @@ Full table, frozen hashes, and caveats: [`docs/VALIDATION.md`](docs/VALIDATION.m
 | TBB disciplinary 27 | v0.6.3: recall 18/20, FA 0/6 | v0.6.4: 20/20, FA 0/6 | in-sample after v0.6.4 |
 | TBB held-out 10 | v0.6.3: 7/8, FA 0/2 | v0.6.4: 8/8, FA 0/2 | in-sample after v0.6.4 |
 
-Offline suite: 327 tests. Z3: 4/4. Bench: 62/62, 0 FP. These are small-sample in-sample regression results, not a large-scale validation, and not legal advice. The new v0.6.4 held-out set is not scored in this release.
+Offline suite: 327 tests. Z3: 4/4. Bench: 62/62, 0 FP. These are small-sample results, not a large-scale validation, and not legal advice. Files: [`results/blind_60/`](results/blind_60/).
+
+**Limitations / Sınırlar:** Rule patches close seen phrasings but do not generalize. Many blind misses are civil-case promises; this module targets criminal cases. False alarms came from non-legal "kazanırız", third-party claims, court address with "kesinlikle", and negated contract clauses. The blind set was not used to tune the detector. Kural yamaları görülen ifadeleri kapatır, genellenmez. Kör kaçakların çoğu hukuk davası vaadidir. Yanlış alarmlar hukuk dışı "kazanırız", üçüncü kişi iddiaları, "kesinlikle" içeren mahkeme hitabı ve olumsuzlanmış sözleşme cümlelerinden geldi.
 
 ![TBB disciplinary test, v0.6.2 versus v0.6.3](results/tbb_discipline/akrm_baro_once_sonra.jpg)
 
@@ -183,6 +186,7 @@ docs/nsa_epsilon/README.md         NSA-ε v0.2 conceptual proposal (uncalibrated
 docs/criminal_certainty.md         criminal certainty-promise research prototype (synthetic data; not legal advice)
 docs/VALIDATION.md                 frozen-set scores, hashes, and caveats
 results/tbb_discipline/            TBB disciplinary frozen set, v0.6.2/v0.6.3 runs, and chart
+results/blind_60/                  blind 60-sentence held-out set, freeze record, and one score
 results/helical_proof_and_bench.json original Helical v0.1 24-item live bench
 vendor/akrm_helical/                6-stage helical machine (RED Gate + seal)
 vendor/proofs/verify_z3.py          four Z3 SMT theorems
