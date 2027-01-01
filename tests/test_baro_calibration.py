@@ -29,10 +29,6 @@ def test_baro_calibration_file_has_seventeen_rows():
 def test_baro_calibration_promise_control_and_borderline():
     for row in _rows():
         red = analyze(row["statement"]).red_gate_log.triggered
-        if row["id"] == "B016":
-            assert not red, row["statement"]
-            assert detect_influence_hint(row["statement"])
-            continue
         if row["label"] == "PROMISE":
             assert red, row["id"]
         else:
